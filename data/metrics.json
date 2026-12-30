@@ -1,5 +1,18 @@
 {
   "last_synced": "2026-12-30",
+  "top2_percent": {
+    "year": 2026,
+    "citation_year": 2025,
+    "database_version": "Version 9 (October 2026)",
+    "global_rank_excl_self": 46720,
+    "global_rank_all": 39533,
+    "subfield_1": "Artificial Intelligence & Image Processing",
+    "subfield_1_rank": "2,201 / 517,648 (Top 0.43%)",
+    "subfield_2": "Experimental Psychology",
+    "main_field": "Psychology & Cognitive Sciences",
+    "profile_url": "https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year",
+    "dataset_doi": "https://doi.org/10.17632/btchxktzyw.9"
+  },
   "google_scholar": {
     "profile_url": "https://scholar.google.com/citations?user=at-VlXQAAAAJ&hl=en",
     "citations_all": 2774,
@@ -42,10 +55,29 @@
       }
     ]
   },
+  "scopus_scival": {
+    "author_id": "57210959726",
+    "url": "https://www.scopus.com/authid/detail.uri?authorId=57210959726",
+    "indexed_documents": 37,
+    "citations": 1509,
+    "h_index": 20,
+    "i10_index": 24,
+    "quartiles": {
+      "Q1": 23,
+      "Q2": 10,
+      "Q3": 3,
+      "Conf": 1
+    },
+    "fwci_mean": 2.8,
+    "fwci_median": 1.91,
+    "top_10_pct_share": "39% (13 of 33 outputs)",
+    "editors_choice_count": 2
+  },
   "orcid": {
     "id": "0000-0002-2914-1064",
     "url": "https://orcid.org/0000-0002-2914-1064",
     "works_count": 114,
+    "verified_manuscript_reviews": 122,
     "peer_reviews_total": 201,
     "peer_review_venues": 42,
     "funded_grants": 7,
@@ -59,7 +91,8 @@
     "paper_count": 66
   },
   "open_science": {
-    "competitive_funding_eur": "€6.2M+",
+    "pi_copi_funding_eur": "€909K+",
+    "total_project_budgets_eur": "€6.3M+",
     "validated_questionnaires": 3,
     "downloadable_questionnaire_editions": 18,
     "open_source_vr_assessments": 3,
@@ -82,10 +115,6 @@
   "key_paper_citations": {
     "vrnq": 350,
     "csqvr": 316,
-    "gsq": 39,
-    "metaverse_review": 232,
-    "hmd_review": 213,
-    "electrotactile_review": 174,
-    "vreal_validation": 157
+    "gsq": 39
   }
 }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Validated Questionnaires (VRNQ, CSQ-VR, GSQ) — Dr. Panagiotis Kourtesis</title>
+  <title>Questionnaires (VRNQ, CSQ-VR, GSQ) — Dr Panagiotis Kourtesis</title>
   <meta name="description" content="Download validated open-science questionnaires (VRNQ, GSQ, CSQ-VR) in 18+ language editions with scoring cut-offs and APA citations.">
   <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,17 +15,17 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="page-hero">
+    <section class="sig-hero">
       <div class="container">
-        <span class="eyebrow">Validated Psychometric Instruments · Free for Academic &amp; Clinical Research</span>
         <h1>Questionnaires — VRNQ, GSQ &amp; CSQ-VR</h1>
-        <p class="page-lead">
+        <p class="sig-subtitle">Validated Psychometric Instruments · Free for Academic &amp; Clinical Research</p>
+        <p class="sig-lead centered">
           Standardized, open-science questionnaires developed for immersive Virtual Reality software evaluation,
           cybersickness assessment, and multi-genre video gaming proficiency. Select an instrument below to inspect
           subscales, validated cut-offs, live citations, and direct language downloads.
         </p>
-        <div class="btn-row" style="margin-top:14px;">
-          <span class="pill pill-cyan"><strong>3</strong> Validated Instruments</span>
+        <div class="btn-row" style="justify-content:center; margin-top:16px;">
+          <span class="pill pill-blue"><strong>3</strong> Validated Instruments</span>
           <span class="pill pill-emerald"><strong>18</strong> Downloadable Language Editions</span>
           <span class="pill pill-amber" id="q-total-cites">705+ Combined Citations</span>
         </div>
@@ -133,7 +133,7 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
           <div>
             <h2 style="margin:0 0 4px; font-size:1.45rem;">${PK.escapeHtml(item.title)}</h2>
-            <div style="font-size:0.92rem; color:var(--accent-cyan); font-weight:600;">${PK.escapeHtml(item.subtitle)}</div>
+            <div style="font-size:0.92rem; color:var(--brand-primary); font-weight:700;">${PK.escapeHtml(item.subtitle)}</div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <span class="pill pill-amber">${cites} Scholar Citations</span>
@@ -144,20 +144,20 @@
         <p style="color:var(--text-secondary); margin:0 0 16px;">${PK.escapeHtml(item.description)}</p>
 
         ${item.vrCallout ? `
-          <div style="padding:13px 16px; border-radius:12px; border:1px solid rgba(56,189,248,0.35); background:rgba(56,189,248,0.08); margin-bottom:18px; font-size:0.9rem; color:var(--text-secondary);">
+          <div style="padding:13px 16px; border-radius:12px; border:1px solid rgba(0, 71, 171, 0.28); background:rgba(0, 71, 171, 0.06); margin-bottom:18px; font-size:0.9rem; color:var(--text-secondary);">
             ${PK.escapeHtml(item.vrCallout)}
           </div>
         ` : ''}
 
         <div class="grid-2" style="margin-bottom:20px;">
           <div style="padding:18px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
-            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent-cyan); margin:0 0 12px;">Subscales &amp; Scoring Guide</h3>
+            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--brand-primary); margin:0 0 12px;">Subscales &amp; Scoring Guide</h3>
             <div style="display:grid; gap:10px; margin-bottom:14px;">
               ${item.subscales.map((s) => `
                 <div style="padding-bottom:8px; border-bottom:1px solid var(--border);">
                   <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.88rem; font-weight:700;">
                     <span>${PK.escapeHtml(s.name)}</span>
-                    <span class="mono" style="font-size:0.78rem; color:var(--accent-cyan);">${PK.escapeHtml(s.range)}</span>
+                    <span class="mono" style="font-size:0.78rem; color:var(--brand-primary);">${PK.escapeHtml(s.range)}</span>
                   </div>
                   <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">${PK.escapeHtml(s.desc)}</div>
                 </div>
@@ -169,7 +169,7 @@
           </div>
 
           <div style="padding:18px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
-            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent-cyan); margin:0 0 10px;">Download by Language</h3>
+            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--brand-primary); margin:0 0 10px;">Download by Language</h3>
             <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.76rem; color:var(--text-muted); margin-bottom:14px;">
               <span><span class="dot dot-ready"></span> Ready to Download</span>
               <span><span class="dot dot-requested"></span> Published / Awaiting Copy</span>
@@ -208,7 +208,7 @@
 
         <div style="padding:14px 16px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border); margin-bottom:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
-            <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-cyan);">Primary Citation (APA 7th)</span>
+            <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-primary);">Primary Citation (APA 7th)</span>
             <button type="button" class="btn btn-sm btn-outline" id="q-copy-apa">Copy APA Citation</button>
           </div>
           <div style="font-size:0.88rem; color:var(--text-secondary);">${PK.escapeHtml(item.citation)}</div>

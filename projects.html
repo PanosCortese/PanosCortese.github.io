@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects, EU Grants &amp; XR Demos — Dr. Panagiotis Kourtesis</title>
-  <meta name="description" content="European Horizon Europe & H2020 research grants (GERIATRIC, META-TOO, GENESIS, TACTILITY, SPAUT, VRESS), VR-EAL PhD thesis, and interactive XR demo library.">
+  <title>Projects &amp; Patents — Dr Panagiotis Kourtesis</title>
+  <meta name="description" content="European Horizon Europe, H2020, H.F.R.I., CHIST-ERA & ERASMUS+ research grants (GERIATRIC, META-TOO, REACT, GENESIS, TACTILITY, SPAUT, VRESS), VR-EAL PhD thesis, and interactive XR demo library.">
   <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,43 +15,41 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="page-hero">
+    <!-- Signature Hero with Vitruvian Man in VR Sketch Medallion -->
+    <section class="sig-hero">
       <div class="container">
-        <span class="eyebrow">€6.2M+ Competitive Research Funding · 13+ Interactive XR Prototypes</span>
         <h1>Projects, EU Grants &amp; XR Innovations</h1>
-        <p class="page-lead">
-          Funded European and national research initiatives spanning Horizon Europe, Horizon 2020, CHIST-ERA, and ERASMUS+,
-          alongside immersive XR cognitive assessment, haptics, BCI, and scientific visualization prototypes.
+        <p class="sig-subtitle">€909K+ Led as PI / Co-PI · €6.3M+ Total EU &amp; National Consortia · 13+ Interactive XR Prototypes</p>
+        <p class="sig-lead centered">
+          Funded European and national research initiatives spanning Horizon Europe, Horizon 2020, H.F.R.I., CHIST-ERA, and ERASMUS+,
+          alongside immersive XR cognitive assessment, haptics, passive BCI, and scientific visualization prototypes.
         </p>
+
+        <div class="sig-medallion">
+          <img src="assets/images/vitruvian-vr.png" alt="Vitruvian Man in Virtual Reality — signature sketch emblem">
+        </div>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container">
-        <div class="filter-bar" id="proj-filters" style="margin-bottom:22px;">
+        <div class="filter-bar" id="proj-filters" style="margin-bottom:24px; justify-content:center;">
           <button type="button" class="filter-pill active" data-filter="all">All Projects &amp; Demos</button>
-          <button type="button" class="filter-pill" data-filter="active">Active EU Grants (2024–2027)</button>
+          <button type="button" class="filter-pill" data-filter="active">Active Grants (2024–2027)</button>
           <button type="button" class="filter-pill" data-filter="completed">Completed Grants &amp; PhD</button>
           <button type="button" class="filter-pill" data-filter="demos">XR Demos &amp; Prototypes</button>
         </div>
 
         <div id="funded-section">
-          <div class="section-header">
-            <div>
-              <h2>Funded Research Projects &amp; Doctoral Innovation</h2>
-              <p class="section-subtitle">Official CORDIS &amp; consortium records with grant identifiers and direct software links</p>
-            </div>
-          </div>
-          <div class="grid-2" id="funded-grid" style="margin-bottom:40px;"></div>
+          <h2 class="sig-section-title underlined">Funded Research Projects &amp; Doctoral Innovation</h2>
+          <div class="grid-2" id="funded-grid" style="margin-bottom:42px;"></div>
         </div>
 
         <div id="demos-section">
-          <div class="section-header">
-            <div>
-              <h2>Interactive XR Prototypes &amp; Video Demos</h2>
-              <p class="section-subtitle">Lightweight video previews — click any thumbnail to watch in high definition without slowing page load</p>
-            </div>
-          </div>
+          <h2 class="sig-section-title underlined">Interactive XR Prototypes &amp; Video Demos</h2>
+          <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin:0 auto 20px;">
+            Click any prototype thumbnail to watch high-definition XR footage
+          </p>
           <div class="grid-3" id="demos-grid"></div>
         </div>
       </div>
@@ -90,7 +88,7 @@
           <article id="${p.id}" class="card" style="display:flex; flex-direction:column; gap:12px; scroll-margin-top:86px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="pill ${p.status === 'active' ? 'pill-emerald' : p.status === 'thesis' ? 'pill-violet' : 'pill-cyan'}">
+                <span class="pill ${p.status === 'active' ? 'pill-emerald' : p.status === 'thesis' ? 'pill-violet' : 'pill-blue'}">
                   ${p.status === 'active' ? '● Active · ' + p.dates : p.dates}
                 </span>
                 <span class="pill pill-amber">${PK.escapeHtml(p.amount)}</span>
@@ -100,7 +98,7 @@
 
             <div>
               <h3 style="margin:0 0 4px; font-size:1.25rem;">${PK.escapeHtml(p.acronym)}</h3>
-              <div style="font-size:0.86rem; color:var(--accent-cyan); font-weight:600; margin-bottom:4px;">${PK.escapeHtml(p.title)}</div>
+              <div style="font-size:0.88rem; color:var(--brand-primary); font-weight:700; margin-bottom:4px;">${PK.escapeHtml(p.title)}</div>
               <div style="font-size:0.82rem; color:var(--text-muted);">${PK.escapeHtml(p.programme)} · Role: <strong style="color:var(--text-secondary);">${PK.escapeHtml(p.role)}</strong></div>
             </div>
 
@@ -129,7 +127,7 @@
           const primaryVid = (d.videos && d.videos[0]) ? d.videos[0] : null;
           return `
             <article class="card" style="display:flex; flex-direction:column; gap:12px;">
-              <span class="pill pill-cyan" style="align-self:flex-start;">${PK.escapeHtml(d.category)}</span>
+              <span class="pill pill-blue" style="align-self:flex-start;">${PK.escapeHtml(d.category)}</span>
               <h3 style="margin:0; font-size:1.05rem;">${PK.escapeHtml(d.title)}</h3>
               ${primaryVid ? `
                 <button type="button" class="video-thumb play-proj-vid" data-yt="${primaryVid.id}" data-title="${PK.escapeHtml(d.title)}">

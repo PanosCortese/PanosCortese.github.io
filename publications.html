@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Publications &amp; Metrics Hub — Dr. Panagiotis Kourtesis</title>
-  <meta name="description" content="Complete interactive publications hub of Dr. Panagiotis Kourtesis with live citation counts, search, topic/year filters, Open Access badges, APA & BibTeX export.">
+  <title>Publications &amp; Researcher Profiles — Dr Panagiotis Kourtesis</title>
+  <meta name="description" content="Complete publications hub of Dr. Panagiotis Kourtesis with verified DOIs, live citation metrics, Stanford/Elsevier Top 2% Scientist badge, search, filters, APA & BibTeX export.">
   <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,66 +15,82 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="page-hero">
+    <section class="sig-hero">
       <div class="container">
-        <span class="eyebrow">Auto-Synced Bibliometrics · Newest First</span>
-        <h1>Scientific Publications</h1>
-        <p class="page-lead">
-          Peer-reviewed journal articles, reviews, conference papers, preprints, and open datasets on cyberpsychology,
-          VR/XR cognitive assessment, cybersickness, haptics, and human–technology interaction — searchable with 1-click APA &amp; BibTeX export.
+        <h1>Publications</h1>
+        <p class="sig-subtitle">Cyberpsychology, VR/XR &amp; Human–Technology Interaction</p>
+        <p class="sig-lead centered">
+          Browse publications by Dr Panagiotis Kourtesis on cyberpsychology, immersive technologies, human–technology interaction,
+          cognition, perception, gaming, and the psychological effects of digital environments — verified with Crossref DOIs and 1-click APA &amp; BibTeX export.
         </p>
-        <div class="btn-row" style="margin-top:16px;">
-          <a class="btn btn-sm btn-primary" href="https://scholar.google.com/citations?user=at-VlXQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-          <a class="btn btn-sm btn-emerald" href="https://orcid.org/0000-0002-2914-1064" target="_blank" rel="noopener">ORCID (114 Works) ↗</a>
-          <a class="btn btn-sm btn-outline" href="https://www.semanticscholar.org/author/Panagiotis-Kourtesis/1395799764" target="_blank" rel="noopener">Semantic Scholar ↗</a>
-          <a class="btn btn-sm btn-outline" href="https://www.scopus.com/authid/detail.uri?authorId=57210959726" target="_blank" rel="noopener">Scopus ↗</a>
-          <a class="btn btn-sm btn-outline" href="https://www.webofscience.com/wos/author/record/ABA-9356-2020" target="_blank" rel="noopener">Web of Science ↗</a>
-          <a class="btn btn-sm btn-outline" href="https://www.researchgate.net/profile/Panagiotis-Kourtesis" target="_blank" rel="noopener">ResearchGate ↗</a>
-          <button type="button" class="btn btn-sm btn-outline" id="download-bib-btn">⬇ Download Full BibTeX (.bib)</button>
+      </div>
+    </section>
+
+    <!-- Researcher Profiles + Top 2% Scientist 2026 Graphical Badge -->
+    <section class="section-tight" style="border-bottom:1px solid var(--border);">
+      <div class="container">
+        <h2 class="sig-section-title underlined">Researcher Profiles</h2>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:20px; text-align:center;">
+          <a class="top2-badge-link" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener noreferrer" title="Open Stanford / Elsevier Top 2% Scientist Profile (2026 Single-Year Data)">
+            <img src="assets/images/top2-badge-2026.png" alt="Top 2% Scientist — Single Year Data 2026" style="height:60px;">
+          </a>
+          <div style="font-size:0.84rem; color:var(--text-secondary); font-weight:600;">
+            Stanford University &amp; Elsevier World's Top 2% Scientists (2026) · Global Rank <strong>#46,720</strong> · AI &amp; Image Processing Rank <strong>#2,201</strong> (Top 0.43%)
+            · <button type="button" class="btn btn-sm btn-outline" id="pub-cert-btn" style="margin-left:6px; padding:3px 10px;">📜 View 2026 Certificate</button>
+          </div>
         </div>
+
+        <div class="logo-btn-grid cols-3" id="pub-researcher-logos"></div>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container">
-        <!-- Compact KPI + Chart -->
+        <!-- Side-by-side Google Scholar vs Scopus/SciVal + Annual Citation Chart -->
         <div class="grid-2" style="margin-bottom:22px; align-items:stretch;">
-          <div class="card" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;">
-            <div class="kpi-card accent-cyan">
-              <span class="kpi-value" id="p-citations">2,774</span>
-              <span class="kpi-label">Scholar Citations</span>
-              <span class="kpi-sub" id="p-since21">2,708 since 2021</span>
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:0.98rem; color:var(--brand-primary);">Bibliometric Summary (Google Scholar vs. Scopus / SciVal)</strong>
+              <button type="button" class="btn btn-sm btn-outline" id="download-bib-btn">⬇ Full BibTeX (.bib)</button>
             </div>
-            <div class="kpi-card accent-emerald">
-              <span class="kpi-value" id="p-hindex">25 / 31</span>
-              <span class="kpi-label">h-index / i10-index</span>
-              <span class="kpi-sub">14/14 Public Access</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-value" id="p-total">54</span>
-              <span class="kpi-label">Indexed Articles</span>
-              <span class="kpi-sub">114 works on ORCID</span>
-            </div>
-            <div class="kpi-card accent-violet">
-              <span class="kpi-value" id="p-reviews">201</span>
-              <span class="kpi-label">Verified Peer Reviews</span>
-              <span class="kpi-sub">42 journals/grants</span>
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
+              <div class="kpi-card">
+                <span class="kpi-value" id="p-citations">2,774</span>
+                <span class="kpi-label">Google Scholar Cites</span>
+                <span class="kpi-sub" id="p-since21">h-index: 25 · i10-index: 31</span>
+              </div>
+              <div class="kpi-card accent-amber">
+                <span class="kpi-value" id="p-scopus-cites">1,509+</span>
+                <span class="kpi-label">Scopus Citations</span>
+                <span class="kpi-sub" id="p-scopus-sub">h-index: 20 · i10-index: 24</span>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <span class="kpi-value" id="p-fwci">2.80</span>
+                <span class="kpi-label">SciVal Mean FWCI</span>
+                <span class="kpi-sub">39% in World's Top 10% Cited</span>
+              </div>
+              <div class="kpi-card accent-violet">
+                <span class="kpi-value" id="p-quartiles">23 Q1</span>
+                <span class="kpi-label">Scopus SJR Quartiles</span>
+                <span class="kpi-sub">Q1: 23 · Q2: 10 · Q3: 3 · ★2 EC</span>
+              </div>
             </div>
           </div>
 
           <div class="chart-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <strong style="font-size:0.95rem;">Citations Per Year (Google Scholar)</strong>
-              <span class="pill pill-cyan" id="pub-sync-date">Synced 2026-12-30</span>
+              <span class="pill pill-blue" id="pub-sync-date">Synced 2026-12-30</span>
             </div>
-            <div class="chart-bars" id="pub-citation-chart" style="height:155px;"></div>
+            <div class="chart-bars" id="pub-citation-chart" style="height:170px;"></div>
           </div>
         </div>
 
         <!-- Search & Filters -->
         <div class="card" style="padding:18px 20px; margin-bottom:18px;">
           <div class="pub-controls">
-            <input type="search" id="pub-search" class="input" placeholder="Search title, co-author, journal, DOI, or keyword (e.g. TMT-VR, cybersickness, EEG)..." aria-label="Search publications">
+            <input type="search" id="pub-search" class="input" placeholder="Search title, co-author, journal, DOI, or instrument (e.g. TMT-VR, VRNQ, CSQ-VR, Editor's Choice)..." aria-label="Search publications">
             <select id="pub-year" class="select" aria-label="Filter by year">
               <option value="all">All Years</option>
             </select>
@@ -105,13 +121,27 @@
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('publications');
+    PK.renderProfileLogoGrid(
+      document.getElementById('pub-researcher-logos'),
+      ['scholar', 'orcid', 'scopus', 'wos', 'researchgate', 'semanticscholar']
+    );
+
+    document.getElementById('pub-cert-btn').addEventListener('click', () => {
+      PK.openImageModal(
+        'assets/images/top2-certificate-2026.jpg',
+        "Stanford University & Elsevier — World's Top 2% Scientists Certificate (2026 Single-Year Data)"
+      );
+    });
 
     let allPubs = [];
     let activeType = 'all';
     let activeTopic = 'all';
 
     function boldOwner(authors) {
-      return PK.escapeHtml(authors).replace(/(P\s+Kourtesis|PA\s+Kourtesis|Kourtesis,\s*P\.)/g, '<strong style="color:var(--text-primary);">$1</strong>');
+      return PK.escapeHtml(authors).replace(
+        /(Kourtesis,\s*P\.|P\.?\s+Kourtesis|PA\s+Kourtesis)/g,
+        '<strong style="color:var(--text-primary);">$1</strong>'
+      );
     }
 
     function renderList() {
@@ -120,11 +150,24 @@
       const sort = document.getElementById('pub-sort').value;
 
       let filtered = allPubs.filter((p) => {
-        if (activeType !== 'all' && p.type !== activeType) return false;
+        if (activeType === 'editors_choice') {
+          if (!p.editors_choice) return false;
+        } else if (activeType !== 'all' && p.type !== activeType) {
+          return false;
+        }
         if (activeTopic !== 'all' && !(p.topics || []).includes(activeTopic)) return false;
         if (yr !== 'all' && String(p.year) !== yr) return false;
         if (q) {
-          const hay = `${p.title} ${p.authors} ${p.venue} ${p.year} ${p.doi || ''} ${(p.topics || []).join(' ')}`.toLowerCase();
+          const hay = [
+            p.title,
+            p.authors,
+            p.venue,
+            p.year,
+            p.doi || '',
+            (p.topics || []).join(' '),
+            (p.keywords || []).join(' '),
+            p.editors_choice ? "editor's choice editors choice" : ''
+          ].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -138,7 +181,7 @@
 
       const hasFilter = q || yr !== 'all' || activeType !== 'all' || activeTopic !== 'all';
       document.getElementById('reset-filters-btn').style.display = hasFilter ? 'inline-flex' : 'none';
-      document.getElementById('pub-result-count').textContent = `Showing ${filtered.length} of ${allPubs.length} publications`;
+      document.getElementById('pub-result-count').textContent = `Showing ${filtered.length} of ${allPubs.length} verified publications`;
 
       const listEl = document.getElementById('pub-list');
       if (!filtered.length) {
@@ -150,15 +193,17 @@
         <article class="pub-card">
           <div class="pub-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="pill pill-cyan">${p.year}</span>
+              <span class="pill pill-blue">${p.year}</span>
               <span class="pill">${PK.escapeHtml(p.type)}</span>
+              ${p.editors_choice ? '<span class="pill pill-amber">★ Editor\'s Choice (Virtual Worlds, 2026)</span>' : ''}
               ${p.open_access ? '<span class="pill pill-emerald">Open Access</span>' : ''}
               ${p.dataset_doi ? `<a class="pill pill-violet" href="https://doi.org/${PK.escapeHtml(p.dataset_doi)}" target="_blank" rel="noopener">Open Dataset ↗</a>` : ''}
+              ${(p.keywords || []).map((kw) => `<span class="pill pill-blue" style="font-size:0.71rem;">${PK.escapeHtml(kw)}</span>`).join('')}
             </div>
             <div>
               ${p.citations > 0
                 ? `<a class="pill pill-amber" href="${PK.escapeHtml(p.cited_by_url || p.scholar_url || '#')}" target="_blank" rel="noopener" title="View citing papers on Google Scholar">${p.citations} citations ↗</a>`
-                : '<span class="pill">Recent / New</span>'}
+                : '<span class="pill">Recent / Indexed</span>'}
             </div>
           </div>
 
@@ -173,7 +218,7 @@
               ${(p.topics || []).map((t) => `<span class="pill" style="font-size:0.72rem;">${PK.escapeHtml(t)}</span>`).join('')}
             </div>
             <div class="btn-row">
-              ${p.doi ? `<a class="btn btn-sm btn-primary" href="https://doi.org/${PK.escapeHtml(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ''}
+              ${p.doi ? `<a class="btn btn-sm btn-primary" href="https://doi.org/${PK.escapeHtml(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : `<a class="btn btn-sm btn-primary" href="${PK.escapeHtml(p.url)}" target="_blank" rel="noopener">Full Text ↗</a>`}
               ${p.scholar_url ? `<a class="btn btn-sm btn-outline" href="${PK.escapeHtml(p.scholar_url)}" target="_blank" rel="noopener">Scholar ↗</a>` : ''}
               <button type="button" class="btn btn-sm btn-outline copy-apa-btn" data-id="${p.id}">Copy APA</button>
               <button type="button" class="btn btn-sm btn-outline copy-bib-btn" data-id="${p.id}">Copy BibTeX</button>
@@ -205,11 +250,14 @@
 
       allPubs = pubsData.publications;
       const gs = metrics.google_scholar;
+      const sc = metrics.scopus_scival;
+
       document.getElementById('p-citations').textContent = gs.citations_all.toLocaleString();
-      document.getElementById('p-since21').textContent = `${gs.citations_since_2021.toLocaleString()} since 2021`;
-      document.getElementById('p-hindex').textContent = `${gs.h_index_all} / ${gs.i10_index_all}`;
-      document.getElementById('p-total').textContent = allPubs.length;
-      document.getElementById('p-reviews').textContent = metrics.orcid.peer_reviews_total;
+      document.getElementById('p-since21').textContent = `h-index: ${gs.h_index_all} · i10-index: ${gs.i10_index_all}`;
+      document.getElementById('p-scopus-cites').textContent = `${sc.citations.toLocaleString()}+`;
+      document.getElementById('p-scopus-sub').textContent = `h-index: ${sc.h_index} · i10-index: ${sc.i10_index}`;
+      document.getElementById('p-fwci').textContent = sc.fwci_mean.toFixed(2);
+      document.getElementById('p-quartiles').textContent = `${sc.quartiles.Q1} Q1`;
       document.getElementById('pub-sync-date').textContent = `Synced ${metrics.last_synced}`;
       PK.renderCitationChart(document.getElementById('pub-citation-chart'), gs.citations_per_year);
 
@@ -223,12 +271,23 @@
         yrSel.appendChild(opt);
       });
 
-      // Type filters
-      const types = ['all', 'journal', 'preprint', 'conference', 'thesis'];
-      const typeLabels = { all: 'All Types', journal: 'Journal Articles', preprint: 'Preprints', conference: 'Conference Papers', thesis: 'PhD Thesis' };
+      // Type filters (including Editor's Choice quick filter)
+      const types = ['all', 'journal', 'preprint', 'conference', 'thesis', 'editors_choice'];
+      const typeLabels = {
+        all: 'All Works',
+        journal: 'Journal Articles',
+        preprint: 'Preprints',
+        conference: 'Conference Papers',
+        thesis: 'PhD Thesis',
+        editors_choice: "★ Editor's Choice"
+      };
       const typeBar = document.getElementById('type-filters');
       typeBar.innerHTML = types.map((t) => {
-        const c = t === 'all' ? allPubs.length : allPubs.filter((p) => p.type === t).length;
+        const c = t === 'all'
+          ? allPubs.length
+          : t === 'editors_choice'
+            ? allPubs.filter((p) => p.editors_choice).length
+            : allPubs.filter((p) => p.type === t).length;
         return `<button type="button" class="filter-pill ${t === 'all' ? 'active' : ''}" data-type="${t}">${typeLabels[t]} (${c})</button>`;
       }).join('');
       typeBar.addEventListener('click', (e) => {
@@ -256,7 +315,6 @@
         renderList();
       });
 
-      // Check URL query param ?topic=...
       const params = new URLSearchParams(window.location.search);
       const urlTopic = params.get('topic');
       if (urlTopic && topics.includes(urlTopic)) {

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Open-Source VR Cognitive Assessments — Dr. Panagiotis Kourtesis</title>
+  <title>VR Cognitive Assessments — Dr Panagiotis Kourtesis</title>
   <meta name="description" content="Download open-source PC VR and Standalone OpenXR builds for Corsi-VR, DLRTT-VR, and TMT-VR v1.1.0 with eye-tracking and pupillometry (MIT License).">
   <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,19 +15,20 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="page-hero">
+    <section class="sig-hero">
       <div class="container">
-        <span class="eyebrow">MIT License · OpenXR PC VR &amp; Standalone Android · Eye-Tracking Ready</span>
         <h1>VR Cognitive Assessments</h1>
-        <p class="page-lead">
+        <p class="sig-subtitle">MIT License · OpenXR PC VR &amp; Standalone Android · Eye-Tracking &amp; Pupillometry</p>
+        <p class="sig-lead centered">
           Open-source immersive 3D neuropsychological batteries built in Unity for clinical and cognitive neuroscience research.
-          Filter 20 pre-compiled headset builds by platform or eye-tracking support, inspect source code on GitHub, and access Zenodo datasets.
+          Filter 20 pre-compiled headset builds by platform or eye-tracking support, inspect source code on GitHub, and access Zenodo &amp; OSF datasets.
         </p>
-        <div class="btn-row" style="margin-top:16px;" id="vr-quick-nav">
+        <div class="btn-row" style="justify-content:center; margin-top:18px;" id="vr-quick-nav">
           <a class="btn btn-sm btn-primary" href="#corsi-vr">1. Corsi-VR (v2.0.0)</a>
           <a class="btn btn-sm btn-primary" href="#dlrtt-vr">2. DLRTT-VR (v2.0.0)</a>
           <a class="btn btn-sm btn-primary" href="#tmt-vr">3. TMT-VR (v1.1.0)</a>
           <a class="btn btn-sm btn-outline" href="https://github.com/PanosCortese" target="_blank" rel="noopener">GitHub @PanosCortese ↗</a>
+          <a class="btn btn-sm btn-outline" href="https://doi.org/10.17605/OSF.IO/QB4KW" target="_blank" rel="noopener">GERIATRIC OSF Data ↗</a>
         </div>
       </div>
     </section>
@@ -82,7 +83,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
               <div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
-                  <span class="pill pill-cyan">Suite ${s.number}</span>
+                  <span class="pill pill-blue">Suite ${s.number}</span>
                   <span class="pill pill-emerald">Release ${PK.escapeHtml(tagText)}</span>
                   <span class="pill">${PK.escapeHtml(s.license)}</span>
                   ${s.id === 'tmt-vr' ? `<span class="pill pill-violet">Zenodo: ${liveMeta.zenodoViews} views · ${liveMeta.zenodoDownloads} downloads</span>` : ''}
@@ -119,7 +120,7 @@
                   <tbody>
                     ${filteredBuilds.map((b) => `
                       <tr>
-                        <td><span class="pill ${b.platform === 'pc' ? 'pill-cyan' : 'pill-emerald'}">${PK.escapeHtml(b.platform_label)}</span></td>
+                        <td><span class="pill ${b.platform === 'pc' ? 'pill-blue' : 'pill-emerald'}">${PK.escapeHtml(b.platform_label)}</span></td>
                         <td><a href="${PK.escapeHtml(b.url)}" target="_blank" rel="noopener" style="font-weight:700;">${PK.escapeHtml(b.name)} ↗</a></td>
                         <td class="mono" style="white-space:nowrap;">${PK.escapeHtml(b.size)}</td>
                         <td>${PK.escapeHtml(b.headsets)}</td>
@@ -129,17 +130,17 @@
                   </tbody>
                 </table>
               </div>
-            ` : '<p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">No builds in this suite match the active hardware filter (switch to All Builds to view).</p>'}
+            ` : '<p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">No builds in this suite match the active hardware filter (switch to All 20 Builds to view).</p>'}
 
             <div style="display:grid; gap:14px;">
               ${Object.entries(groupedStudies).map(([grp, items]) => `
                 <div>
-                  <h4 style="font-size:0.94rem; color:var(--accent-cyan); margin:0 0 6px;">${PK.escapeHtml(grp)}</h4>
+                  <h4 style="font-size:0.94rem; color:var(--brand-primary); margin:0 0 6px;">${PK.escapeHtml(grp)}</h4>
                   <ul style="margin:0; padding-left:20px; display:grid; gap:6px; font-size:0.89rem; color:var(--text-secondary);">
                     ${items.map((st) => `
                       <li>
                         ${PK.escapeHtml(st.citation)}
-                        ${st.url ? ` <a href="${PK.escapeHtml(st.url)}" target="_blank" rel="noopener">[Paper / DOI ↗]</a>` : ''}
+                        ${st.url ? ` <a href="${PK.escapeHtml(st.url)}" target="_blank" rel="noopener">[DOI / Paper ↗]</a>` : ''}
                         ${st.dataset ? ` <a href="${PK.escapeHtml(st.dataset)}" target="_blank" rel="noopener" style="color:var(--accent-emerald);">[Zenodo Dataset ↗]</a>` : ''}
                       </li>
                     `).join('')}
@@ -166,6 +167,7 @@
       liveMeta.corsiTag = metrics.open_science.github_releases['Corsi-DearyLiewald-VR'].tag;
       liveMeta.zenodoViews = metrics.open_science.zenodo_tmt_vr_views;
       liveMeta.zenodoDownloads = metrics.open_science.zenodo_tmt_vr_downloads;
+      document.getElementById('live-api-status').textContent = `● GitHub & Zenodo Synced (${metrics.last_synced})`;
 
       document.getElementById('hw-filters').addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-pill');
@@ -176,31 +178,6 @@
       });
 
       renderSuites();
-
-      // Optional non-blocking live refresh from free public GitHub & Zenodo APIs
-      try {
-        const [zRes, gRes] = await Promise.all([
-          fetch('https://zenodo.org/api/records/23751063'),
-          fetch('https://api.github.com/repos/PanosCortese/TMT-VR/releases/latest')
-        ]);
-        let refreshed = false;
-        if (zRes.ok) {
-          const z = await zRes.json();
-          if (z.stats) {
-            liveMeta.zenodoViews = z.stats.views;
-            liveMeta.zenodoDownloads = z.stats.downloads;
-            refreshed = true;
-          }
-        }
-        if (gRes.ok) {
-          const g = await gRes.json();
-          if (g.tag_name) { liveMeta.tmtTag = g.tag_name; refreshed = true; }
-        }
-        if (refreshed) {
-          document.getElementById('live-api-status').textContent = '● Live GitHub & Zenodo APIs Connected';
-          renderSuites();
-        }
-      } catch (_) {}
     })();
   </script>
 </body>

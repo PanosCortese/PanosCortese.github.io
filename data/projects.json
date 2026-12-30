@@ -7,7 +7,7 @@
       "title": "Gaze and Hand intERactions for enhancing usabIlity and Accessibility of virTual Reality applicatIons in neuropsyChology",
       "programme": "Horizon Europe — MSCA Fellowship",
       "grant_id": "101149390",
-      "amount": "€211,658",
+      "amount": "€211,658 (MSCA) + €3,234 (ACG 150)",
       "role": "Principal Investigator",
       "dates": "2024 – 2027",
       "status": "active",
@@ -29,7 +29,7 @@
       "title": "A transfer of knowledge and technology for investigating gender-based inappropriate social interactions in the Metaverse",
       "programme": "Horizon Europe — Twinning & Widening",
       "grant_id": "101160266",
-      "amount": "€1,499,790",
+      "amount": "€1,499,790 (Consortium)",
       "role": "Senior Researcher",
       "dates": "2024 – 2027",
       "status": "active",
@@ -42,6 +42,24 @@
         {
           "label": "CORDIS Project Page",
           "url": "https://cordis.europa.eu/project/id/101160266"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "acronym": "REACT",
+      "title": "Psychological Research in the Metaverse with Immersive VR/AR/MR Technologies and Cyberpsychology Methods",
+      "programme": "Hellenic Foundation for Research & Innovation (H.F.R.I. / ΕΛΙΔΕΚ)",
+      "grant_id": "H.F.R.I.",
+      "amount": "€79,880",
+      "role": "Researcher (VR Software, Training & Dissemination Lead — NKUA)",
+      "dates": "2024 – 2026",
+      "status": "active",
+      "summary": "Advances immersive VR/AR/MR software tools, experimental protocols, and researcher training for rigorous cyberpsychological investigation in Metaverse and social virtual environments at the Department of Psychology, NKUA.",
+      "links": [
+        {
+          "label": "NKUA ExpPsyLab",
+          "url": "http://expsylab.psych.uoa.gr/an8ropino-dynamiko/synergates/panagioths-koyrteshs.html"
         }
       ]
     },
@@ -69,7 +87,7 @@
       "title": "TACTIle feedback enriched virtual interaction through virtual realITY and beyond",
       "programme": "EU Horizon 2020 (H2020-ICT25)",
       "grant_id": "856718",
-      "amount": "€3,799,946",
+      "amount": "€3,799,946 (Consortium)",
       "role": "Postdoctoral Researcher (INRIA)",
       "dates": "2019 – 2022",
       "status": "completed",

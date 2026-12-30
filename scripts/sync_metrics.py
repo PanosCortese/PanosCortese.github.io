@@ -68,6 +68,7 @@ def sync_orcid(metrics: dict) -> None:
     metrics["orcid"]["works_count"] = len(works)
     metrics["orcid"]["peer_reviews_total"] = pr_total
     metrics["orcid"]["peer_review_venues"] = len(pr_groups)
+    metrics["orcid"].setdefault("verified_manuscript_reviews", 122)
     metrics["orcid"]["funded_grants"] = len(fundings)
     metrics["orcid"]["memberships"] = len(memberships)
     print(f"[ok] ORCID: {len(works)} works, {pr_total} peer reviews ({len(pr_groups)} venues)")
@@ -127,21 +128,27 @@ def merge_scholar_json(scholar_path: Path, metrics: dict, pubs_payload: dict) ->
         metrics["google_scholar"]["indexed_publications"] = int(scholar["publication_count"])
 
     existing = pubs_payload.get("publications", [])
-    by_norm = {norm_title(p["title"])[:65]: p for p in existing}
+    by_sid = {p.get("scholar_id"): p for p in existing if p.get("scholar_id")}
+    by_norm = {norm_title(p["title"]): p for p in existing}
 
     added = 0
     for sp in scholar.get("publications", []):
-        key = norm_title(sp.get("title", ""))[:65]
+        s_url = sp.get("scholar_url") or ""
+        m_sid = re.search(r"citation_for_view=[^:&]+:([A-Za-z0-9_-]+)", s_url)
+        sid = m_sid.group(1) if m_sid else None
+        key = norm_title(sp.get("title", ""))
         cites = int(sp.get("citations") or 0)
-        if key in by_norm:
-            by_norm[key]["citations"] = cites
+        matched = (by_sid.get(sid) if sid else None) or by_norm.get(key)
+        if matched:
+            matched["citations"] = cites
             if sp.get("cited_by_url"):
-                by_norm[key]["cited_by_url"] = sp["cited_by_url"]
+                matched["cited_by_url"] = sp["cited_by_url"]
         else:
             new_id = f"pub-{len(existing) + 1:02d}"
             year = int(sp.get("year") or dt.date.today().year)
             new_entry = {
                 "id": new_id,
+                "scholar_id": sid,
                 "bib_key": f"kourtesis{year}new{len(existing)+1}",
                 "title": sp.get("title", "").strip(),
                 "authors": sp.get("authors", ""),
@@ -149,16 +156,20 @@ def merge_scholar_json(scholar_path: Path, metrics: dict, pubs_payload: dict) ->
                 "venue": sp.get("venue") or "Preprint / Journal",
                 "type": "preprint" if "arxiv" in (sp.get("venue") or "").lower() else "journal",
                 "topics": ["VR/XR & Metaverse"],
+                "keywords": [],
                 "citations": cites,
                 "doi": None,
-                "url": sp.get("scholar_url"),
-                "scholar_url": sp.get("scholar_url"),
+                "url": s_url,
+                "scholar_url": s_url,
                 "cited_by_url": sp.get("cited_by_url"),
                 "dataset_doi": None,
                 "open_access": False,
+                "editors_choice": False,
                 "apa": f"{sp.get('authors', '')} ({year}). {sp.get('title', '')}. {sp.get('venue', '')}.".strip(),
             }
             existing.append(new_entry)
+            if sid:
+                by_sid[sid] = new_entry
             by_norm[key] = new_entry
             added += 1
 
