@@ -1,0 +1,91 @@
+{
+  "last_synced": "2026-12-30",
+  "google_scholar": {
+    "profile_url": "https://scholar.google.com/citations?user=at-VlXQAAAAJ&hl=en",
+    "citations_all": 2774,
+    "citations_since_2021": 2708,
+    "h_index_all": 25,
+    "h_index_since_2021": 25,
+    "i10_index_all": 31,
+    "i10_index_since_2021": 30,
+    "indexed_publications": 54,
+    "public_access_available": 14,
+    "public_access_unavailable": 0,
+    "citations_per_year": [
+      {
+        "citations": 37,
+        "year": 2020
+      },
+      {
+        "citations": 115,
+        "year": 2021
+      },
+      {
+        "citations": 159,
+        "year": 2022
+      },
+      {
+        "citations": 251,
+        "year": 2023
+      },
+      {
+        "citations": 450,
+        "year": 2024
+      },
+      {
+        "citations": 707,
+        "year": 2025
+      },
+      {
+        "citations": 985,
+        "year": 2026
+      }
+    ]
+  },
+  "orcid": {
+    "id": "0000-0002-2914-1064",
+    "url": "https://orcid.org/0000-0002-2914-1064",
+    "works_count": 114,
+    "peer_reviews_total": 201,
+    "peer_review_venues": 42,
+    "funded_grants": 7,
+    "memberships": 13
+  },
+  "semantic_scholar": {
+    "author_id": "1395799764",
+    "url": "https://www.semanticscholar.org/author/Panagiotis-Kourtesis/1395799764",
+    "citations": 2379,
+    "h_index": 23,
+    "paper_count": 66
+  },
+  "open_science": {
+    "competitive_funding_eur": "€6.2M+",
+    "validated_questionnaires": 3,
+    "downloadable_questionnaire_editions": 18,
+    "open_source_vr_assessments": 3,
+    "vr_hardware_builds": 20,
+    "zenodo_tmt_vr_views": 50,
+    "zenodo_tmt_vr_downloads": 7,
+    "github_releases": {
+      "TMT-VR": {
+        "tag": "v1.1.0",
+        "date": "2026-10-29",
+        "url": "https://github.com/PanosCortese/TMT-VR/releases/tag/v1.1.0"
+      },
+      "Corsi-DearyLiewald-VR": {
+        "tag": "v2.0.0",
+        "date": "2026-10-30",
+        "url": "https://github.com/PanosCortese/Corsi-DearyLiewald-VR/releases/tag/v2.0.0"
+      }
+    }
+  },
+  "key_paper_citations": {
+    "vrnq": 350,
+    "csqvr": 316,
+    "gsq": 39,
+    "metaverse_review": 232,
+    "hmd_review": 213,
+    "electrotactile_review": 174,
+    "vreal_validation": 157
+  }
+}

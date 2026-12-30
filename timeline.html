@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Timeline (2006–2027+) — Dr. Panagiotis Kourtesis</title>
+  <meta name="description" content="Interactive career, education, EU research grants, and open-source XR tools timeline of Dr. Panagiotis Kourtesis across Greece, the UK, France, and Italy.">
+  <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">2006 – 2027+ · Greece · UK · France · Italy</span>
+        <h1>Interactive Career, Grant &amp; XR Timeline</h1>
+        <p class="page-lead">
+          Filter academic appointments, clinical foundations, European Horizon grants (€6.2M+), dual doctoral training,
+          and open-source VR tools across two decades of cyberpsychology and cognitive neuroscience.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <!-- Multi-track Span Gantt Overview -->
+        <div class="gantt-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0; font-size:1.12rem;">Multi-Track Horizon Overview (2006 – 2027)</h2>
+              <span style="font-size:0.82rem; color:var(--text-muted);">Visualising parallel academic positions, doctoral studies, and European grant lifecycles</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;" id="track-legend"></div>
+          </div>
+          <div class="gantt-grid" id="gantt-container"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card" style="padding:18px 20px; margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div class="filter-bar" id="track-filters" aria-label="Filter timeline by category"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select class="select" id="country-filter" aria-label="Filter by country">
+                <option value="all">All Countries (4)</option>
+                <option value="Greece">🇬🇷 Greece</option>
+                <option value="UK">🇬🇧 United Kingdom</option>
+                <option value="France">🇫🇷 France</option>
+                <option value="Italy">🇮🇹 Italy</option>
+              </select>
+              <select class="select" id="order-filter" aria-label="Sort order">
+                <option value="desc">Newest First (2027 → 2006)</option>
+                <option value="asc">Chronological (2006 → 2027)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:8px;" id="timeline-count"></div>
+        <div class="timeline-list" id="timeline-events"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    PK.initShell('timeline');
+
+    const TRACK_COLORS = {
+      position: '#38bdf8',
+      grant: '#34d399',
+      tool: '#a78bfa',
+      education: '#fbbf24',
+      recognition: '#f472b6'
+    };
+
+    const COUNTRY_FLAGS = {
+      Greece: '🇬🇷 Greece',
+      UK: '🇬🇧 United Kingdom',
+      France: '🇫🇷 France',
+      Italy: '🇮🇹 Italy'
+    };
+
+    let timelineData = null;
+    let activeTrack = 'all';
+
+    function renderGantt() {
+      const startYear = 2006;
+      const endYear = 2027;
+      const spanTotal = endYear - startYear;
+      const axisYears = [2006, 2009, 2012, 2015, 2018, 2021, 2024, 2027];
+
+      const filteredSpans = timelineData.spans.filter((s) => activeTrack === 'all' || s.track === activeTrack);
+      document.getElementById('gantt-container').innerHTML = `
+        <div class="gantt-axis">
+          <span style="width:285px;">Track / Programme</span>
+          <div style="flex:1; display:flex; justify-content:space-between;">
+            ${axisYears.map((y) => `<span>${y}</span>`).join('')}
+          </div>
+        </div>
+        ${filteredSpans.map((s) => {
+          const left = ((s.start - startYear) / spanTotal) * 100;
+          const width = Math.max(3, ((s.end - s.start) / spanTotal) * 100);
+          const color = TRACK_COLORS[s.track] || '#38bdf8';
+          return `
+            <div class="gantt-row">
+              <div class="gantt-label" title="${PK.escapeHtml(s.label)} (${s.start}–${s.end})">${PK.escapeHtml(s.label)}</div>
+              <div class="gantt-track">
+                <div class="gantt-bar" style="left:${left}%; width:${width}%; background:${color};"
+                     title="${PK.escapeHtml(s.label)}: ${s.start}–${s.end}"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderEvents() {
+      const country = document.getElementById('country-filter').value;
+      const order = document.getElementById('order-filter').value;
+
+      let list = timelineData.events.filter((ev) => {
+        if (activeTrack !== 'all' && ev.track !== activeTrack) return false;
+        if (country !== 'all' && ev.country !== country) return false;
+        return true;
+      });
+
+      list = [...list].sort((a, b) => (order === 'desc' ? b.year - a.year : a.year - b.year));
+
+      document.getElementById('timeline-count').textContent = `Showing ${list.length} milestone${list.length === 1 ? '' : 's'}`;
+      document.getElementById('timeline-events').innerHTML = list.map((ev) => {
+        const color = TRACK_COLORS[ev.track] || '#38bdf8';
+        const trackObj = timelineData.tracks.find((t) => t.id === ev.track);
+        return `
+          <article class="timeline-item">
+            <span class="timeline-dot" style="background:${color};"></span>
+            <div class="card">
+              <div class="timeline-meta">
+                <span class="timeline-date">${PK.escapeHtml(ev.date_label)}</span>
+                <span class="pill" style="border-color:${color}55; color:${color};">${PK.escapeHtml(trackObj ? trackObj.label : ev.track)}</span>
+                <span class="pill">${COUNTRY_FLAGS[ev.country] || PK.escapeHtml(ev.country)}</span>
+                ${ev.active ? '<span class="pill pill-emerald">● Active / Ongoing</span>' : ''}
+              </div>
+              <h3 style="margin:0 0 4px; font-size:1.12rem;">${PK.escapeHtml(ev.title)}</h3>
+              <div style="font-size:0.88rem; color:var(--text-muted); font-weight:600; margin-bottom:10px;">${PK.escapeHtml(ev.org)}</div>
+              <p style="font-size:0.92rem; color:var(--text-secondary); margin:0 0 12px;">${PK.escapeHtml(ev.summary)}</p>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  ${(ev.tags || []).map((t) => `<span class="pill">${PK.escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="btn-row">
+                  ${(ev.links || []).map((l) => {
+                    const external = /^https?:\/\//.test(l.url);
+                    return `<a class="btn btn-sm btn-outline" href="${PK.escapeHtml(l.url)}" ${external ? 'target="_blank" rel="noopener"' : ''}>${PK.escapeHtml(l.label)}${external ? ' ↗' : ' →'}</a>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') || '<div class="card"><p style="margin:0; color:var(--text-muted);">No milestones match the selected filters.</p></div>';
+    }
+
+    (async function init() {
+      timelineData = await PK.fetchJson('data/timeline.json');
+
+      document.getElementById('track-legend').innerHTML = timelineData.tracks
+        .map((t) => `<span class="pill" style="border-color:${t.color}55; color:${t.color};">● ${PK.escapeHtml(t.label)}</span>`)
+        .join('');
+
+      const filterBar = document.getElementById('track-filters');
+      filterBar.innerHTML = [
+        `<button type="button" class="filter-pill active" data-track="all">All Tracks (${timelineData.events.length})</button>`,
+        ...timelineData.tracks.map((t) => {
+          const count = timelineData.events.filter((e) => e.track === t.id).length;
+          return `<button type="button" class="filter-pill" data-track="${t.id}">${PK.escapeHtml(t.label)} (${count})</button>`;
+        })
+      ].join('');
+
+      filterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeTrack = btn.dataset.track;
+        filterBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderGantt();
+        renderEvents();
+      });
+
+      document.getElementById('country-filter').addEventListener('change', renderEvents);
+      document.getElementById('order-filter').addEventListener('change', renderEvents);
+
+      renderGantt();
+      renderEvents();
+    })();
+  </script>
+</body>
+</html>

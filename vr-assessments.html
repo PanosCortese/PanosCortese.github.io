@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source VR Cognitive Assessments — Dr. Panagiotis Kourtesis</title>
+  <meta name="description" content="Download open-source PC VR and Standalone OpenXR builds for Corsi-VR, DLRTT-VR, and TMT-VR v1.1.0 with eye-tracking and pupillometry (MIT License).">
+  <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">MIT License · OpenXR PC VR &amp; Standalone Android · Eye-Tracking Ready</span>
+        <h1>VR Cognitive Assessments</h1>
+        <p class="page-lead">
+          Open-source immersive 3D neuropsychological batteries built in Unity for clinical and cognitive neuroscience research.
+          Filter 20 pre-compiled headset builds by platform or eye-tracking support, inspect source code on GitHub, and access Zenodo datasets.
+        </p>
+        <div class="btn-row" style="margin-top:16px;" id="vr-quick-nav">
+          <a class="btn btn-sm btn-primary" href="#corsi-vr">1. Corsi-VR (v2.0.0)</a>
+          <a class="btn btn-sm btn-primary" href="#dlrtt-vr">2. DLRTT-VR (v2.0.0)</a>
+          <a class="btn btn-sm btn-primary" href="#tmt-vr">3. TMT-VR (v1.1.0)</a>
+          <a class="btn btn-sm btn-outline" href="https://github.com/PanosCortese" target="_blank" rel="noopener">GitHub @PanosCortese ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <!-- Global Hardware Filter -->
+        <div class="card" style="padding:16px 20px; margin-bottom:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="filter-bar" id="hw-filters" aria-label="Filter VR builds">
+            <button type="button" class="filter-pill active" data-hw="all">All 20 Builds</button>
+            <button type="button" class="filter-pill" data-hw="pc">PC VR (.zip)</button>
+            <button type="button" class="filter-pill" data-hw="apk">Standalone Android (.apk)</button>
+            <button type="button" class="filter-pill" data-hw="et">Eye-Tracking &amp; Pupillometry</button>
+          </div>
+          <span class="pill pill-emerald" id="live-api-status">GitHub &amp; Zenodo Synced</span>
+        </div>
+
+        <div id="vr-suites-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    PK.initShell('vr');
+
+    let suites = [];
+    let hwFilter = 'all';
+    let liveMeta = { tmtTag: 'v1.1.0', corsiTag: 'v2.0.0', zenodoViews: 50, zenodoDownloads: 7 };
+
+    function renderSuites() {
+      const mount = document.getElementById('vr-suites-mount');
+      mount.innerHTML = suites.map((s) => {
+        const filteredBuilds = s.builds.filter((b) => {
+          if (hwFilter === 'pc') return b.platform === 'pc';
+          if (hwFilter === 'apk') return b.platform === 'apk';
+          if (hwFilter === 'et') return b.eye_tracking;
+          return true;
+        });
+
+        const tagText = s.id === 'tmt-vr' ? liveMeta.tmtTag : liveMeta.corsiTag;
+        const groupedStudies = {};
+        s.studies.forEach((st) => {
+          groupedStudies[st.group] = groupedStudies[st.group] || [];
+          groupedStudies[st.group].push(st);
+        });
+
+        return `
+          <article id="${s.id}" class="card" style="margin-bottom:26px; scroll-margin-top:86px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+                  <span class="pill pill-cyan">Suite ${s.number}</span>
+                  <span class="pill pill-emerald">Release ${PK.escapeHtml(tagText)}</span>
+                  <span class="pill">${PK.escapeHtml(s.license)}</span>
+                  ${s.id === 'tmt-vr' ? `<span class="pill pill-violet">Zenodo: ${liveMeta.zenodoViews} views · ${liveMeta.zenodoDownloads} downloads</span>` : ''}
+                </div>
+                <h2 style="margin:0; font-size:1.5rem;">${PK.escapeHtml(s.title)}</h2>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline play-suite-video" data-yt="${s.youtube_id}" data-title="${PK.escapeHtml(s.title)} Demo">▶ Watch Demo Video</button>
+            </div>
+
+            <div style="display:grid; gap:10px; margin-bottom:18px; color:var(--text-secondary); font-size:0.95rem;">
+              ${s.summary.map((p) => `<p style="margin:0;">${PK.escapeHtml(p)}</p>`).join('')}
+            </div>
+
+            <div class="btn-row" style="margin-bottom:20px;">
+              <a class="btn btn-primary" href="${PK.escapeHtml(s.drive_folder)}" target="_blank" rel="noopener">📂 Open ${PK.escapeHtml(s.code)} Google Drive Folder ↗</a>
+              <a class="btn btn-outline" href="${PK.escapeHtml(s.github_repo)}" target="_blank" rel="noopener">💻 GitHub Source (MIT) ↗</a>
+              <a class="btn btn-outline" href="${PK.escapeHtml(s.github_release)}" target="_blank" rel="noopener">🏷 Release ${PK.escapeHtml(tagText)} ↗</a>
+              ${s.zenodo_url ? `<a class="btn btn-emerald" href="${PK.escapeHtml(s.zenodo_url)}" target="_blank" rel="noopener">🏛 Zenodo Archive DOI ↗</a>` : ''}
+            </div>
+
+            <h3 style="font-size:1.05rem; margin:0 0 10px;">Available Hardware Builds (${filteredBuilds.length} of ${s.builds.length} shown)</h3>
+            ${filteredBuilds.length ? `
+              <div class="table-wrap" style="margin-bottom:20px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Platform</th>
+                      <th>Package</th>
+                      <th>Size</th>
+                      <th>Target Headsets</th>
+                      <th>Interaction &amp; Biometric Capabilities</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filteredBuilds.map((b) => `
+                      <tr>
+                        <td><span class="pill ${b.platform === 'pc' ? 'pill-cyan' : 'pill-emerald'}">${PK.escapeHtml(b.platform_label)}</span></td>
+                        <td><a href="${PK.escapeHtml(b.url)}" target="_blank" rel="noopener" style="font-weight:700;">${PK.escapeHtml(b.name)} ↗</a></td>
+                        <td class="mono" style="white-space:nowrap;">${PK.escapeHtml(b.size)}</td>
+                        <td>${PK.escapeHtml(b.headsets)}</td>
+                        <td>${PK.escapeHtml(b.capabilities)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">No builds in this suite match the active hardware filter (switch to All Builds to view).</p>'}
+
+            <div style="display:grid; gap:14px;">
+              ${Object.entries(groupedStudies).map(([grp, items]) => `
+                <div>
+                  <h4 style="font-size:0.94rem; color:var(--accent-cyan); margin:0 0 6px;">${PK.escapeHtml(grp)}</h4>
+                  <ul style="margin:0; padding-left:20px; display:grid; gap:6px; font-size:0.89rem; color:var(--text-secondary);">
+                    ${items.map((st) => `
+                      <li>
+                        ${PK.escapeHtml(st.citation)}
+                        ${st.url ? ` <a href="${PK.escapeHtml(st.url)}" target="_blank" rel="noopener">[Paper / DOI ↗]</a>` : ''}
+                        ${st.dataset ? ` <a href="${PK.escapeHtml(st.dataset)}" target="_blank" rel="noopener" style="color:var(--accent-emerald);">[Zenodo Dataset ↗]</a>` : ''}
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      mount.querySelectorAll('.play-suite-video').forEach((btn) => {
+        btn.addEventListener('click', () => PK.openVideoModal(btn.dataset.yt, btn.dataset.title));
+      });
+    }
+
+    (async function init() {
+      const [software, metrics] = await Promise.all([
+        PK.fetchJson('data/software.json'),
+        PK.fetchJson('data/metrics.json')
+      ]);
+      suites = software.vr_assessments;
+      liveMeta.tmtTag = metrics.open_science.github_releases['TMT-VR'].tag;
+      liveMeta.corsiTag = metrics.open_science.github_releases['Corsi-DearyLiewald-VR'].tag;
+      liveMeta.zenodoViews = metrics.open_science.zenodo_tmt_vr_views;
+      liveMeta.zenodoDownloads = metrics.open_science.zenodo_tmt_vr_downloads;
+
+      document.getElementById('hw-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        hwFilter = btn.dataset.hw;
+        document.querySelectorAll('#hw-filters .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderSuites();
+      });
+
+      renderSuites();
+
+      // Optional non-blocking live refresh from free public GitHub & Zenodo APIs
+      try {
+        const [zRes, gRes] = await Promise.all([
+          fetch('https://zenodo.org/api/records/23751063'),
+          fetch('https://api.github.com/repos/PanosCortese/TMT-VR/releases/latest')
+        ]);
+        let refreshed = false;
+        if (zRes.ok) {
+          const z = await zRes.json();
+          if (z.stats) {
+            liveMeta.zenodoViews = z.stats.views;
+            liveMeta.zenodoDownloads = z.stats.downloads;
+            refreshed = true;
+          }
+        }
+        if (gRes.ok) {
+          const g = await gRes.json();
+          if (g.tag_name) { liveMeta.tmtTag = g.tag_name; refreshed = true; }
+        }
+        if (refreshed) {
+          document.getElementById('live-api-status').textContent = '● Live GitHub & Zenodo APIs Connected';
+          renderSuites();
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

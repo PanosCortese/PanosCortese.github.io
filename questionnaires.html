@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validated Questionnaires (VRNQ, CSQ-VR, GSQ) — Dr. Panagiotis Kourtesis</title>
+  <meta name="description" content="Download validated open-science questionnaires (VRNQ, GSQ, CSQ-VR) in 18+ language editions with scoring cut-offs and APA citations.">
+  <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Validated Psychometric Instruments · Free for Academic &amp; Clinical Research</span>
+        <h1>Questionnaires — VRNQ, GSQ &amp; CSQ-VR</h1>
+        <p class="page-lead">
+          Standardized, open-science questionnaires developed for immersive Virtual Reality software evaluation,
+          cybersickness assessment, and multi-genre video gaming proficiency. Select an instrument below to inspect
+          subscales, validated cut-offs, live citations, and direct language downloads.
+        </p>
+        <div class="btn-row" style="margin-top:14px;">
+          <span class="pill pill-cyan"><strong>3</strong> Validated Instruments</span>
+          <span class="pill pill-emerald"><strong>18</strong> Downloadable Language Editions</span>
+          <span class="pill pill-amber" id="q-total-cites">705+ Combined Citations</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <nav class="selector-grid" role="tablist" aria-label="Select questionnaire" id="q-tabs">
+          <button type="button" class="selector-card active" role="tab" aria-selected="true" data-id="vrnq">
+            <div class="sel-top">
+              <span class="sel-code">VRNQ</span>
+              <span class="pill pill-amber" id="tab-cite-vrnq">350 cites</span>
+            </div>
+            <div style="font-weight:700; margin-bottom:4px;">Virtual Reality Neuroscience Questionnaire</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">2019 · 20 items · 4 domains · 6 languages ready</div>
+          </button>
+
+          <button type="button" class="selector-card" role="tab" aria-selected="false" data-id="gsq">
+            <div class="sel-top">
+              <span class="sel-code">GSQ</span>
+              <span class="pill pill-amber" id="tab-cite-gsq">39 cites</span>
+            </div>
+            <div style="font-weight:700; margin-bottom:4px;">Gaming Skills Questionnaire</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">2023/2024 · 12 items · 6 genres · 5 languages ready</div>
+          </button>
+
+          <button type="button" class="selector-card" role="tab" aria-selected="false" data-id="csqvr">
+            <div class="sel-top">
+              <span class="sel-code">CSQ-VR</span>
+              <span class="pill pill-amber" id="tab-cite-csqvr">316 cites</span>
+            </div>
+            <div style="font-weight:700; margin-bottom:4px;">Cybersickness in Virtual Reality Questionnaire</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">2023 · 6 items · 3 domains · 7 languages ready</div>
+          </button>
+        </nav>
+
+        <div id="detail-panel" class="card" role="tabpanel" aria-live="polite" style="margin-bottom:22px;"></div>
+
+        <section class="card" aria-label="Quick comparison of all three questionnaires">
+          <h2 style="font-size:1.1rem; margin:0 0 12px;">At-a-Glance Comparison (Click a row to inspect &amp; download)</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Instrument</th>
+                  <th>Primary Construct</th>
+                  <th>Items &amp; Scale</th>
+                  <th>Score Range</th>
+                  <th>Ready Languages</th>
+                </tr>
+              </thead>
+              <tbody id="compare-body">
+                <tr data-id="vrnq" style="cursor:pointer;">
+                  <td><strong>VRNQ</strong></td>
+                  <td>VR software quality &amp; VRISE safety thresholds</td>
+                  <td>20 items (1–7 Likert)</td>
+                  <td>20–140 (4 domains: 5–35)</td>
+                  <td>6 ready (+ 7 confirmed)</td>
+                </tr>
+                <tr data-id="gsq" style="cursor:pointer;">
+                  <td><strong>GSQ</strong></td>
+                  <td>Multi-genre video gaming frequency &amp; skill</td>
+                  <td>12 items (1–6 Likert)</td>
+                  <td>12–72 (6 genres: 2–12)</td>
+                  <td>5 ready (+ 1 confirmed)</td>
+                </tr>
+                <tr data-id="csqvr" style="cursor:pointer;">
+                  <td><strong>CSQ-VR</strong></td>
+                  <td>Rapid cybersickness (VRISE) severity</td>
+                  <td>6 items (1–7 Likert)</td>
+                  <td>6–42 (3 domains: 2–14)</td>
+                  <td>7 ready (+ 9 confirmed)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    PK.initShell('questionnaires');
+
+    let INSTRUMENTS = {};
+    let KEY_CITES = { vrnq: 350, csqvr: 316, gsq: 39 };
+
+    function renderInstrument(id) {
+      const item = INSTRUMENTS[id];
+      if (!item) return;
+      const cites = KEY_CITES[item.citations_key] || 0;
+      const panel = document.getElementById('detail-panel');
+
+      const mailto =
+        'mailto:pkourtesis@acg.edu?subject=' + encodeURIComponent(item.emailSubject) +
+        '&body=' + encodeURIComponent(
+          `Dear Dr. Kourtesis,\n\nI am writing regarding the ${item.title}.\n\n- Purpose (research / clinical / new translation):\n- Language version:\n- Affiliation:\n\nBest regards,`
+        );
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.45rem;">${PK.escapeHtml(item.title)}</h2>
+            <div style="font-size:0.92rem; color:var(--accent-cyan); font-weight:600;">${PK.escapeHtml(item.subtitle)}</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="pill pill-amber">${cites} Scholar Citations</span>
+            ${item.badges.map((b) => `<span class="pill">${PK.escapeHtml(b)}</span>`).join('')}
+          </div>
+        </div>
+
+        <p style="color:var(--text-secondary); margin:0 0 16px;">${PK.escapeHtml(item.description)}</p>
+
+        ${item.vrCallout ? `
+          <div style="padding:13px 16px; border-radius:12px; border:1px solid rgba(56,189,248,0.35); background:rgba(56,189,248,0.08); margin-bottom:18px; font-size:0.9rem; color:var(--text-secondary);">
+            ${PK.escapeHtml(item.vrCallout)}
+          </div>
+        ` : ''}
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div style="padding:18px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
+            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent-cyan); margin:0 0 12px;">Subscales &amp; Scoring Guide</h3>
+            <div style="display:grid; gap:10px; margin-bottom:14px;">
+              ${item.subscales.map((s) => `
+                <div style="padding-bottom:8px; border-bottom:1px solid var(--border);">
+                  <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.88rem; font-weight:700;">
+                    <span>${PK.escapeHtml(s.name)}</span>
+                    <span class="mono" style="font-size:0.78rem; color:var(--accent-cyan);">${PK.escapeHtml(s.range)}</span>
+                  </div>
+                  <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">${PK.escapeHtml(s.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div style="display:grid; gap:6px; font-size:0.84rem; color:var(--text-secondary); padding:12px; border-radius:10px; background:var(--bg-subtle);">
+              ${item.scoring.map((line) => `<div>• ${PK.escapeHtml(line)}</div>`).join('')}
+            </div>
+          </div>
+
+          <div style="padding:18px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
+            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent-cyan); margin:0 0 10px;">Download by Language</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.76rem; color:var(--text-muted); margin-bottom:14px;">
+              <span><span class="dot dot-ready"></span> Ready to Download</span>
+              <span><span class="dot dot-requested"></span> Published / Awaiting Copy</span>
+              <span><span class="dot dot-progress"></span> In Validation</span>
+            </div>
+
+            <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px;">
+              Available Now — Direct Google Drive Links (${item.availableLanguages.length})
+            </div>
+            <div class="lang-pills" style="margin-bottom:16px;">
+              ${item.availableLanguages.map((l) => `
+                <a class="lang-link" href="${PK.escapeHtml(l.url)}" target="_blank" rel="noopener" title="${PK.escapeHtml(l.title)}">
+                  <span class="dot dot-ready"></span>${PK.escapeHtml(l.name)} ↗
+                </a>
+              `).join('')}
+            </div>
+
+            ${item.pendingLanguages.length ? `
+              <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px;">
+                Confirmed Translations — Coming Soon (${item.pendingLanguages.length})
+              </div>
+              <div class="lang-pills" style="margin-bottom:14px;">
+                ${item.pendingLanguages.map((l) => `
+                  <span class="lang-pending" title="${l.status === 'requested' ? 'Confirmed via publication or correspondence' : 'Validation in progress'}">
+                    <span class="dot ${l.status === 'requested' ? 'dot-requested' : 'dot-progress'}"></span>${PK.escapeHtml(l.name)}
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div style="font-size:0.82rem; color:var(--text-muted); padding-top:10px; border-top:1px dashed var(--border);">
+              Planning a new cultural adaptation or validation? Click <strong>Contribute / Request Translation</strong> below.
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:14px 16px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border); margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+            <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-cyan);">Primary Citation (APA 7th)</span>
+            <button type="button" class="btn btn-sm btn-outline" id="q-copy-apa">Copy APA Citation</button>
+          </div>
+          <div style="font-size:0.88rem; color:var(--text-secondary);">${PK.escapeHtml(item.citation)}</div>
+          ${item.secondaryCitation ? `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">${PK.escapeHtml(item.secondaryCitation)}</div>` : ''}
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-emerald" href="${PK.escapeHtml(item.englishUrl)}" target="_blank" rel="noopener">Download English ${PK.escapeHtml(item.code)} ↗</a>
+          <a class="btn btn-primary" href="${PK.escapeHtml(item.doiUrl)}" target="_blank" rel="noopener">Read Validation Paper (DOI) ↗</a>
+          ${item.secondaryUrl ? `<a class="btn btn-outline" href="${PK.escapeHtml(item.secondaryUrl)}" target="_blank" rel="noopener">${PK.escapeHtml(item.secondaryLabel)} ↗</a>` : ''}
+          <a class="btn btn-outline" href="${PK.escapeHtml(item.repoUrl)}" target="_blank" rel="noopener">All ${PK.escapeHtml(item.code)} Folders (Drive) ↗</a>
+          <a class="btn btn-outline" href="${mailto}">Contribute / Request Translation</a>
+        </div>
+      `;
+
+      document.getElementById('q-copy-apa').addEventListener('click', () => {
+        PK.copyText(item.citation, `Copied ${item.code} APA citation!`);
+      });
+
+      document.querySelectorAll('#q-tabs .selector-card').forEach((card) => {
+        const match = card.dataset.id === id;
+        card.classList.toggle('active', match);
+        card.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+    }
+
+    (async function init() {
+      const [software, metrics] = await Promise.all([
+        PK.fetchJson('data/software.json'),
+        PK.fetchJson('data/metrics.json')
+      ]);
+      INSTRUMENTS = software.questionnaires;
+      KEY_CITES = metrics.key_paper_citations || KEY_CITES;
+
+      document.getElementById('tab-cite-vrnq').textContent = `${KEY_CITES.vrnq} cites`;
+      document.getElementById('tab-cite-csqvr').textContent = `${KEY_CITES.csqvr} cites`;
+      document.getElementById('tab-cite-gsq').textContent = `${KEY_CITES.gsq} cites`;
+      document.getElementById('q-total-cites').textContent = `${(KEY_CITES.vrnq + KEY_CITES.csqvr + KEY_CITES.gsq).toLocaleString()}+ Combined Citations`;
+
+      document.querySelectorAll('#q-tabs .selector-card').forEach((card) => {
+        card.addEventListener('click', () => renderInstrument(card.dataset.id));
+      });
+      document.querySelectorAll('#compare-body tr').forEach((row) => {
+        row.addEventListener('click', () => {
+          renderInstrument(row.dataset.id);
+          document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      renderInstrument('vrnq');
+    })();
+  </script>
+</body>
+</html>

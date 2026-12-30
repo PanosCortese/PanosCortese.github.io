@@ -1,0 +1,679 @@
+{
+  "last_synced": "2026-12-30",
+  "vr_assessments": [
+    {
+      "id": "corsi-vr",
+      "number": "01",
+      "code": "Corsi-VR",
+      "title": "Corsi Block Test in Virtual Reality (Corsi-VR)",
+      "release": "v2.0.0 (2026)",
+      "license": "MIT License · Unity 2021.3.36f1 HDRP",
+      "youtube_id": "MLilvkyMt-g",
+      "summary": [
+        "An immersive 3D neuropsychological assessment of visuospatial short-term and working memory. Adapted from the classical Corsi Block-Tapping Task, Corsi-VR runs a 27-level adaptive staircase procedure (two trials per span level) using eye-gaze/head-gaze dwell (0.5 s), 6DoF controller ray-casting, or direct hand-tracking pinch/poke interaction.",
+        "Eye-tracking-enabled editions (Varjo Aero, HTC VIVE Pro Eye, HTC VIVE Focus Vision, and Meta Quest Pro) continuously record binocular gaze vectors, target fixation durations, and binocular pupil diameter (mm) to index cognitive workload and physiological arousal across span levels."
+      ],
+      "drive_folder": "https://drive.google.com/drive/folders/1lN7nYoDcxFqymoXNDpNMjyO2KWjmgqV-",
+      "github_repo": "https://github.com/PanosCortese/Corsi-DearyLiewald-VR",
+      "github_release": "https://github.com/PanosCortese/Corsi-DearyLiewald-VR/releases/tag/v2.0.0",
+      "zenodo_url": null,
+      "builds": [
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "CorsiVR_Varjo.zip",
+          "url": "https://drive.google.com/file/d/1PclPrUqgXrwoF0fQ0wLTjPSIPsyOOH_q/view?usp=sharing",
+          "size": "425.3 MB",
+          "headsets": "Varjo Aero, Varjo XR-3 / VR-3",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (0.5 s dwell), 6DoF Controller Ray, Ultraleap Hand Tracking • 200 Hz Binocular Gaze + Pupillometry (mm)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "CorsiVR_ProEye.zip",
+          "url": "https://drive.google.com/file/d/1bhFGhkeJQGqFXu2iUSutZ1rlqOPqlWRg/view?usp=sharing",
+          "size": "426.5 MB",
+          "headsets": "HTC VIVE Pro Eye",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (0.5 s dwell), 6DoF Controller Ray, Hand Tracking • 120 Hz Binocular Gaze + Pupillometry (mm) (SRanipal)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "CorsiVR_OpenXR_PC.zip",
+          "url": "https://drive.google.com/file/d/1PcMCVofgpu9VvZLk1_rKV5eGMqcBq-Hf/view?usp=sharing",
+          "size": "426.5 MB",
+          "headsets": "Universal PCVR (Quest Link, VIVE, Index, WMR)",
+          "eye_tracking": false,
+          "capabilities": "Eye/Head Gaze (0.5 s dwell), 6DoF Controller Ray, OpenXR Hand Tracking"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "CorsiVR_FocusVision.apk",
+          "url": "https://drive.google.com/file/d/1ex2fB4II26Po532RsSPnF9Ji9SQodMTj/view?usp=sharing",
+          "size": "407.6 MB",
+          "headsets": "HTC VIVE Focus Vision, Focus 3 (Eye Tracker), XR Elite",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (0.5 s dwell), 6DoF Controller Ray, Hand Tracking • 120 Hz Binocular Gaze + Pupillometry (mm) (XR_HTC_eye_tracker)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "CorsiVR_QuestPro.apk",
+          "url": "https://drive.google.com/file/d/12vzKTsANSop3y8P25NKZ7pnC61b7KkXX/view?usp=sharing",
+          "size": "409.1 MB",
+          "headsets": "Meta Quest Pro",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (0.5 s dwell), 6DoF Controller Ray, Hand Tracking • Eye Gaze Tracking (XR_EXT_eye_gaze_interaction)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "CorsiVR_OpenXR_Android.apk",
+          "url": "https://drive.google.com/file/d/1KlzHa9MYy-gFVDVa103AUmx5rS2TOV50/view?usp=sharing",
+          "size": "408.1 MB",
+          "headsets": "Universal Standalone (Quest 2/3/3S/Pro, Focus Vision/3)",
+          "eye_tracking": false,
+          "capabilities": "Head/Eye Gaze (0.5 s dwell), 6DoF Controller Ray, OpenXR Hand Tracking"
+        }
+      ],
+      "studies": [
+        {
+          "group": "Validation Study",
+          "citation": "Kourtesis, P., Lizarraga, A., & MacPherson, S. E. (2026). Immersive virtual reality assessments of working memory and psychomotor skills: A comparison between immersive and non-immersive assessments. Journal of Neuropsychology, 20(1), 115–131.",
+          "url": "https://doi.org/10.1111/jnp.70014"
+        },
+        {
+          "group": "Empirical Studies",
+          "citation": "Kourtesis, P., Linnell, J., Amir, R., Argelaguet, F., & MacPherson, S. E. (2023). Cybersickness in Virtual Reality Questionnaire (CSQ-VR): A Validation and Comparison against SSQ and VRSQ. Virtual Worlds, 2(1), 16–35.",
+          "url": "https://doi.org/10.3390/virtualworlds2010002"
+        },
+        {
+          "group": "Empirical Studies",
+          "citation": "Kourtesis, P., Amir, R., Linnell, J., Argelaguet, F., & MacPherson, S. E. (2023). Cybersickness, Cognition, & Motor Skills: The Effects of Music, Gender, and Gaming Experience. IEEE TVCG, 29(5), 2326–2336.",
+          "url": "https://doi.org/10.1109/TVCG.2023.3247062"
+        },
+        {
+          "group": "Empirical Studies",
+          "citation": "Kourtesis, P., Papadopoulou, A., & Roussos, P. (2024). Examination of Cybersickness in Virtual Reality. Virtual Worlds, 3(1), 62–83.",
+          "url": "https://doi.org/10.3390/virtualworlds3010004"
+        },
+        {
+          "group": "Empirical Studies",
+          "citation": "Papaefthymiou, S., Giannakopoulos, A., Roussos, P., & Kourtesis, P. (2024). Mitigating Cybersickness in Virtual Reality: Impact of Eye–Hand Coordination Tasks, Immersion, and Gaming Skills. Virtual Worlds, 3(4), 506–535.",
+          "url": "https://doi.org/10.3390/virtualworlds3040027"
+        }
+      ]
+    },
+    {
+      "id": "dlrtt-vr",
+      "number": "02",
+      "code": "DLRTT-VR",
+      "title": "Deary-Liewald Reaction Time Task in Virtual Reality (DLRTT-VR)",
+      "release": "v2.0.0 (2026)",
+      "license": "MIT License · Unity 2021.3.36f1 HDRP",
+      "youtube_id": "wXdrt0PjNsk",
+      "summary": [
+        "An immersive 3D adaptation of the Deary-Liewald paradigm (Deary, Liewald, & Nissan, 2011) assessing processing speed, attentional orienting, and psychomotor reaction time across Simple Reaction Time (SRT) and Four-Choice Reaction Time (CRT) tasks.",
+        "Combines 3D spatial target presentation with eye-tracking and 6DoF controller/hand tracking to decompose every response into Attentional Orienting Time (AOT), Motor Execution Time (MET), and Total Reaction Time (TRT), plus continuous binocular pupillometry (mm)."
+      ],
+      "drive_folder": "https://drive.google.com/drive/folders/1zJ0eLVT1G7vZX_ofbA404x11GRlCytl6",
+      "github_repo": "https://github.com/PanosCortese/Corsi-DearyLiewald-VR",
+      "github_release": "https://github.com/PanosCortese/Corsi-DearyLiewald-VR/releases/tag/v2.0.0",
+      "zenodo_url": null,
+      "builds": [
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "DearyLiewaldVR_Varjo.zip",
+          "url": "https://drive.google.com/file/d/1QveLG8LbiNQARas24iix7cRurHkOuibx/view?usp=sharing",
+          "size": "425.3 MB",
+          "headsets": "Varjo Aero, Varjo XR-3 / VR-3",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (AOT) + Controller Ray / Hand Tracking (MET) • 200 Hz Binocular Gaze + Pupillometry (mm)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "DearyLiewaldVR_ProEye.zip",
+          "url": "https://drive.google.com/file/d/1pRCgOaKYt6bZEuUHmrJg3406HdkEx_D6/view?usp=sharing",
+          "size": "426.5 MB",
+          "headsets": "HTC VIVE Pro Eye",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (AOT) + Controller Ray / Hand Tracking (MET) • 120 Hz Binocular Gaze + Pupillometry (mm) (SRanipal)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "DearyLiewaldVR_OpenXR_PC.zip",
+          "url": "https://drive.google.com/file/d/1uiXI-irKDRrDr2V7a0-sApn1cFBOsyUr/view?usp=sharing",
+          "size": "426.5 MB",
+          "headsets": "Universal PCVR (Quest Link, VIVE, Index, WMR)",
+          "eye_tracking": false,
+          "capabilities": "Eye/Head Gaze (AOT) + 6DoF Controller Ray / OpenXR Hand Tracking (MET)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "DearyLiewaldVR_FocusVision.apk",
+          "url": "https://drive.google.com/file/d/1IMHBRtzT5UL1X4lWqexsnvroTqKw7EU1/view?usp=sharing",
+          "size": "407.6 MB",
+          "headsets": "HTC VIVE Focus Vision, Focus 3 (Eye Tracker), XR Elite",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (AOT) + Controller Ray / Hand Tracking (MET) • 120 Hz Binocular Gaze + Pupillometry (mm) (XR_HTC_eye_tracker)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "DearyLiewaldVR_QuestPro.apk",
+          "url": "https://drive.google.com/file/d/1yOO5SNB9W9YbaIxaZFNrbmSigNzirwMo/view?usp=sharing",
+          "size": "409.1 MB",
+          "headsets": "Meta Quest Pro",
+          "eye_tracking": true,
+          "capabilities": "Eye Gaze (AOT) + Controller Ray / Hand Tracking (MET) • Eye Gaze Tracking (XR_EXT_eye_gaze_interaction)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "DearyLiewaldVR_OpenXR_Android.apk",
+          "url": "https://drive.google.com/file/d/1lKD8EbReLK15ny_G-bdSOyyguNb_Sx6I/view?usp=sharing",
+          "size": "408.1 MB",
+          "headsets": "Universal Standalone (Quest 2/3/3S/Pro, Focus Vision/3)",
+          "eye_tracking": false,
+          "capabilities": "Head/Eye Gaze (AOT) + 6DoF Controller Ray / OpenXR Hand Tracking (MET)"
+        }
+      ],
+      "studies": [
+        {
+          "group": "Validation Study",
+          "citation": "Kourtesis, P., Lizarraga, A., & MacPherson, S. E. (2026). Immersive virtual reality assessments of working memory and psychomotor skills: A comparison between immersive and non-immersive assessments. Journal of Neuropsychology, 20(1), 115–131.",
+          "url": "https://doi.org/10.1111/jnp.70014"
+        },
+        {
+          "group": "Empirical Studies",
+          "citation": "Kourtesis, P., Linnell, J., Amir, R., Argelaguet, F., & MacPherson, S. E. (2023). Cybersickness in Virtual Reality Questionnaire (CSQ-VR). Virtual Worlds, 2(1), 16–35.",
+          "url": "https://doi.org/10.3390/virtualworlds2010002"
+        },
+        {
+          "group": "Empirical Studies",
+          "citation": "Kourtesis, P., Amir, R., Linnell, J., Argelaguet, F., & MacPherson, S. E. (2023). Cybersickness, Cognition, & Motor Skills. IEEE TVCG, 29(5), 2326–2336.",
+          "url": "https://doi.org/10.1109/TVCG.2023.3247062"
+        }
+      ]
+    },
+    {
+      "id": "tmt-vr",
+      "number": "03",
+      "code": "TMT-VR",
+      "title": "Trail Making Test in Virtual Reality (TMT-VR v1.1.0)",
+      "release": "v1.1.0 (GERIATRIC Horizon Europe)",
+      "license": "MIT License · Unity 2021.3.36f1 URP",
+      "youtube_id": "npki7i4OnwY",
+      "summary": [
+        "Open-source immersive 3D neuropsychological assessment of visual search, processing speed, mental flexibility, and executive task-switching developed under the EU Horizon Europe MSCA project GERIATRIC (Grant Agreement No. 101149390). Adapts Part A (1–25) and Part B (1–A–2–B…13 English / 1–Α–2–Β…13 Greek) across 25 3D targets (~80° span, 3–8 m depth).",
+        "Includes an interactive 8-target guided tutorial, unrecorded 25-target practice run, and recorded 25-target test run automatically exporting a 26-variable CSV record (completion times, wrong-target errors, error-adjusted times, B − A, B / A) in Head-Gaze and Controller Ray-Casting modes."
+      ],
+      "drive_folder": "https://drive.google.com/drive/folders/1MnHGNYisXOoigFsiMttMeBt7PI0k_-mW",
+      "github_repo": "https://github.com/PanosCortese/TMT-VR",
+      "github_release": "https://github.com/PanosCortese/TMT-VR/releases/latest",
+      "zenodo_url": "https://doi.org/10.5281/zenodo.23751063",
+      "builds": [
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "TMTVR_Head_EN_PCVR.zip",
+          "url": "https://drive.google.com/file/d/1Ge9OlvU3ypZ7JutAlVkyqcBjzuD4rsGa/view?usp=sharing",
+          "size": "67.0 MB",
+          "headsets": "All OpenXR PC VR HMDs (Quest Link, VIVE, Varjo, Index)",
+          "eye_tracking": false,
+          "capabilities": "Head-Gaze (0.5 s dwell) · English (1–A–2–B)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "TMTVR_Head_GR_PCVR.zip",
+          "url": "https://drive.google.com/file/d/1IViao3ekr-KI4nPN0VDPltmk64JOY5UT/view?usp=sharing",
+          "size": "67.0 MB",
+          "headsets": "All OpenXR PC VR HMDs (Quest Link, VIVE, Varjo, Index)",
+          "eye_tracking": false,
+          "capabilities": "Head-Gaze (0.5 s dwell) · Greek (1–Α–2–Β)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "TMTVR_Controller_EN_PCVR.zip",
+          "url": "https://drive.google.com/file/d/1DVLO5S6JckqD81CRvC62BtcSQ7ZHezsk/view?usp=sharing",
+          "size": "67.0 MB",
+          "headsets": "All OpenXR PC VR HMDs (Quest Link, VIVE, Varjo, Index)",
+          "eye_tracking": false,
+          "capabilities": "Controller Ray-Casting (0.5 s dwell) · English (1–A–2–B)"
+        },
+        {
+          "platform": "pc",
+          "platform_label": "PC VR (.zip)",
+          "name": "TMTVR_Controller_GR_PCVR.zip",
+          "url": "https://drive.google.com/file/d/1953c5G71c6FR0I7ROPYATzcyqE19UFRu/view?usp=sharing",
+          "size": "67.0 MB",
+          "headsets": "All OpenXR PC VR HMDs (Quest Link, VIVE, Varjo, Index)",
+          "eye_tracking": false,
+          "capabilities": "Controller Ray-Casting (0.5 s dwell) · Greek (1–Α–2–Β)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "TMTVR_Head_EN.apk",
+          "url": "https://drive.google.com/file/d/1WtAsyq4ni7_DVq-ANjlijdKAT8ROpj4s/view?usp=sharing",
+          "size": "90.2 MB",
+          "headsets": "VIVE Focus Vision, Focus 3, Meta Quest 2/3/3S/Pro",
+          "eye_tracking": false,
+          "capabilities": "Head-Gaze (0.5 s dwell) · English (1–A–2–B)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "TMTVR_Head_GR.apk",
+          "url": "https://drive.google.com/file/d/1jA4gzqbbaPIym_uaVhRj-Up6BSXqYYlo/view?usp=sharing",
+          "size": "90.2 MB",
+          "headsets": "VIVE Focus Vision, Focus 3, Meta Quest 2/3/3S/Pro",
+          "eye_tracking": false,
+          "capabilities": "Head-Gaze (0.5 s dwell) · Greek (1–Α–2–Β)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "TMTVR_Controller_EN.apk",
+          "url": "https://drive.google.com/file/d/1oWPFg2gSxZZri2CgCS4ZRGsQnPu_sD1f/view?usp=sharing",
+          "size": "90.2 MB",
+          "headsets": "VIVE Focus Vision, Focus 3, Meta Quest 2/3/3S/Pro",
+          "eye_tracking": false,
+          "capabilities": "Controller Ray-Casting (0.5 s dwell) · English (1–A–2–B)"
+        },
+        {
+          "platform": "apk",
+          "platform_label": "Android (.apk)",
+          "name": "TMTVR_Controller_GR.apk",
+          "url": "https://drive.google.com/file/d/1enmYZrILkdHiuK8T2_LxIqzvTrWA_yxs/view?usp=sharing",
+          "size": "90.2 MB",
+          "headsets": "VIVE Focus Vision, Focus 3, Meta Quest 2/3/3S/Pro",
+          "eye_tracking": false,
+          "capabilities": "Controller Ray-Casting (0.5 s dwell) · Greek (1–Α–2–Β)"
+        }
+      ],
+      "studies": [
+        {
+          "group": "Critical Review",
+          "citation": "Kourtesis, P. (2027). Trail Making Tests in Extended Reality: A Critical Review with Implications for Cognitive Ageing. Virtual Worlds, 6(1), 3.",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=at-VlXQAAAAJ&cstart=20&pagesize=80&citation_for_view=at-VlXQAAAAJ:PR6Y55bgFSsC"
+        },
+        {
+          "group": "Clinical MCI & Cognitive Ageing (GERIATRIC)",
+          "citation": "Kourtesis, P., Ioakeimidou, A., Dimakopoulou, M., Anastasopoulou, C., Roussou, M., Roussos, P., Nega, C., & Beratis, I. N. (2026). Validity, diagnostic accuracy, and feasibility of Trail Making Test in Virtual Reality for mild cognitive impairment. Frontiers in Digital Health, 8, 2011231.",
+          "url": "https://doi.org/10.3389/fdgth.2026.2011231",
+          "dataset": "https://doi.org/10.5281/zenodo.22825095"
+        },
+        {
+          "group": "Clinical MCI & Cognitive Ageing (GERIATRIC)",
+          "citation": "Kourtesis, P., Denaxa, K., Asimakopoulou, L., Anastasopoulou, C., Roussos, P., Roussou, M., Beratis, I. N., & Nega, C. (2026). Age-related cognitive slowing and wrong-target errors on TMT-VR across the adult lifespan. PsyArXiv (submitted to Frontiers in Aging Neuroscience).",
+          "url": "https://doi.org/10.5281/zenodo.22770007",
+          "dataset": "https://doi.org/10.5281/zenodo.22770007"
+        },
+        {
+          "group": "Clinical MCI & Cognitive Ageing (GERIATRIC)",
+          "citation": "Kourtesis, P., Denaxa, K., Asimakopoulou, L., Roussos, P., & Roussou, M. (2026). Ageing, digital literacy, and interaction modality in immersive VR. arXiv:2609.20719.",
+          "url": "https://doi.org/10.48550/arXiv.2609.20719",
+          "dataset": "https://doi.org/10.5281/zenodo.22767741"
+        },
+        {
+          "group": "Clinical MCI & Cognitive Ageing (GERIATRIC)",
+          "citation": "Kourtesis, P., O'Connor, D., & MacPherson, S. E. (2026). Usability, user experience, and acceptability of TMT-VR in younger and older adults. arXiv:2610.24237.",
+          "url": "https://doi.org/10.48550/arXiv.2610.24237",
+          "dataset": "https://doi.org/10.5281/zenodo.23270971"
+        },
+        {
+          "group": "Adult ADHD & Interaction Modalities",
+          "citation": "Kourtesis, P., Giatzoglou, E., Vorias, P., Gounari, K. A., Orfanidou, E., & Nega, C. (2025). Examination of Eye-Tracking, Head-Gaze, and Controller-Based Ray-Casting in TMT-VR. Multimodal Technologies and Interaction, 9(8), 76.",
+          "url": "https://doi.org/10.3390/mti9080076"
+        },
+        {
+          "group": "Adult ADHD & Interaction Modalities",
+          "citation": "Gounari, K. A., Giatzoglou, E., Kemm, R., Beratis, I. N., Nega, C., & Kourtesis, P. (2025). Ecological Validity, Usability, Acceptability, and UX of TMT-VR in Adults with ADHD. Psychiatry International, 6(1), 31.",
+          "url": "https://doi.org/10.3390/psychiatryint6010031"
+        },
+        {
+          "group": "Adult ADHD & Interaction Modalities",
+          "citation": "Giatzoglou, E., Vorias, P., Kemm, R., Karayianni, I., Nega, C., & Kourtesis, P. (2024). Effects of Interaction Modes and Gaming Skills on TMT-VR Performance. Applied Sciences, 14(21), 10010.",
+          "url": "https://doi.org/10.3390/app142110010"
+        }
+      ]
+    }
+  ],
+  "questionnaires": {
+    "vrnq": {
+      "code": "VRNQ",
+      "year": "2019",
+      "citations_key": "vrnq",
+      "title": "Virtual Reality Neuroscience Questionnaire (VRNQ)",
+      "subtitle": "Evaluating Immersive VR Software Quality & Safe Session Duration",
+      "badges": [
+        "20 Items",
+        "7-Point Likert (1–7)",
+        "4 Domains",
+        "Adult + Child (VRNQ-C)"
+      ],
+      "description": "A standardized self-report instrument designed to evaluate the quality of immersive Virtual Reality software for cognitive neuroscience, clinical neuropsychology, and behavioral research. The VRNQ provides validated minimum and parsimonious quality cut-off scores supporting immersive VR sessions up to 55–70 minutes without pertinent adverse symptomatology.",
+      "vrCallout": null,
+      "subscales": [
+        {
+          "name": "User Experience",
+          "range": "5–35 (5 items)",
+          "desc": "Immersion, enjoyment, visual graphics quality, sound quality, and overall experience."
+        },
+        {
+          "name": "Game Mechanics",
+          "range": "5–35 (5 items)",
+          "desc": "Navigation, interaction intuitiveness, physical movement, and responsiveness."
+        },
+        {
+          "name": "In-Game Assistance",
+          "range": "5–35 (5 items)",
+          "desc": "Clarity and helpfulness of tutorials, prompts, instructions, and in-VR guidance."
+        },
+        {
+          "name": "VRISE (Adverse Symptoms)",
+          "range": "5–35 (5 items)",
+          "desc": "Absence/intensity of nausea, disorientation, dizziness, fatigue, and instability."
+        }
+      ],
+      "scoring": [
+        "Total VRNQ Score: Sum of all 20 items (range 20–140); higher scores indicate higher software quality and lower VRISE.",
+        "Minimum Cut-Off: ≥ 25 per domain and ≥ 100 total (adequate baseline quality).",
+        "Parsimonious Cut-Off: ≥ 30 per domain and ≥ 120 total (robust suitability for extended 55–70 min VR sessions)."
+      ],
+      "englishUrl": "https://drive.google.com/drive/folders/1cb5HXRDonwbl-0bsQfiQ2lUvfUpqS84B",
+      "repoUrl": "https://drive.google.com/drive/folders/1uMkXQineLratDYMNijvv86xn7KY2PUi-",
+      "availableLanguages": [
+        {
+          "name": "English (+ Child VRNQ-C)",
+          "url": "https://drive.google.com/drive/folders/1cb5HXRDonwbl-0bsQfiQ2lUvfUpqS84B",
+          "title": "Download English VRNQ & VRNQ-C (.docx / .pdf)"
+        },
+        {
+          "name": "Greek (+ Child Items)",
+          "url": "https://drive.google.com/drive/folders/1zPffSskwkCnw-rxLsj44HA7Je4yArVO2",
+          "title": "Download Greek VRNQ (.docx / .pdf)"
+        },
+        {
+          "name": "German (Eckert / Swiss)",
+          "url": "https://drive.google.com/drive/folders/11WSutmKSO-8gqLgkubjxnKWbyKIEaG8V",
+          "title": "Download German VRNQ adaptations (.pdf / lab.js)"
+        },
+        {
+          "name": "French (Swiss)",
+          "url": "https://drive.google.com/drive/folders/1YJkYEUPCwF-vEUl2twgTTRUnXxrYNc6t",
+          "title": "Download French Swiss VRNQ adaptation (.docx / lab.js)"
+        },
+        {
+          "name": "Chinese",
+          "url": "https://drive.google.com/drive/folders/1fz4qKj_rtMvXmshnc5zx7e92cSJ5kJFY",
+          "title": "Download Chinese VRNQ (Wei Shan, .pdf)"
+        },
+        {
+          "name": "Indonesian (MR)",
+          "url": "https://drive.google.com/drive/folders/1APVHLbSj4tI46pAMXiaArV3xmjAtaPxY",
+          "title": "Download Indonesian VRNQ mixed-reality version (.pdf)"
+        }
+      ],
+      "pendingLanguages": [
+        {
+          "name": "Spanish (CR / ES / CO)",
+          "status": "requested"
+        },
+        {
+          "name": "Italian",
+          "status": "requested"
+        },
+        {
+          "name": "Thai",
+          "status": "requested"
+        },
+        {
+          "name": "Finnish",
+          "status": "requested"
+        },
+        {
+          "name": "Slovenian",
+          "status": "requested"
+        },
+        {
+          "name": "Russian",
+          "status": "requested"
+        },
+        {
+          "name": "Hindi",
+          "status": "progress"
+        }
+      ],
+      "citation": "Kourtesis, P., Collina, S., Doumas, L. A. A., & MacPherson, S. E. (2019). Validation of the Virtual Reality Neuroscience Questionnaire: maximum duration of immersive virtual reality sessions without the presence of pertinent adverse symptomatology. Frontiers in Human Neuroscience, 13, 417. https://doi.org/10.3389/fnhum.2019.00417",
+      "secondaryCitation": null,
+      "doiUrl": "https://doi.org/10.3389/fnhum.2019.00417",
+      "secondaryUrl": null,
+      "secondaryLabel": null,
+      "emailSubject": "VRNQ Questionnaire — Request Copy / Contribute Translation"
+    },
+    "gsq": {
+      "code": "GSQ",
+      "year": "2023 / 2024",
+      "citations_key": "gsq",
+      "title": "Gaming Skills Questionnaire (GSQ)",
+      "subtitle": "Multi-Genre Video Gaming Frequency, Experience & Proficiency",
+      "badges": [
+        "12 Core Items",
+        "6-Point Likert (1–6)",
+        "6 Genres + Total",
+        "~2–3 min"
+      ],
+      "description": "A brief psychometric scale evaluating individual video gaming experience and self-perceived proficiency across six major game genres. Validated via confirmatory factor analysis, the GSQ enables researchers to control for or investigate genre-specific gaming skills as predictors or moderators of cognitive, motor, VR, and affective performance.",
+      "vrCallout": null,
+      "subscales": [
+        {
+          "name": "Sports Games Skill (SpGS)",
+          "range": "2–12 (2 items)",
+          "desc": "Play frequency (1–6) + self-perceived skill (1–6) in sports video games."
+        },
+        {
+          "name": "First-Person Shooters Skill (FPSGS)",
+          "range": "2–12 (2 items)",
+          "desc": "Play frequency + self-perceived skill in first-person shooter games."
+        },
+        {
+          "name": "Role-Playing Games Skill (RPGS)",
+          "range": "2–12 (2 items)",
+          "desc": "Play frequency + self-perceived skill in role-playing games."
+        },
+        {
+          "name": "Action-Adventure Skill (AGS)",
+          "range": "2–12 (2 items)",
+          "desc": "Play frequency + self-perceived skill in action-adventure titles."
+        },
+        {
+          "name": "Strategy Games Skill (StGS)",
+          "range": "2–12 (2 items)",
+          "desc": "Play frequency + self-perceived skill in strategy games."
+        },
+        {
+          "name": "Puzzle Games Skill (PGS)",
+          "range": "2–12 (2 items)",
+          "desc": "Play frequency + self-perceived skill in puzzle games."
+        }
+      ],
+      "scoring": [
+        "Response Anchors: Frequency rated from 1 (Never) to 6 (Everyday); Skill rated from 1 (No skill / experience) to 6 (Expert).",
+        "Genre Subscores (6): Sum of the 2 items per genre (range 2–12 each).",
+        "Total Gaming Skill (TGS): Sum of all 6 genre subscores (range 12–72), yielding 7 total scores."
+      ],
+      "englishUrl": "https://drive.google.com/drive/folders/1w3DWPCIcSucnIBz9LaxhU9lJRB9lafG1",
+      "repoUrl": "https://drive.google.com/drive/folders/1KL26_IbPY3SWv4iQlYkEt5rB_puLTIuM",
+      "availableLanguages": [
+        {
+          "name": "English (Original)",
+          "url": "https://drive.google.com/drive/folders/1w3DWPCIcSucnIBz9LaxhU9lJRB9lafG1",
+          "title": "Download English GSQ (.docx / .pdf)"
+        },
+        {
+          "name": "Greek",
+          "url": "https://drive.google.com/drive/folders/1EQuAY6jccn9hweWwdpSWJYubqBRNFgFg",
+          "title": "Download Greek GSQ (.docx / validation PDFs)"
+        },
+        {
+          "name": "Hungarian",
+          "url": "https://drive.google.com/drive/folders/13-fpAorpcpjA5jCgPAR-AjIFh3xN7e4r",
+          "title": "Download Hungarian GSQ (Mészáros & Horváth, .docx)"
+        },
+        {
+          "name": "Spanish (UCM)",
+          "url": "https://drive.google.com/drive/folders/1QUuxgUJRT5pVbmKmP5Ug_1n2hvhzHtkD",
+          "title": "Download Spanish GSQ (UCM working copy, .docx)"
+        },
+        {
+          "name": "Turkish (GSQ-TR)",
+          "url": "https://drive.google.com/drive/folders/1ibt0py6fq3Ggo1RtzyXTTLRCkuyXVYKd",
+          "title": "Download Turkish GSQ (.pdf)"
+        }
+      ],
+      "pendingLanguages": [
+        {
+          "name": "Finnish (GameON)",
+          "status": "requested"
+        }
+      ],
+      "citation": "Zioga, T., Nega, C., Roussos, P., & Kourtesis, P. (2024). Validation of the Gaming Skills Questionnaire in Adolescence: Effects of Gaming Skills on Cognitive and Affective Functioning. European Journal of Investigation in Health, Psychology and Education, 14(3), 722–752. https://doi.org/10.3390/ejihpe14030048",
+      "secondaryCitation": "Standalone Instrument Reference: Kourtesis, P. (2023). Gaming Skills Questionnaire (GSQ). ResearchGate. https://doi.org/10.13140/RG.2.2.27257.24160",
+      "doiUrl": "https://doi.org/10.3390/ejihpe14030048",
+      "secondaryUrl": "https://doi.org/10.13140/RG.2.2.27257.24160",
+      "secondaryLabel": "Instrument Preprint / DOI",
+      "emailSubject": "GSQ Questionnaire — Request Copy / Contribute Translation"
+    },
+    "csqvr": {
+      "code": "CSQ-VR",
+      "year": "2023",
+      "citations_key": "csqvr",
+      "title": "Cybersickness in Virtual Reality Questionnaire (CSQ-VR)",
+      "subtitle": "Rapid, High-Sensitivity Assessment of VR-Induced Cybersickness",
+      "badges": [
+        "6 Items",
+        "7-Point Likert (1–7)",
+        "3 Domains",
+        "~1–2 min"
+      ],
+      "description": "A concise, psychometrically validated 6-item questionnaire built specifically for immersive Virtual Reality cybersickness assessment. Benchmarked directly against the Simulator Sickness Questionnaire (SSQ) and Virtual Reality Sickness Questionnaire (VRSQ), the CSQ-VR offers superior structural validity, rapid repeated administration (pre-, mid-, and post-immersion), and straightforward additive scoring.",
+      "vrCallout": "In-VR Eye-Tracking UI Version: Also implemented as an immersive in-VR questionnaire interface integrating eye-tracking to capture reading time (gaze tracking), attentional focus (gaze movement), and affective arousal (pupillometry) during VR exposure.",
+      "subscales": [
+        {
+          "name": "Nausea Subscore",
+          "range": "2–14 (2 items)",
+          "desc": "Nausea A (nausea feeling) and Nausea B (dizziness / stomach awareness)."
+        },
+        {
+          "name": "Vestibular Subscore",
+          "range": "2–14 (2 items)",
+          "desc": "Vestibular A (disorientation / vertigo) and Vestibular B (postural instability / imbalance)."
+        },
+        {
+          "name": "Oculomotor Subscore",
+          "range": "2–14 (2 items)",
+          "desc": "Oculomotor A (visually induced fatigue) and Oculomotor B (eyestrain, blurred vision, headache)."
+        }
+      ],
+      "scoring": [
+        "Response Scale: Each item rated on a 7-point Likert scale from 1 (Absent) to 7 (Extreme).",
+        "Domain Subscores (3): Sum of the 2 items per domain (range 2–14 each).",
+        "Total CSQ-VR Score: Sum of all 6 items / 3 subscores (range 6–42); higher scores indicate greater cybersickness severity."
+      ],
+      "englishUrl": "https://drive.google.com/drive/folders/1jSCs3M2iA6SF6D9xW8G4qxckPWfqxZdM",
+      "repoUrl": "https://drive.google.com/drive/folders/1f5vo7STDt8kS90zy1My5EnqM2hkx8iMt",
+      "availableLanguages": [
+        {
+          "name": "English (Original)",
+          "url": "https://drive.google.com/drive/folders/1jSCs3M2iA6SF6D9xW8G4qxckPWfqxZdM",
+          "title": "Download English CSQ-VR (.docx / .pdf)"
+        },
+        {
+          "name": "Greek",
+          "url": "https://drive.google.com/drive/folders/1OdnV4SCQnZI3W9vc5UmUoe9MBKwha0ht",
+          "title": "Download Greek CSQ-VR (.docx / .pdf)"
+        },
+        {
+          "name": "German",
+          "url": "https://drive.google.com/drive/folders/16zVJH3NeA9QYAGg5BPBNj28FN5CXk7F0",
+          "title": "Download German CSQ-VR (Regensburg & Eckert, .docx / .pdf)"
+        },
+        {
+          "name": "French",
+          "url": "https://drive.google.com/drive/folders/1B67ZcpVoZ1sUbeYC_y4IGAiqclfQ-HN1",
+          "title": "Download French CSQ-VR (Poupard, Landry & Mancuso, .docx / .pdf)"
+        },
+        {
+          "name": "Spanish",
+          "url": "https://drive.google.com/drive/folders/1bMLibVuG-vQE4u4I9IyFNBuEvv89H9mo",
+          "title": "Download Spanish CSQ-VR (UCM Madrid & Navarra, .docx / .pdf)"
+        },
+        {
+          "name": "Indonesian",
+          "url": "https://drive.google.com/drive/folders/1zw9pyCZogotoiYcUN17KBIVLU_0yO6mZ",
+          "title": "Download Indonesian CSQ-VR (Sudiarno et al., .docx)"
+        },
+        {
+          "name": "Turkish",
+          "url": "https://drive.google.com/drive/folders/1LSviCN7y0CLI8I2rducZptqxQM8WMqUK",
+          "title": "Download Turkish CSQ-VR (.pdf)"
+        }
+      ],
+      "pendingLanguages": [
+        {
+          "name": "Hungarian",
+          "status": "requested"
+        },
+        {
+          "name": "Finnish",
+          "status": "requested"
+        },
+        {
+          "name": "Japanese",
+          "status": "requested"
+        },
+        {
+          "name": "Korean",
+          "status": "requested"
+        },
+        {
+          "name": "Chinese",
+          "status": "requested"
+        },
+        {
+          "name": "Persian",
+          "status": "requested"
+        },
+        {
+          "name": "Italian",
+          "status": "progress"
+        },
+        {
+          "name": "Arabic",
+          "status": "progress"
+        },
+        {
+          "name": "Thai",
+          "status": "progress"
+        }
+      ],
+      "citation": "Kourtesis, P., Linnell, J., Amir, R., Argelaguet, F., & MacPherson, S. E. (2023). Cybersickness in Virtual Reality Questionnaire (CSQ-VR): A Validation and Comparison against SSQ and VRSQ. Virtual Worlds, 2(1), 16–35. https://doi.org/10.3390/virtualworlds2010002",
+      "secondaryCitation": null,
+      "doiUrl": "https://doi.org/10.3390/virtualworlds2010002",
+      "secondaryUrl": null,
+      "secondaryLabel": null,
+      "emailSubject": "CSQ-VR Questionnaire — Request Copy / Contribute Translation"
+    }
+  }
+}

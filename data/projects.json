@@ -1,0 +1,347 @@
+{
+  "last_synced": "2026-12-30",
+  "funded_projects": [
+    {
+      "id": "geriatric",
+      "acronym": "GERIATRIC",
+      "title": "Gaze and Hand intERactions for enhancing usabIlity and Accessibility of virTual Reality applicatIons in neuropsyChology",
+      "programme": "Horizon Europe — MSCA Fellowship",
+      "grant_id": "101149390",
+      "amount": "€211,658",
+      "role": "Principal Investigator",
+      "dates": "2024 – 2027",
+      "status": "active",
+      "summary": "Develops and clinically validates accessible Immersive Virtual Reality cognitive assessment and training tools incorporating Eye-Tracking (ET) and Finger-Tracking (FT) for early detection of cognitive decline and Mild Cognitive Impairment (MCI) in older adults, releasing open-source software, datasets, and code.",
+      "links": [
+        {
+          "label": "CORDIS Project Page",
+          "url": "https://cordis.europa.eu/project/id/101149390"
+        },
+        {
+          "label": "TMT-VR Open-Source Builds",
+          "url": "vr-assessments.html#tmt-vr"
+        }
+      ]
+    },
+    {
+      "id": "meta-too",
+      "acronym": "META-TOO",
+      "title": "A transfer of knowledge and technology for investigating gender-based inappropriate social interactions in the Metaverse",
+      "programme": "Horizon Europe — Twinning & Widening",
+      "grant_id": "101160266",
+      "amount": "€1,499,790",
+      "role": "Senior Researcher",
+      "dates": "2024 – 2027",
+      "status": "active",
+      "summary": "Coordinates knowledge transfer from INRIA (France) and IDIBAPS (Spain) to NKUA (Greece) to combat cyber-harassment in Social VR: quantifying inappropriate behaviours, designing inclusive avatars, detecting distress via physiological biomarkers, and creating user-protection tools.",
+      "links": [
+        {
+          "label": "META-TOO Website",
+          "url": "https://meta-too.eu/"
+        },
+        {
+          "label": "CORDIS Project Page",
+          "url": "https://cordis.europa.eu/project/id/101160266"
+        }
+      ]
+    },
+    {
+      "id": "genesis",
+      "acronym": "GENESIS",
+      "title": "LeveraGing nEuromarkers for Next-gEn immerSIve Systems",
+      "programme": "EU CHIST-ERA / Horizon Europe",
+      "grant_id": "CHIST-ERA",
+      "amount": "Consortium Funded",
+      "role": "Researcher",
+      "dates": "2022 – 2025",
+      "status": "completed",
+      "summary": "Leverages passive Brain–Computer Interfaces (real-time EEG classification) to detect early neurophysiological markers of cybersickness and VR anomalies, dynamically adapting virtual content to reduce sickness and strengthen embodiment.",
+      "links": [
+        {
+          "label": "CHIST-ERA GENESIS",
+          "url": "https://www.chistera.eu/projects/genesis"
+        }
+      ]
+    },
+    {
+      "id": "tactility",
+      "acronym": "TACTILITY",
+      "title": "TACTIle feedback enriched virtual interaction through virtual realITY and beyond",
+      "programme": "EU Horizon 2020 (H2020-ICT25)",
+      "grant_id": "856718",
+      "amount": "€3,799,946",
+      "role": "Postdoctoral Researcher (INRIA)",
+      "dates": "2019 – 2022",
+      "status": "completed",
+      "summary": "Developed closed-loop transcutaneous electro-tactile stimulation, smart-textile multi-pad electrodes, and electronic skin patches for natural tactile interaction in VR and tele-manipulation across WP-3, WP-5, WP-7, and WP-8.",
+      "links": [
+        {
+          "label": "TACTILITY Website",
+          "url": "https://tactility-h2020.eu/"
+        },
+        {
+          "label": "CORDIS Project Page",
+          "url": "https://cordis.europa.eu/project/id/856718"
+        }
+      ]
+    },
+    {
+      "id": "spaut",
+      "acronym": "SPAUT",
+      "title": "Table Tennis for People with Autism",
+      "programme": "EU ERASMUS+ Sport (89.9% Excellence)",
+      "grant_id": "613711-EPP-1-2019-1-EL-SPO-SCP",
+      "amount": "€333,540",
+      "role": "PI & Project Manager",
+      "dates": "2020 – 2022",
+      "status": "completed",
+      "summary": "Brought together 5 European countries to certify autism-informed table tennis coaches and deliver open-educational VR training scenarios allowing people with Autism to practice rules and motor skills at home before entering courts.",
+      "links": [
+        {
+          "label": "SPAUT Website",
+          "url": "http://www.spaut.eu/"
+        }
+      ]
+    },
+    {
+      "id": "vress",
+      "acronym": "VRESS",
+      "title": "Enhancing Social Skills through Virtual Reality Applications",
+      "programme": "RESEARCH–CREATE–INNOVATE (Greek National)",
+      "grant_id": "T1EDK-02984",
+      "amount": "€356,320",
+      "role": "PI & Project Manager",
+      "dates": "2020 – 2022",
+      "status": "completed",
+      "summary": "Built an adaptive VR Social Stories authoring platform integrated with heart-rate wearables and eye-tracking biobehavioral monitoring so caregivers can tailor low-stress, graded social skills training for individuals with ASD.",
+      "links": [
+        {
+          "label": "VRESS Website",
+          "url": "http://www.vress.eu/"
+        }
+      ]
+    },
+    {
+      "id": "vr-eal",
+      "acronym": "VR-EAL",
+      "title": "Virtual Reality Everyday Assessment Lab (PhD Thesis)",
+      "programme": "University of Edinburgh & MIUR Italy",
+      "grant_id": "PhD Thesis",
+      "amount": "€47,735",
+      "role": "Creator & Doctoral Researcher",
+      "dates": "2016 – 2020",
+      "status": "thesis",
+      "summary": "The first immersive VR neuropsychological battery of everyday cognitive functions — assessing prospective memory, episodic memory, executive functioning (multitasking & planning), and visual/visuospatial/auditory attention with alternating guided tutorials and storyline tasks, zero cybersickness, and strong ecological validity.",
+      "youtube_id": "IHEIvS37Xy8",
+      "links": [
+        {
+          "label": "PhD Thesis DOI",
+          "url": "https://doi.org/10.7488/era/1227"
+        },
+        {
+          "label": "JINS Validation Paper",
+          "url": "https://doi.org/10.1017/S1355617720000764"
+        }
+      ]
+    }
+  ],
+  "xr_demos": [
+    {
+      "title": "Trail Making Test in Virtual Reality (TMT-VR) — Task A & Task B",
+      "category": "Cognitive Assessment",
+      "desc": "Eye-tracking, head-gaze, and controller-based immersive 3D adaptation of TMT Part A (1–25) and Part B (1–A–2–B…13) assessing visual search, processing speed, working memory, and executive task-switching.",
+      "videos": [
+        {
+          "id": "npki7i4OnwY",
+          "label": "Watch Task A Demo"
+        },
+        {
+          "id": "immvIkOyVuA",
+          "label": "Watch Task B Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "Download TMT-VR Builds",
+          "url": "vr-assessments.html#tmt-vr"
+        }
+      ]
+    },
+    {
+      "title": "Corsi Block-Tapping Test in Virtual Reality (Corsi-VR)",
+      "category": "Cognitive Assessment",
+      "desc": "Eye-tracking integrated 3D assessment of visuospatial short-term and working memory, distinguishing attentional encoding deficits from pure working-memory capacity limits.",
+      "videos": [
+        {
+          "id": "MLilvkyMt-g",
+          "label": "Watch Corsi-VR Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "Download Corsi-VR Builds",
+          "url": "vr-assessments.html#corsi-vr"
+        }
+      ]
+    },
+    {
+      "title": "Deary-Liewald Reaction Time Task in VR (DLRTT-VR)",
+      "category": "Cognitive Assessment",
+      "desc": "Eye-tracking integrated Simple & Four-Choice Reaction Time task decomposing Attentional Orienting Time (AOT), Motor Execution Time (MET), and Total Reaction Time with pupillometry.",
+      "videos": [
+        {
+          "id": "wXdrt0PjNsk",
+          "label": "Watch DLRTT-VR Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "Download DLRTT-VR Builds",
+          "url": "vr-assessments.html#dlrtt-vr"
+        }
+      ]
+    },
+    {
+      "title": "Virtual Reality Digit Recall Task (Eye-Tracking Integrated)",
+      "category": "Cognitive Assessment",
+      "desc": "Assesses verbal working memory inside immersive VR while tracking visual focus (gaze-tracking) and cognitive/affective arousal via binocular pupillometry.",
+      "videos": [
+        {
+          "id": "1H8cqci-lFs",
+          "label": "Watch Digit Recall Demo"
+        }
+      ],
+      "links": []
+    },
+    {
+      "title": "In-VR Questionnaire Interface (Eye-Tracking Integrated; CSQ-VR)",
+      "category": "Psychometrics & UI",
+      "desc": "Allows seamless in-headset questionnaire administration (used for CSQ-VR), simultaneously recording reading time (gaze tracking), gaze focus, and affective arousal (pupillometry).",
+      "videos": [
+        {
+          "id": "npW4NKNLXok",
+          "label": "Watch In-VR UI Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "CSQ-VR Downloads",
+          "url": "questionnaires.html"
+        }
+      ]
+    },
+    {
+      "title": "Electrotactile & Vibrotactile Calibration UI + Fitts's Law Task in VR",
+      "category": "Haptics & HCI",
+      "desc": "Interactive VR calibration interface and Fitts's Law motor-perception paradigm evaluating electrotactile and vibrotactile feedback (published in IEEE TVCG 2022 & Computers & Graphics 2023).",
+      "videos": [
+        {
+          "id": "I2VtC-1jV9k",
+          "label": "Watch Haptics Fitts's Law Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "IEEE TVCG Paper",
+          "url": "https://doi.org/10.1109/TVCG.2022.3203003"
+        }
+      ]
+    },
+    {
+      "title": "Virtual Reality Driving Simulation (Attention, Executive Function & EEG)",
+      "category": "Neuroscience & HCI",
+      "desc": "Unity immersive driving simulation designed to study driver attention and executive functioning with synchronized eye-tracking and EEG acquisition.",
+      "videos": [
+        {
+          "id": "ev-fH8iFIu0",
+          "label": "Watch Driving Sim Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "ResearchGate Presentation",
+          "url": "https://www.researchgate.net/publication/341189545_Virtual_Reality_Driving_Simulation_An_experiment_pertaining_to_attentional_and_executive_functioning_processes_while_driving"
+        }
+      ]
+    },
+    {
+      "title": "Data Visualisation of Fluid Dynamics in VR (CFD)",
+      "category": "Scientific Visualization",
+      "desc": "Immersive VR visualization of Computational Fluid Dynamics (velocity magnitude, 3D directional axes, static pressure) in static and transient modes. Collaboration with Scott Towt & Prof. Prash Valluri (Chemical Engineering, Univ. of Edinburgh).",
+      "videos": [
+        {
+          "id": "ZMb2e831CVk",
+          "label": "Static CFD Demo"
+        },
+        {
+          "id": "3QUu5Wsv9_c",
+          "label": "Transient CFD Demo"
+        }
+      ],
+      "links": []
+    },
+    {
+      "title": "WebVR Exhibition — Lin Huiyin",
+      "category": "Digital Humanities",
+      "desc": "Immersive VR and WebVR exhibition of renowned Chinese architect, poetess, and diplomat Lin Huiyin. Collaboration with MA Yiwen Zhi (Digital Humanities, University of Bologna).",
+      "videos": [
+        {
+          "id": "fJMvnU72KFM",
+          "label": "Updated WebVR Demo"
+        },
+        {
+          "id": "sAZ3mD4UY5Y",
+          "label": "Standalone VR Demo"
+        },
+        {
+          "id": "xsiMEQc9pos",
+          "label": "Original WebVR Demo"
+        }
+      ],
+      "links": [
+        {
+          "label": "Exhibition Site",
+          "url": "https://funnydoudou.wordpress.com/"
+        }
+      ]
+    },
+    {
+      "title": "uCreate Studio VR Exhibition",
+      "category": "Education & Outreach",
+      "desc": "Sci-Fi virtual tour showcasing cutting-edge technologies and environmental initiatives at uCreate Studio, University of Edinburgh. Collaboration with Mike Boyd (Head of uCreate Studio).",
+      "videos": [
+        {
+          "id": "tMbRXTj_TJQ",
+          "label": "Watch uCreate VR Tour"
+        }
+      ],
+      "links": []
+    },
+    {
+      "title": "VR Exchange of Data (Encrypted Scientific & Clinical Exchange)",
+      "category": "Cybersecurity & VR",
+      "desc": "Immersive virtual environment featuring synchronous & asynchronous double encryption, video steganography, ID document verification, and two-way confirmation. Collaboration with Dr. Nick Pitropakis (Edinburgh Napier University).",
+      "videos": [],
+      "links": []
+    },
+    {
+      "title": "Singularity Postponed",
+      "category": "Art & Cyberpsychology",
+      "desc": "Immersive creative VR experience exploring the complexity of uploading human cognition and emotion to the cloud. Collaboration with MA Lisa Brown (Edinburgh College of Art, Univ. of Edinburgh).",
+      "videos": [],
+      "links": []
+    },
+    {
+      "title": "Virtual Reality Digital Watch (Open-Source Utility)",
+      "category": "Open-Source Utility",
+      "desc": "Reusable Unity VR digital watch asset designed to strengthen temporal presence and time-based prospective memory paradigms inside immersive virtual environments.",
+      "videos": [],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/PanosCortese/Virtual_Reality_Digital_Watch"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "last_synced": "2026-12-30",
+  "tracks": [
+    {
+      "id": "position",
+      "label": "Academic & Clinical Roles",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "grant",
+      "label": "EU & National Grants",
+      "color": "#34d399"
+    },
+    {
+      "id": "tool",
+      "label": "Open-Source Tools & Scales",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "education",
+      "label": "Education & Qualifications",
+      "color": "#fbbf24"
+    },
+    {
+      "id": "recognition",
+      "label": "Awards & Leadership",
+      "color": "#f472b6"
+    }
+  ],
+  "spans": [
+    {
+      "label": "BSc Psychology (SUNY)",
+      "start": 2006,
+      "end": 2010,
+      "track": "education",
+      "country": "Greece"
+    },
+    {
+      "label": "Clinical Psychology & ALS Hellas",
+      "start": 2010,
+      "end": 2013,
+      "track": "position",
+      "country": "Greece"
+    },
+    {
+      "label": "MSc Neuropsychology (Strasbourg & Edin.)",
+      "start": 2013,
+      "end": 2016,
+      "track": "education",
+      "country": "UK"
+    },
+    {
+      "label": "Dual PhD & VR-EAL (Edinburgh / Naples)",
+      "start": 2016,
+      "end": 2020,
+      "track": "education",
+      "country": "UK"
+    },
+    {
+      "label": "Postdoc — INRIA & H2020 TACTILITY",
+      "start": 2020,
+      "end": 2022,
+      "track": "grant",
+      "country": "France"
+    },
+    {
+      "label": "SPAUT & VRESS Projects (PI / PM)",
+      "start": 2020,
+      "end": 2023,
+      "track": "grant",
+      "country": "Greece"
+    },
+    {
+      "label": "CHIST-ERA GENESIS (Passive BCI)",
+      "start": 2022,
+      "end": 2025,
+      "track": "grant",
+      "country": "France"
+    },
+    {
+      "label": "Visiting Academic (Univ. of Edinburgh)",
+      "start": 2022,
+      "end": 2027,
+      "track": "position",
+      "country": "UK"
+    },
+    {
+      "label": "Asst. Professor & PsyNet Lab Head (ACG)",
+      "start": 2023,
+      "end": 2027,
+      "track": "position",
+      "country": "Greece"
+    },
+    {
+      "label": "Horizon Europe META-TOO (€1.5M)",
+      "start": 2024,
+      "end": 2027,
+      "track": "grant",
+      "country": "Greece"
+    },
+    {
+      "label": "Horizon Europe GERIATRIC (€212K, PI)",
+      "start": 2024,
+      "end": 2027,
+      "track": "grant",
+      "country": "Greece"
+    }
+  ],
+  "events": [
+    {
+      "year": 2027,
+      "date_label": "2026 – 2027",
+      "track": "tool",
+      "country": "Greece",
+      "active": true,
+      "title": "Open-Source VR Cognitive Suite & TMT-VR Critical Review",
+      "org": "ACG PsyNet Lab · NKUA · University of Edinburgh",
+      "summary": "Released TMT-VR v1.1.0 (Zenodo + 8 OpenXR builds) and Corsi-VR / DLRTT-VR v2.0.0 (12 PCVR & Standalone builds with eye-tracking & pupillometry), alongside clinical MCI validation in Frontiers in Digital Health and the 2027 Virtual Worlds XR TMT critical review.",
+      "tags": [
+        "TMT-VR v1.1.0",
+        "Corsi-VR v2.0.0",
+        "DLRTT-VR v2.0.0",
+        "Open Science"
+      ],
+      "links": [
+        {
+          "label": "VR Assessments",
+          "url": "vr-assessments.html"
+        },
+        {
+          "label": "GitHub Releases",
+          "url": "https://github.com/PanosCortese"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "date_label": "2026 – Present",
+      "track": "recognition",
+      "country": "Greece",
+      "active": true,
+      "title": "Expert Panel Member — Hellenic Centre for Defence Innovation (ELKAK)",
+      "org": "Ministry of National Defence, Greece",
+      "summary": "Appointed member of the national Working Group on 'Immersive Training & Simulation Sciences'. Also surpassed 2,774 Google Scholar citations (985 in 2026 alone), h-index 25, and 201 verified peer reviews across 42 journals.",
+      "tags": [
+        "National Advisory",
+        "h-index 25",
+        "201 Peer Reviews"
+      ],
+      "links": [
+        {
+          "label": "Living Web CV",
+          "url": "cv.html#editorial"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "date_label": "09/2024 – 02/2027",
+      "track": "grant",
+      "country": "Greece",
+      "active": true,
+      "title": "PI & Marie Skłodowska-Curie Fellow — Horizon Europe GERIATRIC (€211,658)",
+      "org": "National and Kapodistrian University of Athens (Psychology & Informatics)",
+      "summary": "Principal Investigator on Horizon Europe MSCA Fellowship (Grant 101149390) advancing eye-tracking and hand-tracking immersive VR cognitive assessments for early detection of cognitive decline in older adults and MCI.",
+      "tags": [
+        "Horizon Europe MSCA",
+        "€211,658",
+        "Principal Investigator"
+      ],
+      "links": [
+        {
+          "label": "CORDIS 101149390",
+          "url": "https://cordis.europa.eu/project/id/101149390"
+        },
+        {
+          "label": "Projects",
+          "url": "projects.html#geriatric"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "date_label": "07/2024 – Present",
+      "track": "position",
+      "country": "Greece",
+      "active": true,
+      "title": "Head of PsyNet Lab & Leader of Neuro-HCI XR Research Team",
+      "org": "The American College of Greece (ACG Research Centre)",
+      "summary": "Directing research programmes and biometric/XR infrastructure (EEG, eye-tracking, ECG, GSR, VR/AR/MR), supervising faculty and student researchers, and building interdisciplinary industry collaborations.",
+      "tags": [
+        "Lab Director",
+        "Biometrics & XR",
+        "ACG"
+      ],
+      "links": [
+        {
+          "label": "ACG Faculty Profile",
+          "url": "https://www.acg.edu/faculty/panagiotis-kourtesis/"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "date_label": "05/2024 – 05/2027",
+      "track": "grant",
+      "country": "Greece",
+      "active": true,
+      "title": "Senior Researcher — Horizon Europe META-TOO (€1,499,790)",
+      "org": "NKUA (Coordinator) with INRIA (France) & IDIBAPS (Spain)",
+      "summary": "Horizon Europe Twinning project (Grant 101160266) tackling gender-based harassment in Social VR / Metaverse environments through inclusive avatars, physiological biomarkers, and protective XR tools.",
+      "tags": [
+        "Horizon Europe",
+        "€1,499,790",
+        "Metaverse Safety"
+      ],
+      "links": [
+        {
+          "label": "meta-too.eu",
+          "url": "https://meta-too.eu/"
+        },
+        {
+          "label": "CORDIS 101160266",
+          "url": "https://cordis.europa.eu/project/id/101160266"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "date_label": "09/2023 – Present",
+      "track": "position",
+      "country": "Greece",
+      "active": true,
+      "title": "Assistant Professor of Cognitive Psychology (Research Track)",
+      "org": "Department of Psychology, The American College of Greece, Athens",
+      "summary": "Teaching Cognitive Psychology, Research Methods & Statistics, and Advanced Topics; supervising honours, MSc, and PhD theses alongside editorial roles at Frontiers in Psychology, Frontiers in VR, and Virtual Worlds.",
+      "tags": [
+        "Faculty Appointment",
+        "Teaching & Supervision"
+      ],
+      "links": [
+        {
+          "label": "Teaching in CV",
+          "url": "cv.html#teaching"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "date_label": "2023 – 2024",
+      "track": "tool",
+      "country": "Greece",
+      "active": false,
+      "title": "Launch & Validation of CSQ-VR (316+ Citations) & GSQ Instruments",
+      "org": "Virtual Worlds & EJIHPE — Global Multi-Language Open Science",
+      "summary": "Published the Cybersickness in Virtual Reality Questionnaire (CSQ-VR, with in-VR eye-tracking UI) and the Gaming Skills Questionnaire (GSQ). Both instruments are now adopted globally across 15+ languages.",
+      "tags": [
+        "CSQ-VR (316 cites)",
+        "GSQ",
+        "Open Instruments"
+      ],
+      "links": [
+        {
+          "label": "Download Questionnaires",
+          "url": "questionnaires.html"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "date_label": "09/2022 – Present",
+      "track": "position",
+      "country": "UK",
+      "active": true,
+      "title": "Visiting Academic (Edinburgh) & Senior Researcher / Lecturer (NKUA)",
+      "org": "University of Edinburgh (UK) & National and Kapodistrian University of Athens",
+      "summary": "Appointed Visiting Academic in Psychology at Edinburgh (co-establishing a VR lab and co-supervising MSc/PhD researchers) and Lecturer in NKUA's MSc in Cyberpsychology.",
+      "tags": [
+        "Visiting Academic",
+        "MSc Cyberpsychology"
+      ],
+      "links": [
+        {
+          "label": "Edinburgh Profile",
+          "url": "https://edwebprofiles.ed.ac.uk/profile/dr-panagiotis-kourtesis"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "date_label": "02/2022",
+      "track": "education",
+      "country": "France",
+      "active": false,
+      "title": "French National Qualification — Maître de Conférences & Chargé de Recherche",
+      "org": "Conseil National des Universités (CNU), Section 16: Psychologie et Ergonomie",
+      "summary": "Awarded official French national academic qualification for Assistant Professor and Researcher roles in Psychology and Ergonomics, alongside IEEE TVCG & IEEE Transactions on Haptics publications.",
+      "tags": [
+        "CNU Qualification",
+        "IEEE TVCG",
+        "IEEE ToH"
+      ],
+      "links": [
+        {
+          "label": "Education in CV",
+          "url": "cv.html#education"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "date_label": "01/2022 – 01/2025",
+      "track": "grant",
+      "country": "France",
+      "active": false,
+      "title": "EU CHIST-ERA GENESIS — Passive Brain–Computer Interfaces in VR",
+      "org": "INRIA & European Consortium",
+      "summary": "Investigated real-time EEG neurophysiological markers of cybersickness and breaks in presence/embodiment to enable adaptive, BCI-informed VR systems.",
+      "tags": [
+        "CHIST-ERA",
+        "Passive BCI",
+        "EEG + VR"
+      ],
+      "links": [
+        {
+          "label": "CHIST-ERA GENESIS",
+          "url": "https://www.chistera.eu/projects/genesis"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "date_label": "10/2020 – 10/2022",
+      "track": "grant",
+      "country": "France",
+      "active": false,
+      "title": "Postdoctoral Researcher — INRIA Rennes & EU H2020 TACTILITY (€3,799,946)",
+      "org": "INRIA Centre de Recherche Rennes Bretagne Atlantique (HYBRID Team)",
+      "summary": "Led experimental perception, calibration, and Fitts's law haptics studies across WP-3, WP-5, WP-7, and WP-8 on wearable electrotactile stimulation in VR; taught MSc VR & Multi-Sensory Interaction at Université de Rennes.",
+      "tags": [
+        "H2020 TACTILITY",
+        "€3.8M",
+        "INRIA HYBRID"
+      ],
+      "links": [
+        {
+          "label": "Projects",
+          "url": "projects.html#tactility"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "date_label": "2020 – 2023",
+      "track": "grant",
+      "country": "Greece",
+      "active": false,
+      "title": "PI & Project Manager — SPAUT (€333,540) & VRESS (€356,320)",
+      "org": "Habilis LTD & European/Greek Consortia (ERASMUS+ & Research-Create-Innovate)",
+      "summary": "Directed VR training and multimodal social-story platforms (integrating heart-rate & eye-tracking biometrics) supporting motor and social skills for people with Autism Spectrum Disorder (SPAUT scored 89.9% Excellence).",
+      "tags": [
+        "ERASMUS+ SPAUT",
+        "VRESS",
+        "Autism VR"
+      ],
+      "links": [
+        {
+          "label": "Projects",
+          "url": "projects.html#spaut"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "date_label": "2019",
+      "track": "tool",
+      "country": "UK",
+      "active": false,
+      "title": "Published VRNQ (350+ Citations) & Named Stanford/Elsevier Top 2% Scientist",
+      "org": "Frontiers in Human Neuroscience · University of Edinburgh",
+      "summary": "Published the Virtual Reality Neuroscience Questionnaire (VRNQ) and VR HMD technological meta-analysis (560+ combined citations), establishing gold-standard guidelines for safe extended VR research sessions.",
+      "tags": [
+        "VRNQ (350 cites)",
+        "Top 2% Scientist"
+      ],
+      "links": [
+        {
+          "label": "Top 2% Profile",
+          "url": "https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year"
+        },
+        {
+          "label": "Questionnaires",
+          "url": "questionnaires.html"
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "date_label": "11/2016 – 09/2020",
+      "track": "education",
+      "country": "UK",
+      "active": false,
+      "title": "Dual PhD in Experimental Psychology & Cognitive Neuroscience (No Corrections)",
+      "org": "University of Edinburgh (UK) & Suor Orsola Benincasa University of Naples (Italy)",
+      "summary": "Funded by EU & Italian MIUR (€47,735). Created VR-EAL — the first immersive VR neuropsychological battery of everyday cognitive functions. Also completed Goldsmiths VR/Unity3D Specialisation (1st Class) and coordinated uCreate Studio VR/XR workshops.",
+      "tags": [
+        "Dual PhD",
+        "VR-EAL",
+        "Passed w/ No Corrections"
+      ],
+      "links": [
+        {
+          "label": "PhD Thesis DOI",
+          "url": "https://doi.org/10.7488/era/1227"
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "date_label": "10/2015 – 10/2016",
+      "track": "position",
+      "country": "UK",
+      "active": false,
+      "title": "Clinical Research Assistant / Assistant Psychologist — NHS Lothian",
+      "org": "Astley Ainslie Hospital, Edinburgh · CAS Award Winner (2016)",
+      "summary": "Conducted clinical neuropsychological assessments, cognitive stimulation groups, and clinical reporting following 1st Class MSc in Human Cognitive Neuropsychology at Edinburgh (Greek ECAS & ACE-III validation in ALS and Alzheimer's).",
+      "tags": [
+        "NHS Lothian",
+        "CAS Award 2016",
+        "MSc 1st Class"
+      ],
+      "links": [
+        {
+          "label": "Clinical Experience",
+          "url": "cv.html#experience"
+        }
+      ]
+    },
+    {
+      "year": 2013,
+      "date_label": "2013 – 2015",
+      "track": "education",
+      "country": "France",
+      "active": false,
+      "title": "MSc Studies in Cognitive & Clinical Neuropsychology (Strasbourg → Edinburgh)",
+      "org": "Université de Strasbourg (France) & University of Edinburgh (UK)",
+      "summary": "Completed graduate training in cognitive and clinical neuropsychology across France and Scotland, culminating in First-Class honours MSc research on neurodegenerative screening tools.",
+      "tags": [
+        "MSc Strasbourg",
+        "MSc Edinburgh",
+        "Neuropsychology"
+      ],
+      "links": [
+        {
+          "label": "Education in CV",
+          "url": "cv.html#education"
+        }
+      ]
+    },
+    {
+      "year": 2010,
+      "date_label": "09/2010 – 08/2013",
+      "track": "position",
+      "country": "Greece",
+      "active": false,
+      "title": "Founding Member & Psychologist — ALS Hellas Patient Association",
+      "org": "ALS Hellas (Scientific Committee) & AKTIOS Elderly Care Units, Athens",
+      "summary": "Co-founded ALS Hellas, providing psychological counselling to patients and families alongside clinical placement in elderly cognitive stimulation after graduating BSc Psychology (1st Class, Top 5 Distinction, SUNY Empire State College, 2006–2010).",
+      "tags": [
+        "ALS Hellas Co-Founder",
+        "BSc Top 5 Distinction",
+        "Clinical Roots"
+      ],
+      "links": [
+        {
+          "label": "Living Web CV",
+          "url": "cv.html#experience"
+        }
+      ]
+    }
+  ]
+}

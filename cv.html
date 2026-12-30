@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Vitae (Living Web CV) — Dr. Panagiotis Kourtesis</title>
+  <meta name="description" content="Living Web Curriculum Vitae of Dr. Panagiotis Kourtesis — Assistant Professor of Cognitive Psychology (ACG), Senior Researcher & MSCA Fellow (NKUA), Visiting Academic (University of Edinburgh). Always synced with Google Scholar & ORCID.">
+  <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:18px;">
+          <div style="display:flex; align-items:center; gap:16px; max-width:780px;">
+            <img class="hero-avatar no-print" src="assets/images/panos-avatar.jpg" alt="Dr. Panagiotis Kourtesis">
+            <div>
+              <span class="eyebrow no-print" id="cv-updated-badge">Living Web CV · Auto-Synced December 2026</span>
+              <h1 style="margin-bottom:6px;" id="cv-name">Dr. Panagiotis (Panos) Kourtesis, PhD</h1>
+              <p class="page-lead" id="cv-tagline" style="font-size:0.95rem;"></p>
+            </div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
+            <a class="btn btn-outline" href="timeline.html">Visual Timeline →</a>
+          </div>
+        </div>
+
+        <div id="cv-contact-strip" style="display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:16px; font-size:0.86rem; color:var(--text-secondary);"></div>
+        <div id="cv-tags-strip" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container cv-layout">
+        <!-- Sticky TOC Sidebar -->
+        <aside class="cv-sidebar no-print" aria-label="CV Navigation">
+          <h3>Sections</h3>
+          <input type="search" id="cv-search" class="input" placeholder="Filter CV text..." style="width:100%; padding:8px 10px; font-size:0.82rem; margin-bottom:10px;">
+          <ul class="cv-toc-list">
+            <li><a href="#sec-metrics">Impact &amp; Metrics</a></li>
+            <li><a href="#sec-interests">1. Research Interests</a></li>
+            <li><a href="#sec-education">2. Education &amp; Qualifications</a></li>
+            <li><a href="#sec-experience">3. Professional Experience</a></li>
+            <li><a href="#sec-teaching">4. Teaching Experience</a></li>
+            <li><a href="#sec-supervision">5–6. PhD &amp; MSc Supervision</a></li>
+            <li><a href="#sec-talks">7. Invited &amp; Conference Talks</a></li>
+            <li><a href="#sec-publications">8. Scientific Publications</a></li>
+            <li><a href="#sec-editorial">9. Editorial &amp; Peer Review</a></li>
+            <li><a href="#sec-funding">10. Research Grants &amp; Funding</a></li>
+            <li><a href="#sec-awards">11. Awards &amp; Distinctions</a></li>
+            <li><a href="#sec-memberships">12. Scientific Societies</a></li>
+          </ul>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:0.76rem; color:var(--text-muted);">
+            <strong>Native Web CV:</strong> No manual PDF needed — click <em>Print / Save as PDF</em> for a print-formatted academic copy synced with live metrics.
+          </div>
+        </aside>
+
+        <!-- CV Content Body -->
+        <div id="cv-content">
+          <section id="sec-metrics" class="cv-section-card">
+            <h2>Live Bibliometric &amp; Open-Science Impact</h2>
+            <div class="kpi-grid" style="grid-template-columns:repeat(4, minmax(0, 1fr)); margin-bottom:0;" id="cv-metrics-grid"></div>
+          </section>
+
+          <section id="sec-interests" class="cv-section-card">
+            <h2>1. Research Interests</h2>
+            <p id="cv-interests" style="margin:0; color:var(--text-secondary);"></p>
+          </section>
+
+          <section id="sec-education" class="cv-section-card">
+            <h2>2. Education &amp; National Qualifications</h2>
+            <div id="cv-education"></div>
+          </section>
+
+          <section id="sec-experience" class="cv-section-card">
+            <h2>3. Professional Experience</h2>
+            <h3 style="font-size:1rem; color:var(--text-primary); margin:12px 0 10px;">3.1 Academic &amp; Research</h3>
+            <div id="cv-exp-academic"></div>
+            <h3 style="font-size:1rem; color:var(--text-primary); margin:20px 0 10px;">3.2 Clinical Psychology</h3>
+            <div id="cv-exp-clinical"></div>
+          </section>
+
+          <section id="sec-teaching" class="cv-section-card">
+            <h2>4. Teaching Experience</h2>
+            <div id="cv-teaching"></div>
+          </section>
+
+          <section id="sec-supervision" class="cv-section-card">
+            <h2>5. Doctoral Supervision &amp; 6. Master's Supervision</h2>
+            <h3 style="font-size:1rem; margin:0 0 10px;">Doctoral Dissertations (PhD)</h3>
+            <div id="cv-phd"></div>
+            <h3 style="font-size:1rem; margin:18px 0 10px;">Master's Programmes (MSc)</h3>
+            <ul id="cv-msc" style="margin:0; padding-left:20px; color:var(--text-secondary);"></ul>
+          </section>
+
+          <section id="sec-talks" class="cv-section-card">
+            <h2>7. Invited &amp; Conference Presentations</h2>
+            <div id="cv-talks"></div>
+          </section>
+
+          <section id="sec-publications" class="cv-section-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+              <h2 style="border:none; padding:0; margin:0;">8. Scientific Publications (<span id="cv-pub-count">54</span>)</h2>
+              <div class="btn-row no-print">
+                <button type="button" class="filter-pill active" id="cv-pubs-all-btn">All 54 (Newest First)</button>
+                <button type="button" class="filter-pill" id="cv-pubs-top-btn">Top 15 Cited</button>
+                <a class="btn btn-sm btn-outline" href="publications.html">Interactive Filter Hub →</a>
+              </div>
+            </div>
+            <ol id="cv-pubs-list" style="padding-left:22px; margin:0; display:grid; gap:9px; font-size:0.9rem; color:var(--text-secondary);"></ol>
+          </section>
+
+          <section id="sec-editorial" class="cv-section-card">
+            <h2>9. Editorial Roles, Peer Review &amp; Conference Committees</h2>
+            <div id="cv-editorial"></div>
+          </section>
+
+          <section id="sec-funding" class="cv-section-card">
+            <h2>10. Research Projects &amp; Competitive Funding (€6.2M+)</h2>
+            <div id="cv-funding"></div>
+          </section>
+
+          <section id="sec-awards" class="cv-section-card">
+            <h2>11. Awards &amp; Distinctions</h2>
+            <div id="cv-awards"></div>
+          </section>
+
+          <section id="sec-memberships" class="cv-section-card">
+            <h2>12. Membership in Scientific Societies</h2>
+            <ul id="cv-memberships" class="grid-2" style="margin:0; padding-left:20px; gap:6px 24px; color:var(--text-secondary); font-size:0.9rem;"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    PK.initShell('cv');
+
+    let cvPubs = [];
+
+    function renderCvPubs(mode) {
+      const list = mode === 'top'
+        ? [...cvPubs].sort((a, b) => b.citations - a.citations).slice(0, 15)
+        : cvPubs;
+      document.getElementById('cv-pubs-list').innerHTML = list.map((p) => `
+        <li>
+          ${PK.escapeHtml(p.authors)} (${p.year}).
+          <strong style="color:var(--text-primary);">${PK.escapeHtml(p.title)}</strong>.
+          <em>${PK.escapeHtml(p.venue)}</em>.
+          ${p.doi ? `<a href="https://doi.org/${PK.escapeHtml(p.doi)}" target="_blank" rel="noopener">doi:${PK.escapeHtml(p.doi)}</a>` : (p.url ? `<a href="${PK.escapeHtml(p.url)}" target="_blank" rel="noopener">Link ↗</a>` : '')}
+          ${p.citations > 0 ? `<span class="mono" style="font-size:0.78rem; color:var(--accent-amber); margin-left:4px;">[${p.citations} cites]</span>` : ''}
+        </li>
+      `).join('');
+    }
+
+    (async function init() {
+      const [cv, metrics, pubsData] = await Promise.all([
+        PK.fetchJson('data/cv.json'),
+        PK.fetchJson('data/metrics.json'),
+        PK.fetchJson('data/publications.json')
+      ]);
+
+      cvPubs = pubsData.publications;
+
+      document.getElementById('cv-updated-badge').textContent = `Living Web CV · Last Synced ${metrics.last_synced}`;
+      document.getElementById('cv-name').textContent = cv.header.name;
+      document.getElementById('cv-tagline').textContent = cv.header.tagline;
+
+      document.getElementById('cv-contact-strip').innerHTML = [
+        ...cv.header.emails.map((e) => `<span><strong>${PK.escapeHtml(e.label)}:</strong> <a href="mailto:${PK.escapeHtml(e.address)}">${PK.escapeHtml(e.address)}</a></span>`),
+        ...cv.header.profiles.map((p) => `<span><strong>${PK.escapeHtml(p.label)}:</strong> <a href="${PK.escapeHtml(p.url)}" target="_blank" rel="noopener">${PK.escapeHtml(p.value)}</a></span>`)
+      ].join('');
+
+      document.getElementById('cv-tags-strip').innerHTML = cv.header.tags
+        .map((t) => `<span class="pill pill-cyan">${PK.escapeHtml(t)}</span>`)
+        .join('');
+
+      const gs = metrics.google_scholar;
+      const orc = metrics.orcid;
+      document.getElementById('cv-metrics-grid').innerHTML = `
+        <div class="kpi-card accent-cyan"><span class="kpi-value">${gs.citations_all.toLocaleString()}</span><span class="kpi-label">Citations</span><span class="kpi-sub">${gs.citations_since_2021.toLocaleString()} since 2021</span></div>
+        <div class="kpi-card accent-emerald"><span class="kpi-value">${gs.h_index_all} / ${gs.i10_index_all}</span><span class="kpi-label">h-index / i10</span><span class="kpi-sub">Google Scholar</span></div>
+        <div class="kpi-card"><span class="kpi-value">${gs.indexed_publications} / ${orc.works_count}</span><span class="kpi-label">Scholar / ORCID Works</span><span class="kpi-sub">14/14 Public Access</span></div>
+        <div class="kpi-card accent-violet"><span class="kpi-value">${orc.peer_reviews_total}</span><span class="kpi-label">Verified Peer Reviews</span><span class="kpi-sub">${orc.peer_review_venues} journals (ORCID)</span></div>
+      `;
+
+      document.getElementById('cv-interests').textContent = cv.research_interests;
+
+      document.getElementById('cv-education').innerHTML = cv.education.map((e) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(e.title)}</span>
+            <span class="cv-role-dates">${PK.escapeHtml(e.dates)}</span>
+          </div>
+          <div class="cv-role-org">${PK.escapeHtml(e.org)}</div>
+          ${e.details ? `<p>${PK.escapeHtml(e.details)}</p>` : ''}
+        </div>
+      `).join('');
+
+      const renderRoles = (arr) => arr.map((r) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(r.title)}</span>
+            <span class="cv-role-dates">${PK.escapeHtml(r.dates)}</span>
+          </div>
+          <div class="cv-role-org">${PK.escapeHtml(r.org)}</div>
+          ${r.desc ? `<p>${PK.escapeHtml(r.desc)}</p>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('cv-exp-academic').innerHTML = renderRoles(cv.experience_academic);
+      document.getElementById('cv-exp-clinical').innerHTML = renderRoles(cv.experience_clinical);
+
+      document.getElementById('cv-teaching').innerHTML = cv.teaching.map((t) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(t.title)}</span>
+            <span class="cv-role-dates">${PK.escapeHtml(t.dates)}</span>
+          </div>
+          <p>${PK.escapeHtml(t.desc)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('cv-phd').innerHTML = cv.phd_supervision.map((s) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(s.student)} (${PK.escapeHtml(s.role)})</span>
+            <span class="cv-role-dates">${PK.escapeHtml(s.dates)}</span>
+          </div>
+          <div class="cv-role-org">${PK.escapeHtml(s.institution)}</div>
+          <p><em>${PK.escapeHtml(s.topic)}</em></p>
+        </div>
+      `).join('');
+
+      document.getElementById('cv-msc').innerHTML = cv.msc_supervision.map((m) => `<li style="margin-bottom:5px;">${PK.escapeHtml(m)}</li>`).join('');
+
+      document.getElementById('cv-talks').innerHTML = cv.talks.map((t) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(t.event)} (${PK.escapeHtml(t.location)})</span>
+            <span class="cv-role-dates">${t.year}</span>
+          </div>
+          <p>"${PK.escapeHtml(t.title)}"</p>
+        </div>
+      `).join('');
+
+      document.getElementById('cv-pub-count').textContent = cvPubs.length;
+      renderCvPubs('all');
+
+      document.getElementById('cv-pubs-all-btn').addEventListener('click', (e) => {
+        e.target.classList.add('active');
+        document.getElementById('cv-pubs-top-btn').classList.remove('active');
+        renderCvPubs('all');
+      });
+      document.getElementById('cv-pubs-top-btn').addEventListener('click', (e) => {
+        e.target.classList.add('active');
+        document.getElementById('cv-pubs-all-btn').classList.remove('active');
+        renderCvPubs('top');
+      });
+
+      const ed = cv.editorial;
+      document.getElementById('cv-editorial').innerHTML = `
+        <div style="margin-bottom:16px;">
+          <h3 style="font-size:0.98rem; margin:0 0 8px;">9.1 Editorial Roles</h3>
+          <div class="grid-3">
+            ${ed.roles.map((r) => `
+              <div style="padding:12px 14px; border-radius:10px; background:var(--bg-subtle); border:1px solid var(--border);">
+                <div style="font-weight:700; color:var(--accent-cyan); font-size:0.86rem;">${PK.escapeHtml(r.role)}</div>
+                <div style="font-weight:700; font-style:italic; margin:2px 0;">${PK.escapeHtml(r.venue)}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${PK.escapeHtml(r.note)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <h3 style="font-size:0.98rem; margin:0 0 8px;">9.2 International Journal Peer Review (${orc.peer_reviews_total} ORCID-Verified Reviews across ${orc.peer_review_venues} Venues)</h3>
+          <ul class="grid-2" style="margin:0; padding-left:20px; gap:4px 24px; color:var(--text-secondary); font-size:0.89rem;">
+            ${ed.review_journals.map((j) => `<li>${PK.escapeHtml(j)}</li>`).join('')}
+          </ul>
+        </div>
+        <div style="margin-bottom:16px;">
+          <h3 style="font-size:0.98rem; margin:0 0 8px;">9.3 International Conference Committees</h3>
+          <ul style="margin:0; padding-left:20px; color:var(--text-secondary); font-size:0.9rem;">
+            ${ed.conference_committees.map((c) => `<li style="margin-bottom:4px;">${PK.escapeHtml(c)}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:0.98rem; margin:0 0 8px;">9.4 National Working Groups &amp; Expert Panels</h3>
+          <ul style="margin:0; padding-left:20px; color:var(--text-secondary); font-size:0.9rem;">
+            ${ed.working_groups.map((w) => `<li>${PK.escapeHtml(w)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      document.getElementById('cv-funding').innerHTML = cv.funding.map((g) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(g.acronym)} — ${PK.escapeHtml(g.programme)}</span>
+            <span class="cv-role-dates">${PK.escapeHtml(g.dates)} · ${PK.escapeHtml(g.amount)}</span>
+          </div>
+          <div class="cv-role-org">Role: <strong>${PK.escapeHtml(g.role)}</strong> · Grant ID: <span class="mono">${PK.escapeHtml(g.grant_id)}</span> ${g.url ? `· <a href="${PK.escapeHtml(g.url)}" target="_blank" rel="noopener">Official Link ↗</a>` : ''}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('cv-awards').innerHTML = cv.awards.map((a) => `
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <span class="cv-role-title">${PK.escapeHtml(a.title)}</span>
+            <span class="cv-role-dates">${PK.escapeHtml(a.year)}</span>
+          </div>
+          <div class="cv-role-org">${PK.escapeHtml(a.org)} ${a.url ? `· <a href="${PK.escapeHtml(a.url)}" target="_blank" rel="noopener">Verify ↗</a>` : ''}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('cv-memberships').innerHTML = cv.memberships.map((m) => `<li>${PK.escapeHtml(m)}</li>`).join('');
+
+      // Live search across CV sections
+      document.getElementById('cv-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#cv-content .cv-section-card').forEach((sec) => {
+          if (!q) { sec.style.display = ''; return; }
+          sec.style.display = sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
