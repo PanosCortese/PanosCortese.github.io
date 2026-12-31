@@ -200,14 +200,14 @@ main { flex: 1; }
 
 .nav-links a {
   color: var(--text-secondary);
-  font-size: 0.81rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 7px 8px;
-  border-radius: 7px;
+  padding: 8px 10px;
+  border-radius: 8px;
   white-space: nowrap;
   text-decoration: none;
   position: relative;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .nav-links a:hover {
@@ -218,8 +218,9 @@ main { flex: 1; }
 
 .nav-links a.active {
   color: var(--brand-primary);
-  font-weight: 700;
+  font-weight: 800;
   background: rgba(0, 71, 171, 0.08);
+  box-shadow: inset 0 -2.5px 0 var(--brand-primary);
 }
 
 [data-theme="dark"] .nav-links a.active {
@@ -1171,7 +1172,16 @@ body.modal-open .autoplay-video-frame iframe {
   color: var(--text-secondary);
   text-decoration: none;
 }
-.cv-toc-list a:hover { background: rgba(0, 71, 171, 0.08); color: var(--brand-primary); }
+.cv-toc-list a:hover,
+.cv-toc-list a.active {
+  background: rgba(0, 71, 171, 0.1);
+  color: var(--brand-primary);
+  font-weight: 800;
+}
+
+[data-theme="dark"] .cv-toc-list a.active {
+  background: rgba(56, 189, 248, 0.16);
+}
 
 .cv-section-card {
   background: var(--bg-card);
@@ -1275,10 +1285,519 @@ body.modal-open .autoplay-video-frame iframe {
   gap: 12px;
 }
 
+/* ==========================================================================
+   Seamless UX, Wayfinding, Command Search & ScholarlyIndex Badge Additions
+   ========================================================================== */
+
+/* Reading Progress Hairline under Sticky Header */
+.scroll-progress-track {
+  height: 2.5px;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0047ab, #0284c7, #059669);
+  transition: width 0.08s linear;
+}
+
+[data-theme="dark"] .scroll-progress-bar {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+}
+
+/* Header Instant Search Pill */
+.search-trigger {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.search-trigger:hover {
+  border-color: var(--border-strong);
+  color: var(--brand-primary);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--sheet-bg);
+  color: var(--text-muted);
+}
+
+/* Sticky In-Page Sub-Navigation / Section Scroll-Spy Bar */
+.page-subnav {
+  position: sticky;
+  top: 70px;
+  z-index: 88;
+  background: var(--bg-nav);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 0;
+}
+
+.subnav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav-inner::-webkit-scrollbar { display: none; }
+
+.subnav-label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-right: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.subnav-pill:hover {
+  color: var(--brand-primary);
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+.subnav-pill.active {
+  color: #ffffff;
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .subnav-pill.active {
+  color: #06152d;
+}
+
+/* Sticky Page Control Bar (Filters / Suite Tabs) */
+.sticky-toolbar {
+  position: sticky;
+  top: 72px;
+  z-index: 85;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 24px rgba(6, 57, 112, 0.08);
+}
+
+/* ScholarlyIndex Top 1000 Scholar Graphical Pill Badge (Paired with Top 2% Badge) */
+.si-top1000-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 6px 18px 6px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b2242 0%, #14386b 58%, #1d4ed8 100%);
+  border: 1.5px solid rgba(243, 207, 119, 0.55);
+  box-shadow: 0 6px 18px rgba(11, 34, 66, 0.24);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.si-top1000-badge:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: #f3cf77;
+  box-shadow: 0 12px 28px rgba(11, 34, 66, 0.38), 0 0 0 4px rgba(216, 163, 60, 0.22);
+  text-decoration: none !important;
+}
+
+.si-top1000-badge img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0e294d;
+  border: 1.5px solid rgba(243, 207, 119, 0.7);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.si-badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.18;
+  text-align: left;
+}
+
+.si-badge-top {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.si-badge-top .si-gold {
+  color: #f7d888;
+}
+
+.si-badge-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #dbeafe;
+  white-space: nowrap;
+}
+
+.badge-pair-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Tabbed Certificate Gallery inside Modal */
+.cert-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cert-tab-btn {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cert-tab-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.cert-tab-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .cert-tab-btn.active {
+  color: #06152d;
+}
+
+/* Site-Wide Instant Command Search Modal (Ctrl+K) */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(3, 12, 28, 0.75);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 9vh 18px 20px;
+}
+
+.cmd-backdrop.open { display: flex; }
+
+.cmd-box {
+  width: 100%;
+  max-width: 680px;
+  background: var(--sheet-bg);
+  border: 2px solid var(--brand-primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 78vh;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.cmd-results {
+  overflow-y: auto;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.cmd-group-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 6px 10px 2px;
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+  background: var(--bg-card-hover);
+  border-color: var(--brand-primary);
+}
+
+.cmd-item-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.cmd-item-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cmd-footer {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Interactive VR Suite Switcher & Collapsible Accordions */
+.suite-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.suite-tab-btn {
+  appearance: none;
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.suite-tab-btn:hover {
+  border-color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.suite-tab-btn.active {
+  border-color: var(--brand-primary);
+  background: rgba(0, 71, 171, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 71, 171, 0.12);
+}
+
+[data-theme="dark"] .suite-tab-btn.active {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.suite-hero-split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.ux-accordion {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.ux-accordion summary {
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--brand-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.ux-accordion summary::-webkit-details-marker { display: none; }
+.ux-accordion summary::after { content: '▾ Show / Hide'; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+.ux-accordion[open] summary { border-bottom: 1px solid var(--border); }
+.ux-accordion-body { padding: 14px 18px; }
+
+/* Clickable Filter Tag on Publication Cards */
+.clickable-tag {
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.clickable-tag:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: rgba(0, 71, 171, 0.1);
+}
+
+/* Guided "Continue Exploring" Next-Steps Band */
+.next-steps-band {
+  padding: 32px 0 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+
+.next-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  text-decoration: none !important;
+  color: var(--text-primary);
+  transition: all 0.18s ease;
+}
+
+.next-step-card:hover {
+  border-color: var(--brand-primary);
+  background: var(--bg-card);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 140;
+  appearance: none;
+  border: 1.5px solid var(--brand-primary);
+  background: var(--sheet-bg);
+  color: var(--brand-primary);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--brand-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
 /* Responsive */
-@media (max-width: 1180px) {
+@media (max-width: 1120px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
+  .search-kbd { display: none; }
 }
 
 @media (max-width: 1040px) {
@@ -1287,11 +1806,13 @@ body.modal-open .autoplay-video-frame iframe {
   .cv-sidebar { position: static; }
   .inst-crest-grid { grid-template-columns: 1fr; }
   .logo-btn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .suite-tab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .suite-hero-split { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 780px) {
-  .container { padding: 0 18px; }
-  .synopsis-media-grid, .grid-2, .grid-3, .grid-4, .selector-grid, .pub-controls {
+  .container, .subnav-inner { padding: 0 18px; }
+  .synopsis-media-grid, .grid-2, .grid-3, .grid-4, .selector-grid, .pub-controls, .suite-tab-grid {
     grid-template-columns: 1fr;
   }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1304,7 +1825,7 @@ body.modal-open .autoplay-video-frame iframe {
   @page { margin: 13mm 14mm; size: A4; }
   body { background: #ffffff !important; color: #111827 !important; font-size: 10pt; line-height: 1.44; }
   .page-sheet { box-shadow: none !important; max-width: 100% !important; }
-  .site-header, .site-footer, .cv-sidebar, .no-print, .toast, .modal-backdrop { display: none !important; }
+  .site-header, .page-subnav, .sticky-toolbar, .next-steps-band, .back-to-top, .site-footer, .cv-sidebar, .no-print, .toast, .modal-backdrop, .cmd-backdrop { display: none !important; }
   .container { max-width: 100% !important; padding: 0 !important; }
   .cv-layout { display: block !important; }
   .sig-hero { padding: 0 0 10px !important; margin-bottom: 12px !important; border-bottom: 2px solid #063970 !important; }

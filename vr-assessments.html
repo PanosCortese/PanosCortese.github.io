@@ -15,35 +15,62 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="sig-hero">
+    <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
         <h1>VR Cognitive Assessments</h1>
         <p class="sig-subtitle">MIT License · OpenXR PC VR &amp; Standalone Android · Eye-Tracking &amp; Pupillometry</p>
         <p class="sig-lead centered">
           Open-source immersive 3D neuropsychological batteries built in Unity for clinical and cognitive neuroscience research.
-          Filter 20 pre-compiled headset builds by platform or eye-tracking support, inspect source code on GitHub, and access Zenodo &amp; OSF datasets.
+          Select an assessment suite or filter all 20 pre-compiled builds by your VR headset below.
         </p>
-        <div class="btn-row" style="justify-content:center; margin-top:18px;" id="vr-quick-nav">
-          <a class="btn btn-sm btn-primary" href="#corsi-vr">1. Corsi-VR (v2.0.0)</a>
-          <a class="btn btn-sm btn-primary" href="#dlrtt-vr">2. DLRTT-VR (v2.0.0)</a>
-          <a class="btn btn-sm btn-primary" href="#tmt-vr">3. TMT-VR (v1.1.0)</a>
-          <a class="btn btn-sm btn-outline" href="https://github.com/PanosCortese" target="_blank" rel="noopener">GitHub @PanosCortese ↗</a>
-          <a class="btn btn-sm btn-outline" href="https://doi.org/10.17605/OSF.IO/QB4KW" target="_blank" rel="noopener">GERIATRIC OSF Data ↗</a>
+        <div class="btn-row" style="justify-content:center; margin-top:14px;">
+          <a class="btn btn-sm btn-outline" href="https://github.com/PanosCortese" target="_blank" rel="noopener">💻 GitHub @PanosCortese ↗</a>
+          <a class="btn btn-sm btn-outline" href="https://doi.org/10.5281/zenodo.23751063" target="_blank" rel="noopener">🏛 Zenodo Software Archive ↗</a>
+          <a class="btn btn-sm btn-outline" href="https://doi.org/10.17605/OSF.IO/QB4KW" target="_blank" rel="noopener">📊 GERIATRIC OSF Datasets ↗</a>
         </div>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container">
-        <!-- Global Hardware Filter -->
-        <div class="card" style="padding:16px 20px; margin-bottom:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <div class="filter-bar" id="hw-filters" aria-label="Filter VR builds">
-            <button type="button" class="filter-pill active" data-hw="all">All 20 Builds</button>
-            <button type="button" class="filter-pill" data-hw="pc">PC VR (.zip)</button>
-            <button type="button" class="filter-pill" data-hw="apk">Standalone Android (.apk)</button>
-            <button type="button" class="filter-pill" data-hw="et">Eye-Tracking &amp; Pupillometry</button>
+        <!-- Sticky Seamless Suite Switcher + Headset Picker -->
+        <div class="sticky-toolbar" aria-label="Assessment suite and headset selector">
+          <div class="suite-tab-grid" role="tablist" aria-label="Choose VR assessment suite" id="suite-tabs">
+            <button type="button" class="suite-tab-btn active" role="tab" aria-selected="true" data-suite="all">
+              <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Overview</div>
+              <div style="font-weight:800; font-size:0.92rem;">All 3 Suites (20 Builds)</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Compare &amp; browse all tools</div>
+            </button>
+            <button type="button" class="suite-tab-btn" role="tab" aria-selected="false" data-suite="corsi-vr">
+              <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Suite 01 · v2.0.0</div>
+              <div style="font-weight:800; font-size:0.92rem;">Corsi-VR (6 Builds)</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Visuospatial Working Memory</div>
+            </button>
+            <button type="button" class="suite-tab-btn" role="tab" aria-selected="false" data-suite="dlrtt-vr">
+              <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Suite 02 · v2.0.0</div>
+              <div style="font-weight:800; font-size:0.92rem;">DLRTT-VR (6 Builds)</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Processing Speed &amp; Reaction Time</div>
+            </button>
+            <button type="button" class="suite-tab-btn" role="tab" aria-selected="false" data-suite="tmt-vr">
+              <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Suite 03 · v1.1.0</div>
+              <div style="font-weight:800; font-size:0.92rem;">TMT-VR (8 Builds)</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Executive Task-Switching (EN/GR)</div>
+            </button>
           </div>
-          <span class="pill pill-emerald" id="live-api-status">GitHub &amp; Zenodo Synced</span>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:8px; border-top:1px solid var(--border);">
+            <div class="filter-bar" id="hw-filters" aria-label="Filter VR builds by headset or platform">
+              <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-right:4px;">Filter Headset:</span>
+              <button type="button" class="filter-pill active" data-hw="all">All Builds</button>
+              <button type="button" class="filter-pill" data-hw="quest">Meta Quest</button>
+              <button type="button" class="filter-pill" data-hw="vive">HTC VIVE</button>
+              <button type="button" class="filter-pill" data-hw="varjo">Varjo</button>
+              <button type="button" class="filter-pill" data-hw="pc">PC VR (.zip)</button>
+              <button type="button" class="filter-pill" data-hw="apk">Android (.apk)</button>
+              <button type="button" class="filter-pill" data-hw="et">👁 Eye-Tracking</button>
+            </div>
+            <span class="pill pill-emerald" id="live-api-status">● GitHub &amp; Zenodo Synced</span>
+          </div>
         </div>
 
         <div id="vr-suites-mount"></div>
@@ -58,19 +85,31 @@
     PK.initShell('vr');
 
     let suites = [];
+    let activeSuite = 'all';
     let hwFilter = 'all';
     let liveMeta = { tmtTag: 'v1.1.0', corsiTag: 'v2.0.0', zenodoViews: 50, zenodoDownloads: 7 };
 
+    function matchesHardware(b) {
+      const h = `${b.name} ${b.headsets} ${b.capabilities}`.toLowerCase();
+      if (hwFilter === 'pc') return b.platform === 'pc';
+      if (hwFilter === 'apk') return b.platform === 'apk';
+      if (hwFilter === 'et') return b.eye_tracking;
+      if (hwFilter === 'quest') return h.includes('quest');
+      if (hwFilter === 'vive') return h.includes('vive') || h.includes('focus');
+      if (hwFilter === 'varjo') return h.includes('varjo');
+      return true;
+    }
+
     function renderSuites() {
       const mount = document.getElementById('vr-suites-mount');
-      mount.innerHTML = suites.map((s) => {
-        const filteredBuilds = s.builds.filter((b) => {
-          if (hwFilter === 'pc') return b.platform === 'pc';
-          if (hwFilter === 'apk') return b.platform === 'apk';
-          if (hwFilter === 'et') return b.eye_tracking;
-          return true;
-        });
+      const visibleSuites = activeSuite === 'all'
+        ? suites
+        : suites.filter((s) => s.id === activeSuite);
 
+      const singleMode = visibleSuites.length === 1;
+
+      mount.innerHTML = visibleSuites.map((s) => {
+        const filteredBuilds = s.builds.filter(matchesHardware);
         const tagText = s.id === 'tmt-vr' ? liveMeta.tmtTag : liveMeta.corsiTag;
         const groupedStudies = {};
         s.studies.forEach((st) => {
@@ -79,8 +118,8 @@
         });
 
         return `
-          <article id="${s.id}" class="card" style="margin-bottom:26px; scroll-margin-top:86px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
+          <article id="${s.id}" class="card" style="margin-bottom:26px; scroll-margin-top:210px;">
+            <div class="suite-hero-split">
               <div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
                   <span class="pill pill-blue">Suite ${s.number}</span>
@@ -88,66 +127,94 @@
                   <span class="pill">${PK.escapeHtml(s.license)}</span>
                   ${s.id === 'tmt-vr' ? `<span class="pill pill-violet">Zenodo: ${liveMeta.zenodoViews} views · ${liveMeta.zenodoDownloads} downloads</span>` : ''}
                 </div>
-                <h2 style="margin:0; font-size:1.5rem;">${PK.escapeHtml(s.title)}</h2>
+                <h2 style="margin:0 0 10px; font-size:1.45rem;">${PK.escapeHtml(s.title)}</h2>
+                <div style="display:grid; gap:8px; margin-bottom:14px; color:var(--text-secondary); font-size:0.93rem;">
+                  ${s.summary.map((p) => `<p style="margin:0;">${PK.escapeHtml(p)}</p>`).join('')}
+                </div>
+                <div class="btn-row">
+                  <a class="btn btn-primary" href="${PK.escapeHtml(s.drive_folder)}" target="_blank" rel="noopener">📂 All ${PK.escapeHtml(s.code)} Builds (Drive) ↗</a>
+                  <a class="btn btn-outline" href="${PK.escapeHtml(s.github_repo)}" target="_blank" rel="noopener">💻 GitHub Source (MIT) ↗</a>
+                  <a class="btn btn-outline" href="${PK.escapeHtml(s.github_release)}" target="_blank" rel="noopener">🏷 Release ${PK.escapeHtml(tagText)} ↗</a>
+                  ${s.zenodo_url ? `<a class="btn btn-emerald" href="${PK.escapeHtml(s.zenodo_url)}" target="_blank" rel="noopener">🏛 Zenodo DOI ↗</a>` : ''}
+                </div>
               </div>
-              <button type="button" class="btn btn-sm btn-outline play-suite-video" data-yt="${s.youtube_id}" data-title="${PK.escapeHtml(s.title)} Demo">▶ Watch Demo Video</button>
+
+              <div>
+                <button type="button" class="video-thumb play-suite-video" data-yt="${s.youtube_id}" data-title="${PK.escapeHtml(s.title)} — Video Walkthrough">
+                  <img src="https://i.ytimg.com/vi/${s.youtube_id}/hqdefault.jpg" alt="${PK.escapeHtml(s.title)} video preview" loading="lazy">
+                  <span class="video-play-btn" aria-hidden="true">▶</span>
+                  <span class="video-label-chip">${s.id === 'tmt-vr' ? 'Watch TMT-VR Task A Demo' : 'Watch ' + PK.escapeHtml(s.code) + ' Demo'}</span>
+                </button>
+                ${s.id === 'tmt-vr' ? `
+                  <div style="margin-top:8px; text-align:right;">
+                    <button type="button" class="btn btn-sm btn-outline play-suite-video" data-yt="immvIkOyVuA" data-title="TMT-VR Task B (1–A–2–B…13) Demo">▶ Also Watch TMT-VR Task B Demo</button>
+                  </div>
+                ` : ''}
+              </div>
             </div>
 
-            <div style="display:grid; gap:10px; margin-bottom:18px; color:var(--text-secondary); font-size:0.95rem;">
-              ${s.summary.map((p) => `<p style="margin:0;">${PK.escapeHtml(p)}</p>`).join('')}
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="font-size:1.03rem; margin:0;">Pre-Compiled Hardware Builds (${filteredBuilds.length} of ${s.builds.length} matching filter)</h3>
+              ${hwFilter !== 'all' ? '<button type="button" class="btn btn-sm btn-outline reset-hw-btn">Show All Builds</button>' : ''}
             </div>
 
-            <div class="btn-row" style="margin-bottom:20px;">
-              <a class="btn btn-primary" href="${PK.escapeHtml(s.drive_folder)}" target="_blank" rel="noopener">📂 Open ${PK.escapeHtml(s.code)} Google Drive Folder ↗</a>
-              <a class="btn btn-outline" href="${PK.escapeHtml(s.github_repo)}" target="_blank" rel="noopener">💻 GitHub Source (MIT) ↗</a>
-              <a class="btn btn-outline" href="${PK.escapeHtml(s.github_release)}" target="_blank" rel="noopener">🏷 Release ${PK.escapeHtml(tagText)} ↗</a>
-              ${s.zenodo_url ? `<a class="btn btn-emerald" href="${PK.escapeHtml(s.zenodo_url)}" target="_blank" rel="noopener">🏛 Zenodo Archive DOI ↗</a>` : ''}
-            </div>
-
-            <h3 style="font-size:1.05rem; margin:0 0 10px;">Available Hardware Builds (${filteredBuilds.length} of ${s.builds.length} shown)</h3>
             ${filteredBuilds.length ? `
-              <div class="table-wrap" style="margin-bottom:20px;">
+              <div class="table-wrap" style="margin-bottom:18px;">
                 <table class="data-table">
                   <thead>
                     <tr>
                       <th>Platform</th>
-                      <th>Package</th>
-                      <th>Size</th>
-                      <th>Target Headsets</th>
+                      <th>Package &amp; Size</th>
+                      <th>Compatible VR Headsets</th>
                       <th>Interaction &amp; Biometric Capabilities</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
                   <tbody>
                     ${filteredBuilds.map((b) => `
                       <tr>
-                        <td><span class="pill ${b.platform === 'pc' ? 'pill-blue' : 'pill-emerald'}">${PK.escapeHtml(b.platform_label)}</span></td>
-                        <td><a href="${PK.escapeHtml(b.url)}" target="_blank" rel="noopener" style="font-weight:700;">${PK.escapeHtml(b.name)} ↗</a></td>
-                        <td class="mono" style="white-space:nowrap;">${PK.escapeHtml(b.size)}</td>
+                        <td>
+                          <span class="pill ${b.platform === 'pc' ? 'pill-blue' : 'pill-emerald'}">${PK.escapeHtml(b.platform_label)}</span>
+                          ${b.eye_tracking ? '<div style="margin-top:4px;"><span class="pill pill-violet" style="font-size:0.68rem;">👁 Eye-Tracking</span></div>' : ''}
+                        </td>
+                        <td>
+                          <strong style="color:var(--text-primary); display:block;">${PK.escapeHtml(b.name)}</strong>
+                          <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">${PK.escapeHtml(b.size)}</span>
+                        </td>
                         <td>${PK.escapeHtml(b.headsets)}</td>
                         <td>${PK.escapeHtml(b.capabilities)}</td>
+                        <td style="white-space:nowrap;">
+                          <a class="btn btn-sm btn-primary" href="${PK.escapeHtml(b.url)}" target="_blank" rel="noopener">⬇ Download ↗</a>
+                        </td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
-            ` : '<p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">No builds in this suite match the active hardware filter (switch to All 20 Builds to view).</p>'}
+            ` : '<div style="padding:14px 16px; border-radius:10px; background:var(--bg-subtle); color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">No builds in this suite match the active headset filter — click <strong>All Builds</strong> above to view all packages.</div>'}
 
-            <div style="display:grid; gap:14px;">
-              ${Object.entries(groupedStudies).map(([grp, items]) => `
-                <div>
-                  <h4 style="font-size:0.94rem; color:var(--brand-primary); margin:0 0 6px;">${PK.escapeHtml(grp)}</h4>
-                  <ul style="margin:0; padding-left:20px; display:grid; gap:6px; font-size:0.89rem; color:var(--text-secondary);">
-                    ${items.map((st) => `
-                      <li>
-                        ${PK.escapeHtml(st.citation)}
-                        ${st.url ? ` <a href="${PK.escapeHtml(st.url)}" target="_blank" rel="noopener">[DOI / Paper ↗]</a>` : ''}
-                        ${st.dataset ? ` <a href="${PK.escapeHtml(st.dataset)}" target="_blank" rel="noopener" style="color:var(--accent-emerald);">[Zenodo Dataset ↗]</a>` : ''}
-                      </li>
-                    `).join('')}
-                  </ul>
-                </div>
-              `).join('')}
-            </div>
+            <details class="ux-accordion" ${singleMode ? 'open' : ''}>
+              <summary>
+                <span>📚 Validation &amp; Empirical Studies Using ${PK.escapeHtml(s.code)} (${s.studies.length} publications &amp; open datasets)</span>
+              </summary>
+              <div class="ux-accordion-body" style="display:grid; gap:14px;">
+                ${Object.entries(groupedStudies).map(([grp, items]) => `
+                  <div>
+                    <h4 style="font-size:0.9rem; color:var(--brand-primary); margin:0 0 6px;">${PK.escapeHtml(grp)}</h4>
+                    <ul style="margin:0; padding-left:20px; display:grid; gap:7px; font-size:0.88rem; color:var(--text-secondary);">
+                      ${items.map((st) => `
+                        <li>
+                          ${PK.escapeHtml(st.citation)}
+                          ${st.url ? ` <a href="${PK.escapeHtml(st.url)}" target="_blank" rel="noopener" style="font-weight:700;">[DOI / Paper ↗]</a>` : ''}
+                          ${st.dataset ? ` <a href="${PK.escapeHtml(st.dataset)}" target="_blank" rel="noopener" style="color:var(--accent-emerald); font-weight:700;">[Zenodo Dataset ↗]</a>` : ''}
+                          <button type="button" class="btn btn-sm btn-outline copy-study-btn" style="padding:2px 8px; font-size:0.72rem; margin-left:4px;" data-cite="${PK.escapeHtml(st.citation)}">Copy APA</button>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
           </article>
         `;
       }).join('');
@@ -155,6 +222,31 @@
       mount.querySelectorAll('.play-suite-video').forEach((btn) => {
         btn.addEventListener('click', () => PK.openVideoModal(btn.dataset.yt, btn.dataset.title));
       });
+      mount.querySelectorAll('.copy-study-btn').forEach((btn) => {
+        btn.addEventListener('click', () => PK.copyText(btn.dataset.cite, 'Copied study citation!'));
+      });
+      mount.querySelectorAll('.reset-hw-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          hwFilter = 'all';
+          document.querySelectorAll('#hw-filters .filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.hw === 'all'));
+          renderSuites();
+        });
+      });
+    }
+
+    function setSuiteTab(suiteId, updateHash) {
+      const valid = ['all', 'corsi-vr', 'dlrtt-vr', 'tmt-vr'].includes(suiteId) ? suiteId : 'all';
+      activeSuite = valid;
+      document.querySelectorAll('#suite-tabs .suite-tab-btn').forEach((btn) => {
+        const match = btn.dataset.suite === valid;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      if (updateHash) {
+        if (valid === 'all') history.replaceState(null, '', window.location.pathname);
+        else history.replaceState(null, '', `#${valid}`);
+      }
+      renderSuites();
     }
 
     (async function init() {
@@ -169,6 +261,12 @@
       liveMeta.zenodoDownloads = metrics.open_science.zenodo_tmt_vr_downloads;
       document.getElementById('live-api-status').textContent = `● GitHub & Zenodo Synced (${metrics.last_synced})`;
 
+      document.getElementById('suite-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.suite-tab-btn');
+        if (!btn) return;
+        setSuiteTab(btn.dataset.suite, true);
+      });
+
       document.getElementById('hw-filters').addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-pill');
         if (!btn) return;
@@ -177,7 +275,16 @@
         renderSuites();
       });
 
-      renderSuites();
+      const applyHash = () => {
+        const h = (window.location.hash || '').replace(/^#/, '');
+        if (['corsi-vr', 'dlrtt-vr', 'tmt-vr'].includes(h)) {
+          setSuiteTab(h, false);
+        } else {
+          setSuiteTab('all', false);
+        }
+      };
+      window.addEventListener('hashchange', applyHash);
+      applyHash();
     })();
   </script>
 </body>

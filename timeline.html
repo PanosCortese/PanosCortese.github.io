@@ -15,33 +15,33 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="sig-hero">
+    <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
         <h1>Interactive Career, Grant &amp; XR Timeline</h1>
         <p class="sig-subtitle">2006 – 2027+ · Greece · United Kingdom · France · Italy</p>
         <p class="sig-lead centered">
           Filter academic appointments, clinical foundations, €909K+ PI/Co-PI grants (€6.3M+ total EU &amp; national budgets),
-          dual doctoral training, Top 2% Scientist recognition, and open-source VR tools across two decades of cyberpsychology and neuroscience.
+          dual doctoral training, Top 2% &amp; Top 1000 Scholar recognitions, and open-source VR tools across two decades.
         </p>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container">
-        <!-- Multi-track Span Gantt Overview -->
+        <!-- Multi-track Span Gantt Overview (Clickable rows jump straight to matching year!) -->
         <div class="gantt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
             <div>
               <h2 style="margin:0; font-size:1.12rem;">Multi-Track Horizon Overview (2006 – 2027)</h2>
-              <span style="font-size:0.82rem; color:var(--text-muted);">Parallel academic appointments, qualifications, and European/national grant lifecycles</span>
+              <span style="font-size:0.82rem; color:var(--text-muted);">Click any programme bar below to jump directly to its milestone details</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;" id="track-legend"></div>
           </div>
           <div class="gantt-grid" id="gantt-container"></div>
         </div>
 
-        <!-- Filters -->
-        <div class="card" style="padding:18px 20px; margin-bottom:18px;">
+        <!-- Sticky Filters -->
+        <div class="sticky-toolbar">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
             <div class="filter-bar" id="track-filters" aria-label="Filter timeline by category"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -107,17 +107,27 @@
           const width = Math.max(3, ((s.end - s.start) / spanTotal) * 100);
           const color = trackColorMap[s.track] || '#0047ab';
           const spanLabel = formatYearSpan(s.start, s.end);
+          const jumpYear = Math.floor(s.start);
           return `
-            <div class="gantt-row">
-              <div class="gantt-label" title="${PK.escapeHtml(s.label)} (${spanLabel})">${PK.escapeHtml(s.label)}</div>
+            <div class="gantt-row gantt-jump" data-year="${jumpYear}" style="cursor:pointer;" title="Click to jump to ${PK.escapeHtml(s.label)} (${spanLabel})">
+              <div class="gantt-label">${PK.escapeHtml(s.label)}</div>
               <div class="gantt-track">
-                <div class="gantt-bar" style="left:${left}%; width:${width}%; background:${color};"
-                     title="${PK.escapeHtml(s.label)}: ${spanLabel}"></div>
+                <div class="gantt-bar" style="left:${left}%; width:${width}%; background:${color};"></div>
               </div>
             </div>
           `;
         }).join('')}
       `;
+
+      document.querySelectorAll('.gantt-jump').forEach((row) => {
+        row.addEventListener('click', () => {
+          const yr = Number(row.dataset.year);
+          const cards = Array.from(document.querySelectorAll('#timeline-events .timeline-item'));
+          const match = cards.find((c) => Number(c.dataset.year) === yr) ||
+                        cards.reduce((best, c) => (!best || Math.abs(Number(c.dataset.year) - yr) < Math.abs(Number(best.dataset.year) - yr) ? c : best), null);
+          if (match) match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
     }
 
     function renderEvents() {
@@ -137,7 +147,7 @@
         const color = trackColorMap[ev.track] || '#0047ab';
         const trackObj = timelineData.tracks.find((t) => t.id === ev.track);
         return `
-          <article class="timeline-item">
+          <article class="timeline-item" data-year="${ev.year}">
             <span class="timeline-dot" style="background:${color};"></span>
             <div class="card">
               <div class="timeline-meta">

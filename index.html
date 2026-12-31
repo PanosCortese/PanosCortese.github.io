@@ -29,6 +29,7 @@
       "https://www.semanticscholar.org/author/Panagiotis-Kourtesis/1395799764",
       "https://www.scopus.com/authid/detail.uri?authorId=57210959726",
       "https://www.webofscience.com/wos/author/record/ABA-9356-2020",
+      "https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f",
       "https://github.com/PanosCortese",
       "https://www.researchgate.net/profile/Panagiotis-Kourtesis",
       "https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year"
@@ -41,7 +42,7 @@
 
   <main>
     <!-- Signature Hero with Panoramic Fine-Art Wireframe Triptych -->
-    <section class="sig-hero">
+    <section class="sig-hero" id="sec-overview" style="scroll-margin-top:115px;">
       <div class="container">
         <h1>Dr Panagiotis Kourtesis</h1>
         <p class="sig-subtitle">Cyberpsychology Scholar | Human–Technology Interaction Researcher</p>
@@ -56,28 +57,29 @@
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-top:16px;">
-          <a class="btn btn-primary" href="timeline.html">Explore Career Timeline →</a>
+          <a class="btn btn-primary" href="vr-assessments.html">Open-Source VR Assessments →</a>
           <a class="btn btn-emerald" href="cv.html">Living Web CV (HTML / Print PDF)</a>
-          <a class="btn btn-outline" href="publications.html">54 Scientific Publications</a>
-          <a class="btn btn-outline" href="vr-assessments.html">Open-Source VR Assessments</a>
-          <a class="btn btn-outline" href="questionnaires.html">VRNQ · CSQ-VR · GSQ</a>
+          <a class="btn btn-outline" href="questionnaires.html">Questionnaires (VRNQ · CSQ-VR · GSQ)</a>
+          <a class="btn btn-outline" href="publications.html">54 Publications</a>
+          <a class="btn btn-outline" href="timeline.html">Career Timeline</a>
         </div>
       </div>
     </section>
 
-    <!-- SYNOPSIS: Studio Portrait + Top 2% 2026 Badge + Autoplaying Showcase Video + Institutional Crests -->
-    <section class="section" aria-labelledby="synopsis-heading">
+    <!-- SYNOPSIS: Studio Portrait + Top 2% & Top 1000 Badges + Autoplaying Showcase Video + Institutional Crests -->
+    <section class="section" id="sec-synopsis" aria-labelledby="synopsis-heading" style="scroll-margin-top:115px;">
       <div class="container">
         <h2 class="sig-section-title underlined" id="synopsis-heading">SYNOPSIS</h2>
 
         <div class="synopsis-media-grid">
           <div class="portrait-stack">
             <img class="studio-portrait" src="assets/images/panos-portrait.jpg" alt="Dr Panagiotis Kourtesis portrait">
-            <a class="top2-badge-link" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener noreferrer" title="Stanford University &amp; Elsevier World's Top 2% Scientists (2026 Single-Year Data — Global Rank 46,720)">
-              <img src="assets/images/top2-badge-2026.png" alt="Stanford / Elsevier Top 2% Scientist — Single Year Data 2026">
+            <a class="top2-badge-link" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener noreferrer" style="padding:2px;" title="Stanford University &amp; Elsevier World's Top 2% Scientists (2026 Single-Year Data — Global Rank 46,720)">
+              <img src="assets/images/top2-badge-2026.png" alt="Stanford / Elsevier Top 2% Scientist — Single Year Data 2026" style="height:48px;">
             </a>
-            <button type="button" class="btn btn-sm btn-outline" id="view-top2-cert-btn">
-              📜 View 2026 Top 2% Certificate
+            <div id="home-si-badge-mount"></div>
+            <button type="button" class="btn btn-sm btn-outline" id="view-certs-btn">
+              📜 View 2026 Certificates (2)
             </button>
           </div>
 
@@ -112,7 +114,7 @@
         </div>
 
         <!-- Hover-Highlight Institutional Crest Cards -->
-        <div class="inst-crest-grid" aria-label="Academic Institutional Affiliations">
+        <div class="inst-crest-grid" id="sec-affiliations" aria-label="Academic Institutional Affiliations" style="scroll-margin-top:125px;">
           <a class="inst-crest-card" href="https://www.acg.edu/faculty/panagiotis-kourtesis/" target="_blank" rel="noopener noreferrer">
             <div class="inst-crest-img-box">
               <img src="assets/images/logo-acg.png" alt="The American College of Greece">
@@ -147,12 +149,12 @@
     </section>
 
     <!-- Live Bibliometric & Open-Science Impact Dashboard -->
-    <section class="section-tight" aria-labelledby="impact-heading" style="border-top:1px solid var(--border);">
+    <section class="section-tight" id="sec-impact" aria-labelledby="impact-heading" style="border-top:1px solid var(--border); scroll-margin-top:115px;">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="impact-heading">Bibliometric &amp; Open-Science Impact</h2>
-            <p class="section-subtitle" id="metrics-sync-note">Verified from Google Scholar, Scopus/SciVal, Stanford–Elsevier Top 2% (2026), ORCID, GitHub &amp; Zenodo</p>
+            <h2 id="impact-heading">Bibliometric, Ranking &amp; Open-Science Impact</h2>
+            <p class="section-subtitle" id="metrics-sync-note">Verified across Google Scholar, Scopus/SciVal, Stanford–Elsevier Top 2% (2026), ScholarlyIndex Top 1000 (2026), ORCID, GitHub &amp; Zenodo</p>
           </div>
           <a class="btn btn-sm btn-primary" href="publications.html">Browse All 54 Publications →</a>
         </div>
@@ -194,10 +196,11 @@
           <div class="chart-header">
             <div>
               <h3 style="margin:0 0 4px; font-size:1.05rem;">Annual Citation Trajectory (2020 – 2026)</h3>
-              <span style="font-size:0.84rem; color:var(--text-muted);">Google Scholar annual citations · 39% of Scopus outputs in World's Top 10% Most Cited (SciVal)</span>
+              <span style="font-size:0.84rem; color:var(--text-muted);">39% of Scopus outputs in World's Top 10% Most Cited (SciVal) · Ranked #38 Worldwide (#1 in Greece, Top 0.26%) in VR Applications &amp; Impacts</span>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <span class="pill pill-blue">Top 2% Scientist 2026 (Rank #46,720)</span>
+              <a class="pill pill-blue" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener">Top 2% Scientist 2026 (#46,720) ↗</a>
+              <a class="pill pill-amber" href="https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f" target="_blank" rel="noopener">ScholarlyIndex Top 1000 (#38 VR · #136 HCI) ↗</a>
               <span class="pill pill-emerald" id="chart-peak-badge">Peak: 985 citations in 2026</span>
             </div>
           </div>
@@ -207,31 +210,31 @@
         <div class="grid-3" style="margin-bottom:24px;">
           <a class="card card-interactive" href="vr-assessments.html" style="text-decoration:none; color:inherit;">
             <span class="pill pill-blue" style="margin-bottom:10px;">MIT License · 20 Builds</span>
-            <h3 style="margin-bottom:8px;">VR Cognitive Assessments</h3>
+            <h3 style="margin-bottom:8px;">VR Cognitive Assessments →</h3>
             <p style="font-size:0.9rem; color:var(--text-secondary); margin:0;">
               Download standalone Android APKs and PC VR builds for <strong>TMT-VR</strong>, <strong>Corsi-VR</strong>, and <strong>DLRTT-VR</strong> with eye-tracking &amp; pupillometry.
             </p>
           </a>
           <a class="card card-interactive" href="questionnaires.html" style="text-decoration:none; color:inherit;">
             <span class="pill pill-emerald" style="margin-bottom:10px;">18 Ready Language Editions</span>
-            <h3 style="margin-bottom:8px;">Validated Questionnaires</h3>
+            <h3 style="margin-bottom:8px;">Validated Questionnaires →</h3>
             <p style="font-size:0.9rem; color:var(--text-secondary); margin:0;">
               Access scoring cut-offs and multi-language folders for <strong>VRNQ</strong> (350+ cites), <strong>CSQ-VR</strong> (316+ cites), and <strong>GSQ</strong>.
             </p>
           </a>
           <a class="card card-interactive" href="timeline.html" style="text-decoration:none; color:inherit;">
             <span class="pill pill-violet" style="margin-bottom:10px;">2006 – 2027+ · 4 Countries</span>
-            <h3 style="margin-bottom:8px;">Interactive Career Timeline</h3>
+            <h3 style="margin-bottom:8px;">Interactive Career Timeline →</h3>
             <p style="font-size:0.9rem; color:var(--text-secondary); margin:0;">
               Explore academic appointments, €909K+ PI/Co-PI grants (€6.3M+ consortia), dual PhD milestones, and XR software releases.
             </p>
           </a>
         </div>
 
-        <div class="card">
+        <div class="card" id="sec-latest-pubs" style="scroll-margin-top:125px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <h3 style="margin:0;">Latest Peer-Reviewed Publications (2026 – 2027)</h3>
-            <a class="btn btn-sm btn-outline" href="publications.html">Search &amp; Export BibTeX / APA →</a>
+            <a class="btn btn-sm btn-outline" href="publications.html">Search All 54 &amp; Export BibTeX / APA →</a>
           </div>
           <div id="home-recent-pubs"></div>
         </div>
@@ -239,7 +242,7 @@
     </section>
 
     <!-- CONTACT & HOVER-HIGHLIGHT RESEARCH / SOCIAL MEDIA PROFILE LOGOS -->
-    <section class="section" id="contact" style="border-top:1px solid var(--border);">
+    <section class="section" id="contact" style="border-top:1px solid var(--border); scroll-margin-top:115px;">
       <div class="container">
         <h2 class="sig-section-title underlined">CONTACT</h2>
         <p style="text-align:center; color:var(--text-secondary); max-width:740px; margin:0 auto 20px; font-size:0.95rem;">
@@ -280,11 +283,16 @@
           </div>
         </div>
 
-        <h2 class="sig-section-title underlined">RESEARCH &amp; SOCIAL MEDIA PROFILES</h2>
-        <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin:0 auto 20px;">
-          Hover over any official platform badge to highlight and click through directly
-        </p>
-        <div class="logo-btn-grid" id="home-profile-logos"></div>
+        <div id="sec-profiles" style="scroll-margin-top:125px;">
+          <h2 class="sig-section-title underlined">RESEARCH &amp; SOCIAL MEDIA PROFILES</h2>
+          <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin:0 auto 20px;">
+            Hover over any official platform badge to highlight and click through directly
+          </p>
+          <div class="logo-btn-grid" id="home-profile-logos"></div>
+          <div style="text-align:center; margin-top:14px; font-size:0.83rem; color:var(--text-muted);">
+            Lab &amp; XR Research Updates on X: <a href="https://x.com/NeuropsyVR" target="_blank" rel="noopener" style="font-weight:700;">@NeuropsyVR ↗</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -294,13 +302,21 @@
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('home');
+    PK.initSubnav([
+      { id: 'sec-overview', label: 'Overview' },
+      { id: 'sec-synopsis', label: 'Synopsis & Video' },
+      { id: 'sec-affiliations', label: 'Affiliations' },
+      { id: 'sec-impact', label: 'Impact & Rankings' },
+      { id: 'sec-latest-pubs', label: 'Latest Papers' },
+      { id: 'contact', label: 'Contact' },
+      { id: 'sec-profiles', label: '16 Profiles' }
+    ], 'Jump To:');
+
+    document.getElementById('home-si-badge-mount').innerHTML = PK.buildScholarlyIndexBadgeHtml(true);
     PK.renderProfileLogoGrid(document.getElementById('home-profile-logos'));
 
-    document.getElementById('view-top2-cert-btn').addEventListener('click', () => {
-      PK.openImageModal(
-        'assets/images/top2-certificate-2026.jpg',
-        "Stanford University & Elsevier — World's Top 2% Scientists Certificate (2026 Single-Year Data)"
-      );
+    document.getElementById('view-certs-btn').addEventListener('click', () => {
+      PK.openCertModal('top2');
     });
 
     (async function loadHomeData() {
@@ -327,7 +343,7 @@
         document.getElementById('kpi-funding-sub').textContent = `${os.total_project_budgets_eur} total EU & national budgets`;
         document.getElementById('kpi-tools').textContent = `${os.vr_hardware_builds} / ${os.downloadable_questionnaire_editions}`;
         document.getElementById('metrics-sync-note').textContent =
-          `Last synced: ${metrics.last_synced} · Verified across Google Scholar, Scopus/SciVal, TopSciNet (2026), ORCID, GitHub & Zenodo`;
+          `Last synced: ${metrics.last_synced} · Verified across Google Scholar, Scopus/SciVal, TopSciNet (2026), ScholarlyIndex (2026), ORCID, GitHub & Zenodo`;
 
         const peak = gs.citations_per_year.reduce((a, b) => (b.citations > a.citations ? b : a), gs.citations_per_year[0]);
         document.getElementById('chart-peak-badge').textContent = `Peak: ${peak.citations.toLocaleString()} citations in ${peak.year}`;

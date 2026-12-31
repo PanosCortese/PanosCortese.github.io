@@ -113,19 +113,23 @@
       "track": "recognition",
       "country": "Greece",
       "active": true,
-      "title": "Stanford / Elsevier World's Top 2% Scientist (2026) & Virtual Worlds Editor's Choice (×2)",
-      "org": "Stanford University & Elsevier (v9, Oct 2026) · MDPI Virtual Worlds · ELKAK",
-      "summary": "Named among the World's Top 2% Scientists (Global Rank 46,720 across all fields; Subfield Rank 2,201 in AI & Image Processing, Top 0.43%). Two 2024 cybersickness articles honoured as Editor's Choice (2026); appointed to Hellenic Centre for Defence Innovation (ELKAK) working group; elected to ACG Faculty Affairs & School Curriculum Committees (2026–28).",
+      "title": "Stanford / Elsevier Top 2% Scientist, ScholarlyIndex Top 1000 Scholar (#38 World VR) & Editor's Choice (×2)",
+      "org": "Stanford University & Elsevier · ScholarlyIndex 2026 · MDPI Virtual Worlds · ELKAK",
+      "summary": "Named among the World's Top 2% Scientists (Global Rank 46,720; AI & Image Processing Rank 2,201, Top 0.43%) and ScholarlyIndex Top 1000 / World Top 1% Scholar (#38 Worldwide & #1 in Greece in Virtual Reality Applications & Impacts; #136 Worldwide & #3 in Greece in Human–Computer Interaction, Top 0.26%). Two 2024 cybersickness articles honoured as Editor's Choice (2026); appointed to ELKAK working group; elected to ACG Faculty Affairs & School Curriculum Committees (2026–28).",
       "tags": [
         "Top 2% Scientist 2026",
+        "Top 1000 Scholar (#38 VR)",
         "Editor's Choice ×2",
-        "ELKAK Panel",
-        "FWCI 2.80"
+        "ELKAK Panel"
       ],
       "links": [
         {
           "label": "Top 2% Profile",
           "url": "https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year"
+        },
+        {
+          "label": "ScholarlyIndex",
+          "url": "https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f"
         },
         {
           "label": "Dataset DOI",

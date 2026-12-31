@@ -16,7 +16,7 @@
 
   <main>
     <!-- Signature Hero with Vitruvian Man in VR Sketch Medallion -->
-    <section class="sig-hero">
+    <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
         <h1>Projects, EU Grants &amp; XR Innovations</h1>
         <p class="sig-subtitle">€909K+ Led as PI / Co-PI · €6.3M+ Total EU &amp; National Consortia · 13+ Interactive XR Prototypes</p>
@@ -33,11 +33,17 @@
 
     <section class="section-tight">
       <div class="container">
-        <div class="filter-bar" id="proj-filters" style="margin-bottom:24px; justify-content:center;">
-          <button type="button" class="filter-pill active" data-filter="all">All Projects &amp; Demos</button>
-          <button type="button" class="filter-pill" data-filter="active">Active Grants (2024–2027)</button>
-          <button type="button" class="filter-pill" data-filter="completed">Completed Grants &amp; PhD</button>
-          <button type="button" class="filter-pill" data-filter="demos">XR Demos &amp; Prototypes</button>
+        <!-- Sticky Filter & Instant Text Search Toolbar -->
+        <div class="sticky-toolbar">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div class="filter-bar" id="proj-filters">
+              <button type="button" class="filter-pill active" data-filter="all">All (21)</button>
+              <button type="button" class="filter-pill" data-filter="active">Active Grants (2024–2027)</button>
+              <button type="button" class="filter-pill" data-filter="completed">Completed Grants &amp; PhD</button>
+              <button type="button" class="filter-pill" data-filter="demos">13 XR Video Demos</button>
+            </div>
+            <input type="search" id="proj-search" class="input" placeholder="Filter by keyword (e.g. Horizon, haptics, autism, driving)..." style="min-width:260px; padding:8px 12px; font-size:0.85rem;">
+          </div>
         </div>
 
         <div id="funded-section">
@@ -45,7 +51,7 @@
           <div class="grid-2" id="funded-grid" style="margin-bottom:42px;"></div>
         </div>
 
-        <div id="demos-section">
+        <div id="demos-section" style="scroll-margin-top:150px;">
           <h2 class="sig-section-title underlined">Interactive XR Prototypes &amp; Video Demos</h2>
           <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin:0 auto 20px;">
             Click any prototype thumbnail to watch high-definition XR footage
@@ -70,22 +76,25 @@
       const demosSec = document.getElementById('demos-section');
       const fundedGrid = document.getElementById('funded-grid');
       const demosGrid = document.getElementById('demos-grid');
+      const q = document.getElementById('proj-search').value.trim().toLowerCase();
 
       const showFunded = activeFilter !== 'demos';
       const showDemos = activeFilter === 'all' || activeFilter === 'demos';
 
-      fundedSec.style.display = showFunded ? '' : 'none';
-      demosSec.style.display = showDemos ? '' : 'none';
-
       if (showFunded) {
         const list = projData.funded_projects.filter((p) => {
-          if (activeFilter === 'active') return p.status === 'active';
-          if (activeFilter === 'completed') return p.status !== 'active';
+          if (activeFilter === 'active' && p.status !== 'active') return false;
+          if (activeFilter === 'completed' && p.status === 'active') return false;
+          if (q) {
+            const hay = `${p.acronym} ${p.title} ${p.programme} ${p.role} ${p.grant_id} ${p.summary}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
           return true;
         });
 
+        fundedSec.style.display = list.length ? '' : 'none';
         fundedGrid.innerHTML = list.map((p) => `
-          <article id="${p.id}" class="card" style="display:flex; flex-direction:column; gap:12px; scroll-margin-top:86px;">
+          <article id="${p.id}" class="card" style="display:flex; flex-direction:column; gap:12px; scroll-margin-top:155px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <span class="pill ${p.status === 'active' ? 'pill-emerald' : p.status === 'thesis' ? 'pill-violet' : 'pill-blue'}">
@@ -120,10 +129,17 @@
             </div>
           </article>
         `).join('');
+      } else {
+        fundedSec.style.display = 'none';
       }
 
       if (showDemos) {
-        demosGrid.innerHTML = projData.xr_demos.map((d) => {
+        const dList = projData.xr_demos.filter((d) => {
+          if (!q) return true;
+          return `${d.title} ${d.category} ${d.desc}`.toLowerCase().includes(q);
+        });
+        demosSec.style.display = dList.length ? '' : 'none';
+        demosGrid.innerHTML = dList.map((d) => {
           const primaryVid = (d.videos && d.videos[0]) ? d.videos[0] : null;
           return `
             <article class="card" style="display:flex; flex-direction:column; gap:12px;">
@@ -149,6 +165,8 @@
             </article>
           `;
         }).join('');
+      } else {
+        demosSec.style.display = 'none';
       }
 
       document.querySelectorAll('.play-proj-vid').forEach((btn) => {
@@ -165,6 +183,7 @@
         document.querySelectorAll('#proj-filters .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
         renderProjects();
       });
+      document.getElementById('proj-search').addEventListener('input', renderProjects);
       renderProjects();
     })();
   </script>

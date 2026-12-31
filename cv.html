@@ -15,44 +15,48 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="sig-hero" style="text-align:left; padding:36px 0 26px;">
+    <section class="sig-hero" style="text-align:left; padding:34px 0 24px;">
       <div class="container">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
-          <div style="display:flex; align-items:center; gap:18px; max-width:760px;">
+          <div style="display:flex; align-items:center; gap:18px; max-width:740px;">
             <img class="no-print" src="assets/images/panos-portrait.jpg" alt="Dr Panagiotis Kourtesis" style="width:104px; height:114px; object-fit:cover; object-position:center top; border-radius:14px; border:2px solid var(--border); box-shadow:var(--shadow-sm); flex-shrink:0;">
             <div>
               <span class="eyebrow no-print" id="cv-updated-badge">Living Web CV · December 2026</span>
               <h1 style="margin:0 0 6px; font-size:clamp(1.75rem, 3vw, 2.3rem);" id="cv-name">Dr. Panagiotis Kourtesis</h1>
-              <p style="margin:0; font-size:0.94rem; color:var(--brand-primary); font-weight:700; line-height:1.45;" id="cv-tagline"></p>
+              <p style="margin:0; font-size:0.93rem; color:var(--brand-primary); font-weight:700; line-height:1.45;" id="cv-tagline"></p>
             </div>
           </div>
 
           <div class="no-print" style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
             <div class="btn-row">
               <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
-              <a class="btn btn-outline" href="timeline.html">Visual Timeline →</a>
+              <button type="button" class="btn btn-outline" onclick="PK.openCertModal('top2')">📜 Certificates (2)</button>
+              <a class="btn btn-outline" href="timeline.html">Timeline →</a>
             </div>
-            <a class="top2-badge-link" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener noreferrer" style="padding:2px;" title="Stanford / Elsevier World's Top 2% Scientists (2026 Single-Year Data)">
-              <img src="assets/images/top2-badge-2026.png" alt="Top 2% Scientist 2026" style="height:46px;">
-            </a>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end;">
+              <a class="top2-badge-link" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener noreferrer" style="padding:2px;" title="Stanford / Elsevier World's Top 2% Scientists (2026 Single-Year Data)">
+                <img src="assets/images/top2-badge-2026.png" alt="Top 2% Scientist 2026" style="height:46px;">
+              </a>
+              <span id="cv-si-badge-mount"></span>
+            </div>
           </div>
         </div>
 
         <div id="cv-contact-strip" style="display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; font-size:0.86rem; color:var(--text-secondary);"></div>
         <div id="cv-tags-strip" class="no-print" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;"></div>
-        <div id="cv-logo-strip" class="logo-btn-grid cols-3 no-print" style="margin-top:16px;"></div>
+        <div id="cv-logo-strip" class="logo-btn-grid no-print" style="margin-top:16px;"></div>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container cv-layout">
-        <!-- Sticky TOC Sidebar -->
+        <!-- Sticky TOC Sidebar with Live Scroll-Spy -->
         <aside class="cv-sidebar no-print" aria-label="CV Navigation">
-          <h3>Curriculum Vitae</h3>
-          <input type="search" id="cv-search" class="input" placeholder="Filter CV text..." style="width:100%; padding:8px 10px; font-size:0.82rem; margin-bottom:10px;">
-          <ul class="cv-toc-list">
-            <li><a href="#sec-summary">Executive Summary</a></li>
-            <li><a href="#sec-metrics">Bibliometric Indicators</a></li>
+          <h3>CV Sections</h3>
+          <input type="search" id="cv-search" class="input" placeholder="Filter CV sections..." style="width:100%; padding:8px 10px; font-size:0.82rem; margin-bottom:10px;">
+          <ul class="cv-toc-list" id="cv-toc-list">
+            <li><a href="#sec-summary" class="active">Executive Summary</a></li>
+            <li><a href="#sec-metrics">Bibliometrics &amp; Rankings</a></li>
             <li><a href="#sec-interests">1. Research Interests</a></li>
             <li><a href="#sec-education">2. Education &amp; Qualifications</a></li>
             <li><a href="#sec-experience">3. Professional Experience</a></li>
@@ -79,8 +83,8 @@
           </section>
 
           <section id="sec-metrics" class="cv-section-card">
-            <h2>Bibliometric Indicators (Google Scholar vs. Scopus &amp; SciVal)</h2>
-            <div class="table-wrap" style="margin-bottom:12px;">
+            <h2>Bibliometric Indicators &amp; Global Rankings</h2>
+            <div class="table-wrap" style="margin-bottom:14px;">
               <table class="data-table" style="min-width:480px;">
                 <thead>
                   <tr>
@@ -92,6 +96,23 @@
                 <tbody id="cv-biblio-tbody"></tbody>
               </table>
             </div>
+
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table class="data-table" style="min-width:480px;">
+                <thead>
+                  <tr>
+                    <th>ScholarlyIndex 2026 (ID: SI-5ef8ffa30e594e6f)</th>
+                    <th>Window</th>
+                    <th>World Rank</th>
+                    <th>Percentile</th>
+                    <th>National Rank</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="cv-si-tbody"></tbody>
+              </table>
+            </div>
+
             <div id="cv-top2-note" style="font-size:0.88rem; color:var(--text-secondary); padding:10px 14px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border);"></div>
           </section>
 
@@ -180,9 +201,10 @@
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('cv');
+    document.getElementById('cv-si-badge-mount').innerHTML = PK.buildScholarlyIndexBadgeHtml(true);
     PK.renderProfileLogoGrid(
       document.getElementById('cv-logo-strip'),
-      ['scholar', 'orcid', 'scopus', 'wos', 'researchgate', 'github']
+      ['scholar', 'orcid', 'scopus', 'wos', 'scholarlyindex', 'researchgate', 'semanticscholar', 'github']
     );
 
     let cvPubs = [];
@@ -215,6 +237,7 @@
       const sc = metrics.scopus_scival;
       const orc = metrics.orcid;
       const top2 = metrics.top2_percent;
+      const si = metrics.scholarly_index;
 
       document.getElementById('cv-updated-badge').textContent = `Living Web CV · ${cv.last_updated} (Synced ${metrics.last_synced})`;
       document.getElementById('cv-name').textContent = cv.header.name;
@@ -246,13 +269,28 @@
         <tr><td><strong>Field-Weighted Citation Impact (SciVal)</strong></td><td>2 Editor's Choice Articles (<em>Virtual Worlds</em>, 2026)</td><td><strong>${sc.fwci_mean.toFixed(2)} mean</strong> (${sc.fwci_median} median) · <strong>${PK.escapeHtml(sc.top_10_pct_share)}</strong> in World's Top 10%</td></tr>
       `;
 
+      document.getElementById('cv-si-tbody').innerHTML = (si.rankings || []).map((r) => `
+        <tr>
+          <td><strong>${PK.escapeHtml(r.field)}</strong> <span style="color:var(--text-muted); font-size:0.78rem;">(${PK.escapeHtml(r.scope)})</span></td>
+          <td>${PK.escapeHtml(r.window)}</td>
+          <td><strong>${PK.escapeHtml(r.world_rank)}</strong></td>
+          <td><span class="pill pill-emerald">${PK.escapeHtml(r.percentile)}</span></td>
+          <td><strong>${PK.escapeHtml(r.national_rank)}</strong></td>
+          <td class="mono">${r.score}</td>
+        </tr>
+      `).join('');
+
       document.getElementById('cv-top2-note').innerHTML = `
         <strong>World's Top 2% Scientists — Stanford University &amp; Elsevier (${top2.year}):</strong>
-        Single-year impact list (citation year ${top2.citation_year}; ${PK.escapeHtml(top2.database_version)}).
         Ranked <strong>#${top2.global_rank_excl_self.toLocaleString()}</strong> worldwide across all fields (self-citations excluded; #${top2.global_rank_all.toLocaleString()} all citations)
-        and <strong>#${PK.escapeHtml(top2.subfield_1_rank)}</strong> in <em>${PK.escapeHtml(top2.subfield_1)}</em> (secondary subfield: <em>${PK.escapeHtml(top2.subfield_2)}</em>).
-        <a href="${PK.escapeHtml(top2.dataset_doi)}" target="_blank" rel="noopener">Dataset DOI ↗</a>
-        · <button type="button" class="btn btn-sm btn-outline no-print" style="margin-left:6px; padding:2px 9px;" onclick="PK.openImageModal('assets/images/top2-certificate-2026.jpg', 'Stanford / Elsevier Top 2% Scientist Certificate (2026)')">📜 View Certificate</button>
+        and <strong>#${PK.escapeHtml(top2.subfield_1_rank)}</strong> in <em>${PK.escapeHtml(top2.subfield_1)}</em> (<a href="${PK.escapeHtml(top2.dataset_doi)}" target="_blank" rel="noopener">Dataset DOI ↗</a>).
+        <br>
+        <strong>Top 1000 Scholar &amp; World Top 1% — ScholarlyIndex (${si.year} Official Edition):</strong>
+        Verified ID <a href="${PK.escapeHtml(si.profile_url)}" target="_blank" rel="noopener" class="mono">${PK.escapeHtml(si.id)} ↗</a> · Certificate ID <span class="mono">${PK.escapeHtml(si.certificate_id)}</span>.
+        <span class="no-print" style="margin-left:8px;">
+          <button type="button" class="btn btn-sm btn-outline" style="padding:2px 9px;" onclick="PK.openCertModal('top2')">📜 Top 2% Certificate</button>
+          <button type="button" class="btn btn-sm btn-outline" style="padding:2px 9px; margin-left:4px;" onclick="PK.openCertModal('si1000')">📜 Top 1000 Certificate</button>
+        </span>
       `;
 
       document.getElementById('cv-interests').textContent = cv.research_interests;
@@ -398,15 +436,29 @@
             <span class="cv-role-title">${PK.escapeHtml(a.title)}</span>
             <span class="cv-role-dates">${PK.escapeHtml(a.year)}</span>
           </div>
-          <div class="cv-role-org">${PK.escapeHtml(a.org)} ${a.url ? `· <a href="${PK.escapeHtml(a.url)}" target="_blank" rel="noopener">Verify DOI ↗</a>` : ''}</div>
+          <div class="cv-role-org">${PK.escapeHtml(a.org)} ${a.url ? `· <a href="${PK.escapeHtml(a.url)}" target="_blank" rel="noopener">Verify ↗</a>` : ''}</div>
         </div>
       `).join('');
 
       document.getElementById('cv-memberships').innerHTML = cv.memberships.map((m) => `<li>${PK.escapeHtml(m)}</li>`).join('');
 
+      // Live Scroll-Spy on CV Sidebar TOC
+      const tocLinks = Array.from(document.querySelectorAll('#cv-toc-list a'));
+      const cvSections = Array.from(document.querySelectorAll('#cv-content .cv-section-card'));
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (vis.length) {
+            const id = vis[0].target.id;
+            tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+          }
+        }, { rootMargin: '-110px 0px -65% 0px', threshold: [0, 0.1] });
+        cvSections.forEach((s) => obs.observe(s));
+      }
+
       document.getElementById('cv-search').addEventListener('input', (e) => {
         const q = e.target.value.trim().toLowerCase();
-        document.querySelectorAll('#cv-content .cv-section-card').forEach((sec) => {
+        cvSections.forEach((sec) => {
           if (!q) { sec.style.display = ''; return; }
           sec.style.display = sec.textContent.toLowerCase().includes(q) ? '' : 'none';
         });

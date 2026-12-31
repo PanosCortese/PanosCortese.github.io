@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="50 45 350 400" role="img" aria-labelledby="si-title si-desc">
+  <title id="si-title">Scholarly Index — Symbol</title>
+  <desc id="si-desc">Scholarly Index open book and citation constellation emblem with golden star.</desc>
+  <defs>
+    <linearGradient id="si-net" x1="119" y1="329" x2="351" y2="101" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B8C9" />
+      <stop offset="55%" stop-color="#367DE8" />
+      <stop offset="100%" stop-color="#5960E8" />
+    </linearGradient>
+  </defs>
+  <!-- Open book base -->
+  <path d="M 73 309 C 127 285 178 291 224 330 C 270 291 321 285 375 309 L 375 400 C 320 376 270 382 224 421 C 178 382 128 376 73 400 Z" fill="#EDF4FF" stroke="#10284A" stroke-width="11" stroke-linejoin="round" />
+  <path d="M 224 330 L 224 421" stroke="#10284A" stroke-width="11" stroke-linecap="round" />
+  <path d="M 98 371 C 143 359 183 367 224 399 M 350 371 C 305 359 265 367 224 399" fill="none" stroke="#A8B7CF" stroke-width="7" stroke-linecap="round" />
+  <!-- Citation constellation edges -->
+  <g fill="none" stroke="url(#si-net)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 224 329 L 154 257 L 119 205" />
+    <path d="M 224 329 L 224 226 L 274 171" />
+    <path d="M 224 281 L 324 235 L 351 143" />
+    <path d="M 154 257 L 211 190 L 274 171" />
+    <path d="M 119 205 L 190 125 L 277 101 L 351 143" />
+  </g>
+  <!-- Constellation nodes -->
+  <g stroke="#FFFFFF" stroke-width="6">
+    <circle cx="224" cy="329" r="14" fill="#00B8C9" />
+    <circle cx="154" cy="257" r="15" fill="#18A5D7" />
+    <circle cx="119" cy="205" r="16" fill="#2694E0" />
+    <circle cx="211" cy="190" r="15" fill="#367DE8" />
+    <circle cx="274" cy="171" r="17" fill="#426CEE" />
+    <circle cx="324" cy="235" r="14" fill="#2B8DE3" />
+    <circle cx="190" cy="125" r="16" fill="#426CEE" />
+    <circle cx="351" cy="143" r="16" fill="#5960E8" />
+  </g>
+  <!-- Golden apex star -->
+  <path d="M 277 65 L 286 88 L 311 90 L 292 106 L 298 131 L 277 117 L 256 131 L 262 106 L 243 90 L 268 88 Z" fill="#FFB547" />
+</svg>

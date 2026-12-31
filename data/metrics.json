@@ -1,5 +1,5 @@
 {
-  "last_synced": "2026-12-30",
+  "last_synced": "2026-12-31",
   "top2_percent": {
     "year": 2026,
     "citation_year": 2025,
@@ -12,6 +12,48 @@
     "main_field": "Psychology & Cognitive Sciences",
     "profile_url": "https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year",
     "dataset_doi": "https://doi.org/10.17632/btchxktzyw.9"
+  },
+  "scholarly_index": {
+    "id": "SI-5ef8ffa30e594e6f",
+    "certificate_id": "SI2026-R-5EF8FFA3-D9885A6C",
+    "year": 2026,
+    "edition": "Top 1000 Scholar · 2026 Official Edition",
+    "tier": "World Top 1% Scholar",
+    "award_title": "Top1000 Scholar (World Top 1,000 · 2026 Series)",
+    "best_world_rank": 38,
+    "best_percentile": "Top 0.26%",
+    "best_national_rank": "#1 in Greece",
+    "profile_url": "https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f",
+    "badge_svg_url": "https://scholarlyindex.com/badge/SI-5ef8ffa30e594e6f.svg",
+    "rankings": [
+      {
+        "scope": "Topic",
+        "window": "2021–2025",
+        "field": "Virtual Reality Applications and Impacts",
+        "world_rank": "#38 / 14,462",
+        "percentile": "Top 0.26%",
+        "national_rank": "#1 (GR)",
+        "score": 98.74
+      },
+      {
+        "scope": "Subfield",
+        "window": "2021–2025",
+        "field": "Human-Computer Interaction",
+        "world_rank": "#136 / 51,756",
+        "percentile": "Top 0.26%",
+        "national_rank": "#3 (GR)",
+        "score": 98.95
+      },
+      {
+        "scope": "Topic",
+        "window": "Lifetime",
+        "field": "Virtual Reality Applications and Impacts",
+        "world_rank": "#263 / 15,488",
+        "percentile": "Top 1.70%",
+        "national_rank": "#4 (GR)",
+        "score": 96.49
+      }
+    ]
   },
   "google_scholar": {
     "profile_url": "https://scholar.google.com/citations?user=at-VlXQAAAAJ&hl=en",
