@@ -111,7 +111,18 @@
               </table>
             </div>
 
-            <div id="cv-top2-note" style="font-size:0.88rem; color:var(--text-secondary); padding:10px 14px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border);"></div>
+            <div id="cv-top2-note" style="font-size:0.88rem; color:var(--text-secondary); padding:10px 14px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border); margin-bottom:14px;"></div>
+
+            <div class="grid-2" style="align-items:stretch;">
+              <div class="chart-card">
+                <strong style="font-size:0.9rem; margin-bottom:6px; display:block;" data-i18n="pub.chart.heading">Citations Per Year (Google Scholar)</strong>
+                <div id="cv-citation-chart"></div>
+              </div>
+              <div class="chart-card">
+                <strong style="font-size:0.9rem; margin-bottom:6px; display:block;" data-i18n="pub.prod.heading">Research Productivity — Papers Per Year (N = 54)</strong>
+                <div id="cv-productivity-chart"></div>
+              </div>
+            </div>
           </section>
 
           <section id="sec-interests" class="cv-section-card" style="scroll-margin-top:120px;">
@@ -339,10 +350,17 @@
           <button type="button" class="btn btn-sm btn-outline" style="padding:2px 9px; margin-left:4px;" onclick="PK.openCertModal('si1000')">📜 Top 1000 Certificate</button>
         </span>
       `;
+
+      const jumpYr = (yr) => { window.location.href = `publications.html?year=${encodeURIComponent(yr)}#sec-catalog`; };
+      PK.renderCitationChart(document.getElementById('cv-citation-chart'), gs.citations_per_year, { onSelectYear: jumpYr });
+      PK.renderProductivityChart(document.getElementById('cv-productivity-chart'), cvPubs, { onSelectYear: jumpYr });
     }
 
     window.addEventListener('pk:langchange', () => {
       renderCvBadges();
+      renderCvLocalized();
+    });
+    window.addEventListener('pk:themechange', () => {
       renderCvLocalized();
     });
 

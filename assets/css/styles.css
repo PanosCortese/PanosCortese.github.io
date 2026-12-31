@@ -940,7 +940,10 @@ body.modal-open .autoplay-video-frame iframe {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 20px 22px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .chart-header {
@@ -949,55 +952,181 @@ body.modal-open .autoplay-video-frame iframe {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
-.chart-bars {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px;
-  align-items: end;
-  height: 180px;
-  padding-top: 24px;
-  border-bottom: 1px solid var(--border);
+/* Precision SVG Scientific Charts (True-to-Value Linear Axes) */
+.sci-chart-wrap {
+  position: relative;
+  width: 100%;
 }
 
-.bar-col {
+.sci-chart-legend {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  height: 100%;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.sci-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-weight: 600;
+}
+
+.sci-legend-item {
+  display: inline-flex;
+  align-items: center;
   gap: 5px;
 }
 
-.bar-count {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-primary);
+.sci-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 
-.bar-fill {
+.sci-swatch-line {
+  display: inline-block;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 99px;
+  position: relative;
+}
+
+.sci-swatch-line::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: -2.2px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.sci-svg {
+  display: block;
   width: 100%;
-  max-width: 54px;
-  border-radius: 7px 7px 2px 2px;
-  background: linear-gradient(180deg, #0055cc, #063970);
-  min-height: 8px;
-  transition: transform 0.16s ease, filter 0.16s ease;
+  height: auto;
+  overflow: visible;
+  user-select: none;
 }
 
-[data-theme="dark"] .bar-fill {
-  background: linear-gradient(180deg, #38bdf8, #2563eb);
+.sci-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
 }
 
-.bar-col:hover .bar-fill { filter: brightness(1.18); transform: scaleY(1.02); }
+.sci-axis-line {
+  stroke: var(--text-muted);
+  stroke-width: 1.35;
+}
 
-.bar-year {
-  font-size: 0.8rem;
+.sci-tick-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.sci-year-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--text-muted);
-  padding: 5px 0 2px;
+  fill: var(--text-secondary);
+}
+
+.sci-axis-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  fill: var(--text-muted);
+}
+
+.sci-val-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.sci-sub-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+.sci-bar-group {
+  cursor: pointer;
+}
+
+.sci-bar-rect {
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.sci-col-band {
+  fill: transparent;
+  transition: fill 0.15s ease;
+}
+
+.sci-bar-group:hover .sci-col-band,
+.sci-bar-group:focus-visible .sci-col-band,
+.sci-bar-group.is-selected .sci-col-band {
+  fill: rgba(0, 71, 171, 0.07);
+}
+
+[data-theme="dark"] .sci-bar-group:hover .sci-col-band,
+[data-theme="dark"] .sci-bar-group:focus-visible .sci-col-band,
+[data-theme="dark"] .sci-bar-group.is-selected .sci-col-band {
+  fill: rgba(56, 189, 248, 0.11);
+}
+
+.sci-bar-group:hover .sci-bar-rect {
+  filter: brightness(1.13);
+}
+
+.sci-bar-group.is-selected .sci-year-text {
+  fill: var(--brand-primary);
+  font-weight: 800;
+}
+
+.sci-tooltip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--sheet-bg);
+  color: var(--text-primary);
+  border: 1.5px solid var(--brand-primary);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.77rem;
+  line-height: 1.42;
+  box-shadow: var(--shadow-md);
+  min-width: 175px;
+  max-width: 255px;
+  opacity: 0;
+  transform: translate(-50%, -106%);
+  transition: opacity 0.12s ease;
+}
+
+.sci-tooltip.visible {
+  opacity: 1;
 }
 
 /* ---------------- Grids, Video Thumbs, Timeline, Pubs, Tables, CV ---------------- */

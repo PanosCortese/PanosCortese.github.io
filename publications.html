@@ -56,43 +56,60 @@
 
     <section class="section-tight" id="sec-metrics" style="scroll-margin-top:145px;">
       <div class="container">
-        <!-- Side-by-side Google Scholar / Scopus / Web of Science + Annual Citation Chart -->
-        <div class="grid-2" style="margin-bottom:22px; align-items:stretch;">
-          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong style="font-size:0.95rem; color:var(--brand-primary);" data-i18n="pub.summary.heading">Live Multi-Platform Bibliometrics (Scholar · Scopus · Web of Science · SciVal)</strong>
+        <!-- Top Multi-Platform Bibliometric KPIs + Paired Calibrated Citation & Productivity Charts -->
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <strong style="font-size:0.95rem; color:var(--brand-primary);" data-i18n="pub.summary.heading">Live Multi-Platform Bibliometrics (Scholar · Scopus · Web of Science · SciVal)</strong>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="pill pill-blue" id="pub-sync-date">Synced 2026-12-31</span>
               <button type="button" class="btn btn-sm btn-outline" id="download-bib-btn">⬇ Full BibTeX (.bib)</button>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
-              <div class="kpi-card">
-                <span class="kpi-value" id="p-citations">2,780</span>
-                <span class="kpi-label">Google Scholar</span>
-                <span class="kpi-sub" id="p-since21">54 works · h-index: 25 · i10: 31</span>
-              </div>
-              <div class="kpi-card accent-amber">
-                <span class="kpi-value" id="p-scopus-cites">1,608</span>
-                <span class="kpi-label">Elsevier Scopus</span>
-                <span class="kpi-sub" id="p-scopus-sub">41 docs · h-index: 21 · 1,287 citing</span>
-              </div>
-              <div class="kpi-card accent-violet">
-                <span class="kpi-value" id="p-wos-cites">1,318</span>
-                <span class="kpi-label">Web of Science</span>
-                <span class="kpi-sub" id="p-wos-sub">39 Core / 64 Indexed · h: 19 · 140 reviews</span>
-              </div>
-              <div class="kpi-card accent-emerald">
-                <span class="kpi-value" id="p-fwci">2.80 FWCI</span>
-                <span class="kpi-label">SciVal &amp; SJR Quartiles</span>
-                <span class="kpi-sub" id="p-quartiles">39% Top 10% · Q1: 23 · ★2 EC</span>
-              </div>
+          </div>
+          <div class="grid-4">
+            <div class="kpi-card">
+              <span class="kpi-value" id="p-citations">2,780</span>
+              <span class="kpi-label">Google Scholar</span>
+              <span class="kpi-sub" id="p-since21">54 works · h-index: 25 · i10: 31</span>
             </div>
+            <div class="kpi-card accent-amber">
+              <span class="kpi-value" id="p-scopus-cites">1,608</span>
+              <span class="kpi-label">Elsevier Scopus</span>
+              <span class="kpi-sub" id="p-scopus-sub">41 docs · h-index: 21 · 1,287 citing</span>
+            </div>
+            <div class="kpi-card accent-violet">
+              <span class="kpi-value" id="p-wos-cites">1,318</span>
+              <span class="kpi-label">Web of Science</span>
+              <span class="kpi-sub" id="p-wos-sub">39 Core / 64 Indexed · h: 19 · 140 reviews</span>
+            </div>
+            <div class="kpi-card accent-emerald">
+              <span class="kpi-value" id="p-fwci">2.80 FWCI</span>
+              <span class="kpi-label">SciVal &amp; SJR Quartiles</span>
+              <span class="kpi-sub" id="p-quartiles">39% Top 10% · Q1: 23 · ★2 EC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px; align-items:stretch;">
+          <div class="chart-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div>
+                <strong style="font-size:0.95rem; display:block;" data-i18n="pub.chart.heading">Citations Per Year (Google Scholar)</strong>
+                <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="home.chart.sub">Google Scholar linear Y-axis · Click any year bar to inspect publications</span>
+              </div>
+              <span class="pill pill-emerald" id="pub-cite-peak">Peak: 991 (2026)</span>
+            </div>
+            <div id="pub-citation-chart"></div>
           </div>
 
           <div class="chart-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <strong style="font-size:0.95rem;" data-i18n="pub.chart.heading">Citations Per Year (Google Scholar)</strong>
-              <span class="pill pill-blue" id="pub-sync-date">Synced 2026-12-31</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div>
+                <strong style="font-size:0.95rem; display:block;" data-i18n="pub.prod.heading">Research Productivity — Papers Per Year (N = 54)</strong>
+                <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="home.prod.sub">54 verified outputs stacked by type · Click any bar to filter by year</span>
+              </div>
+              <span class="pill pill-blue" id="pub-prod-peak">Peak: 15 (2026)</span>
             </div>
-            <div class="chart-bars" id="pub-citation-chart" style="height:170px;"></div>
+            <div id="pub-productivity-chart"></div>
           </div>
         </div>
 
@@ -308,10 +325,55 @@
       });
     }
 
+    function renderPubCharts() {
+      if (!__pubMetrics || !allPubs.length) return;
+      const tr = PK_I18N.tr;
+      const gs = __pubMetrics.google_scholar;
+      const curYr = document.getElementById('pub-year').value;
+      const toggleYr = (yrStr) => {
+        const yrSel = document.getElementById('pub-year');
+        const nextVal = yrSel.value === String(yrStr) ? 'all' : String(yrStr);
+        if ([...yrSel.options].some((o) => o.value === nextVal)) {
+          yrSel.value = nextVal;
+          renderList();
+          renderPubCharts();
+        }
+      };
+
+      const peakCite = gs.citations_per_year.reduce((a, b) => (b.citations > a.citations ? b : a), gs.citations_per_year[0]);
+      document.getElementById('pub-cite-peak').textContent = tr({
+        en: `Peak: ${peakCite.citations.toLocaleString()} (${peakCite.year})`,
+        el: `Κορυφή: ${peakCite.citations.toLocaleString()} (${peakCite.year})`,
+        fr: `Pic : ${peakCite.citations.toLocaleString()} (${peakCite.year})`
+      });
+
+      const yrCounts = {};
+      allPubs.forEach((p) => { yrCounts[p.year] = (yrCounts[p.year] || 0) + 1; });
+      const peakProdYr = Object.keys(yrCounts).reduce((a, b) => (yrCounts[b] > yrCounts[a] ? b : a));
+      document.getElementById('pub-prod-peak').textContent = tr({
+        en: `Peak: ${yrCounts[peakProdYr]} (${peakProdYr})`,
+        el: `Κορυφή: ${yrCounts[peakProdYr]} (${peakProdYr})`,
+        fr: `Pic : ${yrCounts[peakProdYr]} (${peakProdYr})`
+      });
+
+      PK.renderCitationChart(document.getElementById('pub-citation-chart'), gs.citations_per_year, {
+        activeYear: curYr !== 'all' ? curYr : null,
+        onSelectYear: toggleYr
+      });
+      PK.renderProductivityChart(document.getElementById('pub-productivity-chart'), allPubs, {
+        activeYear: curYr !== 'all' ? curYr : null,
+        onSelectYear: toggleYr
+      });
+    }
+
     window.addEventListener('pk:langchange', () => {
       renderPubBadges();
       buildTypeFilters();
+      renderPubCharts();
       renderList();
+    });
+    window.addEventListener('pk:themechange', () => {
+      renderPubCharts();
     });
 
     (async function init() {
@@ -334,7 +396,6 @@
       document.getElementById('p-wos-sub').textContent = `${wos.core_collection_publications} Core / ${wos.indexed_publications} Ind. · h: ${wos.h_index} · ${wos.verified_peer_reviews} reviews`;
       document.getElementById('p-fwci').textContent = `${sc.fwci_mean.toFixed(2)} FWCI`;
       document.getElementById('pub-sync-date').textContent = `Synced ${metrics.last_synced}`;
-      PK.renderCitationChart(document.getElementById('pub-citation-chart'), gs.citations_per_year);
 
       const years = [...new Set(allPubs.map((p) => p.year))].sort((a, b) => b - a);
       const yrSel = document.getElementById('pub-year');
@@ -381,9 +442,16 @@
       if (urlQuery) {
         document.getElementById('pub-search').value = urlQuery;
       }
+      const urlYear = params.get('year');
+      if (urlYear && [...yrSel.options].some((o) => o.value === urlYear)) {
+        yrSel.value = urlYear;
+      }
 
       document.getElementById('pub-search').addEventListener('input', renderList);
-      document.getElementById('pub-year').addEventListener('change', renderList);
+      document.getElementById('pub-year').addEventListener('change', () => {
+        renderPubCharts();
+        renderList();
+      });
       document.getElementById('pub-sort').addEventListener('change', renderList);
       document.getElementById('reset-filters-btn').addEventListener('click', () => {
         document.getElementById('pub-search').value = '';
@@ -393,6 +461,7 @@
         typeBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.type === 'all'));
         topicBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.topic === 'all'));
         history.replaceState(null, '', window.location.pathname);
+        renderPubCharts();
         renderList();
       });
 
@@ -407,8 +476,9 @@
         PK.showToast(`Downloaded ${allPubs.length} BibTeX entries!`);
       });
 
+      renderPubCharts();
       renderList();
-      if (urlQuery || urlTopic) {
+      if (urlQuery || urlTopic || urlYear) {
         document.getElementById('sec-catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     })();

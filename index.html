@@ -175,19 +175,39 @@
           </div>
         </div>
 
-        <div class="chart-card" style="margin-bottom:24px;">
-          <div class="chart-header">
-            <div>
-              <h3 style="margin:0 0 4px; font-size:1.05rem;" data-i18n="home.chart.title">Annual Citation Trajectory (2020 – 2026)</h3>
-              <span style="font-size:0.84rem; color:var(--text-muted);" data-i18n="home.chart.sub">39% of Scopus outputs in World's Top 10% Most Cited (SciVal) · Ranked #38 Worldwide (#1 in Greece, Top 0.26%) in VR Applications &amp; Impacts</span>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a class="pill pill-blue" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener">Top 2% Scientist 2026 (#46,720) ↗</a>
-              <a class="pill pill-amber" href="https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f" target="_blank" rel="noopener">ScholarlyIndex Top 1000 (#38 VR · #136 HCI) ↗</a>
-              <span class="pill pill-emerald" id="chart-peak-badge">Peak: 991 citations in 2026</span>
-            </div>
+        <!-- Ranking Pills Strip + Side-by-Side Calibrated Citation & Productivity Charts -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span style="font-size:0.83rem; font-weight:600; color:var(--text-secondary);">
+            39% of Scopus outputs in World's Top 10% Most Cited (SciVal) · Ranked #38 Worldwide (#1 in Greece, Top 0.26%) in VR
+          </span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="pill pill-blue" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener">Top 2% Scientist 2026 (#46,720) ↗</a>
+            <a class="pill pill-amber" href="https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f" target="_blank" rel="noopener">ScholarlyIndex Top 1000 (#38 VR · #136 HCI) ↗</a>
           </div>
-          <div class="chart-bars" id="home-citation-chart" aria-label="Bar chart of citations per year from 2020 to 2026"></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px; align-items:stretch;">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 style="margin:0 0 2px; font-size:1.02rem;" data-i18n="home.chart.title">Annual Citation Trajectory (2020 – 2026)</h3>
+                <span style="font-size:0.8rem; color:var(--text-muted);" data-i18n="home.chart.sub">Google Scholar linear Y-axis · Click any year bar to inspect publications</span>
+              </div>
+              <span class="pill pill-emerald" id="chart-peak-badge">Peak: 991 in 2026</span>
+            </div>
+            <div id="home-citation-chart"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 style="margin:0 0 2px; font-size:1.02rem;" data-i18n="home.prod.title">Research Productivity — Papers Per Year (2019 – 2027*)</h3>
+                <span style="font-size:0.8rem; color:var(--text-muted);" data-i18n="home.prod.sub">54 verified outputs stacked by type · Click any bar to filter by year</span>
+              </div>
+              <span class="pill pill-blue" id="prod-peak-badge">Peak: 15 papers in 2026</span>
+            </div>
+            <div id="home-productivity-chart"></div>
+          </div>
         </div>
 
         <div class="grid-3" style="margin-bottom:24px;">
@@ -358,11 +378,25 @@
 
       const peak = gs.citations_per_year.reduce((a, b) => (b.citations > a.citations ? b : a), gs.citations_per_year[0]);
       document.getElementById('chart-peak-badge').textContent = tr({
-        en: `Peak: ${peak.citations.toLocaleString()} citations in ${peak.year}`,
-        el: `Κορύφωση: ${peak.citations.toLocaleString()} αναφορές το ${peak.year}`,
-        fr: `Pic : ${peak.citations.toLocaleString()} citations en ${peak.year}`
+        en: `Peak: ${peak.citations.toLocaleString()} (${peak.year})`,
+        el: `Κορυφή: ${peak.citations.toLocaleString()} (${peak.year})`,
+        fr: `Pic : ${peak.citations.toLocaleString()} (${peak.year})`
       });
-      PK.renderCitationChart(document.getElementById('home-citation-chart'), gs.citations_per_year);
+
+      const yrCounts = {};
+      __homePubs.publications.forEach((p) => { yrCounts[p.year] = (yrCounts[p.year] || 0) + 1; });
+      const peakProdYr = Object.keys(yrCounts).reduce((a, b) => (yrCounts[b] > yrCounts[a] ? b : a));
+      document.getElementById('prod-peak-badge').textContent = tr({
+        en: `Peak: ${yrCounts[peakProdYr]} papers (${peakProdYr})`,
+        el: `Κορυφή: ${yrCounts[peakProdYr]} άρθρα (${peakProdYr})`,
+        fr: `Pic : ${yrCounts[peakProdYr]} articles (${peakProdYr})`
+      });
+
+      const jumpToYear = (yr) => {
+        window.location.href = `publications.html?year=${encodeURIComponent(yr)}#sec-catalog`;
+      };
+      PK.renderCitationChart(document.getElementById('home-citation-chart'), gs.citations_per_year, { onSelectYear: jumpToYear });
+      PK.renderProductivityChart(document.getElementById('home-productivity-chart'), __homePubs.publications, { onSelectYear: jumpToYear });
 
       const readLabel = tr({ en: 'DOI / Read ↗', el: 'DOI / Άρθρο ↗', fr: 'DOI / Lire ↗' });
       const recent = __homePubs.publications.slice(0, 5);
@@ -392,6 +426,9 @@
 
     window.addEventListener('pk:langchange', () => {
       renderHomeBadges();
+      renderHomeDynamic();
+    });
+    window.addEventListener('pk:themechange', () => {
       renderHomeDynamic();
     });
 

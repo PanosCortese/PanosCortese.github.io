@@ -665,6 +665,7 @@ function setTheme(nextTheme) {
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
+  window.dispatchEvent(new CustomEvent('pk:themechange', { detail: { theme: clean } }));
 }
 
 function renderShellChrome() {
@@ -1029,21 +1030,358 @@ async function fetchJson(path) {
   return res.json();
 }
 
-function renderCitationChart(containerEl, yearlyData) {
+function computeNiceAxis(maxVal, preferInt) {
+  const v = Math.max(1, Number(maxVal) || 1);
+  const rawStep = v / 4;
+  let mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  if (preferInt && mag < 1) mag = 1;
+
+  const mults = [1, 2, 2.5, 5, 10, 20, 25, 50];
+  let step = mag * 10;
+  for (const m of mults) {
+    const cand = m * mag;
+    if (preferInt && !Number.isInteger(cand)) continue;
+    const intervals = Math.ceil(v / cand);
+    if (intervals >= 3 && intervals <= 5) {
+      step = cand;
+      break;
+    }
+  }
+  const count = Math.max(1, Math.ceil(v / step));
+  const axisMax = count * step;
+  const ticks = [];
+  for (let i = 0; i <= count; i++) {
+    ticks.push(i * step);
+  }
+  return { axisMax, step, ticks };
+}
+
+function attachChartInteractivity(wrapEl, onSelectYear) {
+  const tip = wrapEl.querySelector('.sci-tooltip');
+  const groups = wrapEl.querySelectorAll('.sci-bar-group');
+  groups.forEach((g) => {
+    const show = () => {
+      if (!tip) return;
+      tip.innerHTML = g.getAttribute('data-tip') || '';
+      const svg = wrapEl.querySelector('svg');
+      const cx = Number(g.getAttribute('data-cx') || 280);
+      const topY = Number(g.getAttribute('data-topy') || 80);
+      const svgRect = svg.getBoundingClientRect();
+      const wrapRect = wrapEl.getBoundingClientRect();
+      const scaleX = svgRect.width / 560;
+      const scaleY = svgRect.height / 248;
+      const pxLeft = (svgRect.left - wrapRect.left) + cx * scaleX;
+      const pxTop = (svgRect.top - wrapRect.top) + Math.max(24, topY * scaleY);
+      const clampedLeft = Math.min(Math.max(95, pxLeft), Math.max(95, wrapRect.width - 95));
+      tip.style.left = `${clampedLeft}px`;
+      tip.style.top = `${pxTop}px`;
+      tip.classList.add('visible');
+    };
+    const hide = () => { if (tip) tip.classList.remove('visible'); };
+    g.addEventListener('mouseenter', show);
+    g.addEventListener('focus', show);
+    g.addEventListener('mouseleave', hide);
+    g.addEventListener('blur', hide);
+    if (typeof onSelectYear === 'function') {
+      g.addEventListener('click', () => onSelectYear(g.getAttribute('data-year')));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelectYear(g.getAttribute('data-year'));
+        }
+      });
+    }
+  });
+}
+
+function renderCitationChart(containerEl, yearlyData, opts) {
   if (!containerEl || !Array.isArray(yearlyData) || !yearlyData.length) return;
-  const maxVal = Math.max(...yearlyData.map((d) => d.citations), 1);
-  containerEl.innerHTML = yearlyData
-    .map((d) => {
-      const pct = Math.max(6, Math.round((d.citations / maxVal) * 100));
-      return `
-        <div class="bar-col" title="${d.year}: ${d.citations.toLocaleString()} citations">
-          <div class="bar-count">${d.citations.toLocaleString()}</div>
-          <div class="bar-fill" style="height:${pct}%;"></div>
-          <div class="bar-year">${d.year}</div>
+  const options = opts || {};
+  const isDark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+  const maxVal = Math.max(...yearlyData.map((d) => Number(d.citations) || 0), 1);
+  const { axisMax, ticks } = computeNiceAxis(maxVal, true);
+
+  const W = 560;
+  const H = 248;
+  const mL = 58;
+  const mR = 16;
+  const mT = 26;
+  const mB = 44;
+  const plotW = W - mL - mR;
+  const plotH = H - mT - mB;
+  const yZero = mT + plotH;
+
+  const slotW = plotW / yearlyData.length;
+  const barW = Math.min(40, Math.max(18, slotW * 0.55));
+  const uid = containerEl.id || 'cites';
+
+  const yAxisTitle = _tr({ en: 'Citations / Year', el: 'Αναφορές / Έτος', fr: 'Citations / An' });
+  const xAxisTitle = _tr({ en: 'Year', el: 'Έτος', fr: 'Année' });
+  const legBar = _tr({ en: 'Annual Citations', el: 'Ετήσιες Αναφορές', fr: 'Citations Annuelles' });
+  const legTrend = _tr({ en: 'Growth Trajectory', el: 'Καμπύλη Αύξησης', fr: 'Courbe de Croissance' });
+  const clickHint = options.onSelectYear
+    ? _tr({ en: 'Click bar to inspect year →', el: 'Κλικ για άρθρα του έτους →', fr: 'Cliquer pour voir l’année →' })
+    : '';
+
+  const totalWindow = yearlyData.reduce((acc, d) => acc + (Number(d.citations) || 0), 0);
+  const totalSummary = _tr({
+    en: `2020–2026 sum: ${totalWindow.toLocaleString()}`,
+    el: `Άθροισμα 2020–2026: ${totalWindow.toLocaleString()}`,
+    fr: `Cumul 2020–2026 : ${totalWindow.toLocaleString()}`
+  });
+
+  const barTopColor = isDark ? '#38bdf8' : '#005ce6';
+  const barBotColor = isDark ? '#1d4ed8' : '#063970';
+  const trendColor = isDark ? '#34d399' : '#059669';
+
+  let runningCum = 0;
+  const points = yearlyData.map((d, idx) => {
+    const val = Number(d.citations) || 0;
+    runningCum += val;
+    const prev = idx > 0 ? (Number(yearlyData[idx - 1].citations) || 0) : null;
+    const yoy = prev && prev > 0 ? Math.round(((val - prev) / prev) * 100) : null;
+    const cx = mL + slotW * idx + slotW / 2;
+    const barH = (val / axisMax) * plotH;
+    const yTop = yZero - barH;
+    return { year: d.year, val, cum: runningCum, yoy, cx, barH, yTop };
+  });
+
+  const polyPoints = points.map((p) => `${p.cx.toFixed(1)},${p.yTop.toFixed(1)}`).join(' ');
+
+  containerEl.innerHTML = `
+    <div class="sci-chart-wrap">
+      <div class="sci-chart-legend">
+        <div class="sci-legend-items">
+          <span class="sci-legend-item"><span class="sci-swatch" style="background:${barTopColor};"></span>${escapeHtml(legBar)}</span>
+          <span class="sci-legend-item"><span class="sci-swatch-line" style="background:${trendColor};"></span>${escapeHtml(legTrend)}</span>
         </div>
-      `;
-    })
-    .join('');
+        <span class="mono" style="font-size:0.73rem; color:var(--text-muted);">${escapeHtml(totalSummary)}</span>
+      </div>
+      <div class="sci-tooltip" role="status" aria-live="polite"></div>
+      <svg class="sci-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(yAxisTitle)} (2020–2026)">
+        <defs>
+          <linearGradient id="grad-cite-${escapeHtml(uid)}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${barTopColor}"/>
+            <stop offset="100%" stop-color="${barBotColor}"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Calibrated Y-Axis Gridlines & Ticks -->
+        ${ticks.map((t) => {
+          const y = yZero - (t / axisMax) * plotH;
+          return `
+            ${t > 0 ? `<line class="sci-gridline" x1="${mL}" y1="${y.toFixed(1)}" x2="${W - mR}" y2="${y.toFixed(1)}"/>` : ''}
+            <line class="sci-axis-line" x1="${mL - 4}" y1="${y.toFixed(1)}" x2="${mL}" y2="${y.toFixed(1)}"/>
+            <text class="sci-tick-text" x="${mL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle">${t.toLocaleString()}</text>
+          `;
+        }).join('')}
+
+        <!-- Y-Axis Spine & X-Axis Zero Baseline -->
+        <line class="sci-axis-line" x1="${mL}" y1="${mT}" x2="${mL}" y2="${yZero}"/>
+        <line class="sci-axis-line" x1="${mL}" y1="${yZero}" x2="${W - mR}" y2="${yZero}"/>
+
+        <!-- Axis Titles -->
+        <text class="sci-axis-title" transform="translate(13, ${(mT + plotH / 2).toFixed(1)}) rotate(-90)" text-anchor="middle">${escapeHtml(yAxisTitle)}</text>
+        <text class="sci-axis-title" x="${(mL + plotW / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle">${escapeHtml(xAxisTitle)}</text>
+
+        <!-- True-to-Scale Proportional Bars -->
+        ${points.map((p) => {
+          const xBar = p.cx - barW / 2;
+          const selected = String(options.activeYear || '') === String(p.year);
+          const yoyLine = p.yoy !== null
+            ? `<div style="color:${trendColor}; font-weight:700;">${p.yoy >= 0 ? '+' : ''}${p.yoy}% YoY</div>`
+            : '';
+          const tipHtml = `
+            <div style="font-weight:800; color:var(--brand-primary); margin-bottom:2px;">${p.year} — ${p.val.toLocaleString()} ${escapeHtml(_tr({ en: 'citations', el: 'αναφορές', fr: 'citations' }))}</div>
+            ${yoyLine}
+            <div style="color:var(--text-muted); font-size:0.73rem;">${escapeHtml(_tr({ en: 'Cumulative (2020–' + p.year + '):', el: 'Αθροιστικά (2020–' + p.year + '):', fr: 'Cumul (2020–' + p.year + ') :' }))} <strong>${p.cum.toLocaleString()}</strong></div>
+            ${clickHint ? `<div style="margin-top:3px; font-size:0.71rem; font-weight:700; color:var(--brand-primary);">${escapeHtml(clickHint)}</div>` : ''}
+          `.replace(/"/g, '&quot;');
+
+          return `
+            <g class="sci-bar-group ${selected ? 'is-selected' : ''}" tabindex="0" role="button"
+               data-year="${p.year}" data-cx="${p.cx.toFixed(1)}" data-topy="${p.yTop.toFixed(1)}" data-tip="${tipHtml}">
+              <rect class="sci-col-band" x="${(p.cx - slotW / 2 + 2).toFixed(1)}" y="${mT - 14}" width="${(slotW - 4).toFixed(1)}" height="${plotH + 38}" rx="6"/>
+              <rect class="sci-bar-rect" x="${xBar.toFixed(1)}" y="${p.yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.5, p.barH).toFixed(1)}" rx="4" fill="url(#grad-cite-${escapeHtml(uid)})"/>
+              <line class="sci-axis-line" x1="${p.cx.toFixed(1)}" y1="${yZero}" x2="${p.cx.toFixed(1)}" y2="${yZero + 4}"/>
+              <text class="sci-val-label" x="${p.cx.toFixed(1)}" y="${Math.max(13, p.yTop - 7).toFixed(1)}" text-anchor="middle">${p.val.toLocaleString()}</text>
+              <text class="sci-year-text" x="${p.cx.toFixed(1)}" y="${yZero + 18}" text-anchor="middle">${p.year}</text>
+            </g>
+          `;
+        }).join('')}
+
+        <!-- Trajectory Curve & Nodes -->
+        <polyline fill="none" stroke="${trendColor}" stroke-width="2" stroke-dasharray="5 3" opacity="0.88" points="${polyPoints}" pointer-events="none"/>
+        ${points.map((p) => `<circle cx="${p.cx.toFixed(1)}" cy="${p.yTop.toFixed(1)}" r="3.4" fill="${trendColor}" stroke="var(--sheet-bg)" stroke-width="1.4" pointer-events="none"/>`).join('')}
+      </svg>
+    </div>
+  `;
+
+  attachChartInteractivity(containerEl.querySelector('.sci-chart-wrap'), options.onSelectYear);
+}
+
+function renderProductivityChart(containerEl, publications, opts) {
+  if (!containerEl || !Array.isArray(publications) || !publications.length) return;
+  const options = opts || {};
+  const isDark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+
+  const yearsRaw = publications.map((p) => Number(p.year)).filter((y) => y >= 2000);
+  const minY = Math.min(...yearsRaw);
+  const maxY = Math.max(...yearsRaw);
+  const currentYear = new Date().getFullYear();
+
+  const buckets = [];
+  for (let y = minY; y <= maxY; y++) {
+    const inY = publications.filter((p) => Number(p.year) === y);
+    const journal = inY.filter((p) => p.type === 'journal').length;
+    const preprint = inY.filter((p) => p.type === 'preprint').length;
+    const confThesis = inY.length - journal - preprint;
+    buckets.push({
+      year: y,
+      label: y > currentYear ? `${y}*` : String(y),
+      total: inY.length,
+      journal,
+      other: preprint + confThesis,
+      preprint,
+      confThesis
+    });
+  }
+
+  const maxVal = Math.max(...buckets.map((b) => b.total), 1);
+  const { axisMax, ticks } = computeNiceAxis(maxVal, true);
+
+  const W = 560;
+  const H = 248;
+  const mL = 52;
+  const mR = 16;
+  const mT = 26;
+  const mB = 44;
+  const plotW = W - mL - mR;
+  const plotH = H - mT - mB;
+  const yZero = mT + plotH;
+
+  const slotW = plotW / buckets.length;
+  const barW = Math.min(34, Math.max(16, slotW * 0.56));
+  const uid = containerEl.id || 'prod';
+
+  const totalJournals = buckets.reduce((s, b) => s + b.journal, 0);
+  const totalOther = buckets.reduce((s, b) => s + b.other, 0);
+  const completedFullYears = buckets.filter((b) => b.year >= 2020 && b.year <= currentYear);
+  const meanAnnual = completedFullYears.length
+    ? (completedFullYears.reduce((s, b) => s + b.total, 0) / completedFullYears.length).toFixed(1)
+    : '0';
+
+  const yAxisTitle = _tr({ en: 'Papers / Year', el: 'Δημοσιεύσεις / Έτος', fr: 'Articles / An' });
+  const xAxisTitle = _tr({
+    en: maxY > currentYear ? 'Year (* early-issue / forthcoming)' : 'Year',
+    el: maxY > currentYear ? 'Έτος (* προσεχές τεύχος 2027)' : 'Έτος',
+    fr: maxY > currentYear ? 'Année (* numéro anticipé 2027)' : 'Année'
+  });
+  const legJournal = _tr({
+    en: `Journal Articles (${totalJournals})`,
+    el: `Άρθρα Περιοδικών (${totalJournals})`,
+    fr: `Articles de Revue (${totalJournals})`
+  });
+  const legOther = _tr({
+    en: `Preprints / Conf. / Thesis (${totalOther})`,
+    el: `Προδημοσιεύσεις / Συνέδρια (${totalOther})`,
+    fr: `Prépubl. / Conf. / Thèse (${totalOther})`
+  });
+  const meanSummary = _tr({
+    en: `Avg (2020–${currentYear}): ${meanAnnual}/yr`,
+    el: `Μ.Ο. (2020–${currentYear}): ${meanAnnual}/έτος`,
+    fr: `Moy. (2020–${currentYear}) : ${meanAnnual}/an`
+  });
+  const clickHint = options.onSelectYear
+    ? _tr({ en: 'Click bar to filter by year →', el: 'Κλικ για φίλτρο έτους →', fr: 'Cliquer pour filtrer l’année →' })
+    : '';
+
+  const jTop = isDark ? '#34d399' : '#059669';
+  const jBot = isDark ? '#059669' : '#065f46';
+  const oTop = isDark ? '#fbbf24' : '#f59e0b';
+  const oBot = isDark ? '#d97706' : '#b45309';
+
+  let cumWorks = 0;
+
+  containerEl.innerHTML = `
+    <div class="sci-chart-wrap">
+      <div class="sci-chart-legend">
+        <div class="sci-legend-items">
+          <span class="sci-legend-item"><span class="sci-swatch" style="background:${jTop};"></span>${escapeHtml(legJournal)}</span>
+          <span class="sci-legend-item"><span class="sci-swatch" style="background:${oTop};"></span>${escapeHtml(legOther)}</span>
+        </div>
+        <span class="mono" style="font-size:0.73rem; color:var(--text-muted);">${escapeHtml(meanSummary)}</span>
+      </div>
+      <div class="sci-tooltip" role="status" aria-live="polite"></div>
+      <svg class="sci-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(yAxisTitle)} (${minY}–${maxY})">
+        <defs>
+          <linearGradient id="grad-j-${escapeHtml(uid)}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${jTop}"/>
+            <stop offset="100%" stop-color="${jBot}"/>
+          </linearGradient>
+          <linearGradient id="grad-o-${escapeHtml(uid)}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${oTop}"/>
+            <stop offset="100%" stop-color="${oBot}"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Calibrated Integer Y-Axis Gridlines & Ticks -->
+        ${ticks.map((t) => {
+          const y = yZero - (t / axisMax) * plotH;
+          return `
+            ${t > 0 ? `<line class="sci-gridline" x1="${mL}" y1="${y.toFixed(1)}" x2="${W - mR}" y2="${y.toFixed(1)}"/>` : ''}
+            <line class="sci-axis-line" x1="${mL - 4}" y1="${y.toFixed(1)}" x2="${mL}" y2="${y.toFixed(1)}"/>
+            <text class="sci-tick-text" x="${mL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle">${t}</text>
+          `;
+        }).join('')}
+
+        <!-- Y-Axis Spine & X-Axis Zero Baseline -->
+        <line class="sci-axis-line" x1="${mL}" y1="${mT}" x2="${mL}" y2="${yZero}"/>
+        <line class="sci-axis-line" x1="${mL}" y1="${yZero}" x2="${W - mR}" y2="${yZero}"/>
+
+        <!-- Axis Titles -->
+        <text class="sci-axis-title" transform="translate(13, ${(mT + plotH / 2).toFixed(1)}) rotate(-90)" text-anchor="middle">${escapeHtml(yAxisTitle)}</text>
+        <text class="sci-axis-title" x="${(mL + plotW / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle">${escapeHtml(xAxisTitle)}</text>
+
+        <!-- Stacked True-to-Scale Productivity Bars -->
+        ${buckets.map((b, idx) => {
+          cumWorks += b.total;
+          const cx = mL + slotW * idx + slotW / 2;
+          const xBar = cx - barW / 2;
+          const hJ = (b.journal / axisMax) * plotH;
+          const hO = (b.other / axisMax) * plotH;
+          const hTot = hJ + hO;
+          const yTopTot = yZero - hTot;
+          const yTopJ = yZero - hJ;
+          const selected = String(options.activeYear || '') === String(b.year);
+
+          const tipHtml = `
+            <div style="font-weight:800; color:var(--brand-primary); margin-bottom:2px;">${b.label} — ${b.total} ${escapeHtml(_tr({ en: b.total === 1 ? 'publication' : 'publications', el: 'δημοσιεύσεις', fr: b.total === 1 ? 'publication' : 'publications' }))}</div>
+            <div style="font-size:0.74rem;">• ${escapeHtml(_tr({ en: 'Journal articles:', el: 'Άρθρα περιοδικών:', fr: 'Articles de revue :' }))} <strong>${b.journal}</strong></div>
+            ${b.preprint ? `<div style="font-size:0.74rem;">• ${escapeHtml(_tr({ en: 'Preprints:', el: 'Προδημοσιεύσεις:', fr: 'Prépublications :' }))} <strong>${b.preprint}</strong></div>` : ''}
+            ${b.confThesis ? `<div style="font-size:0.74rem;">• ${escapeHtml(_tr({ en: 'Conference / Thesis:', el: 'Συνέδρια / Διατριβή:', fr: 'Conférences / Thèse :' }))} <strong>${b.confThesis}</strong></div>` : ''}
+            <div style="color:var(--text-muted); font-size:0.72rem; margin-top:2px;">${escapeHtml(_tr({ en: 'Cumulative total:', el: 'Αθροιστικό σύνολο:', fr: 'Total cumulé :' }))} <strong>${cumWorks}</strong></div>
+            ${clickHint ? `<div style="margin-top:3px; font-size:0.71rem; font-weight:700; color:var(--brand-primary);">${escapeHtml(clickHint)}</div>` : ''}
+          `.replace(/"/g, '&quot;');
+
+          return `
+            <g class="sci-bar-group ${selected ? 'is-selected' : ''}" tabindex="0" role="button"
+               data-year="${b.year}" data-cx="${cx.toFixed(1)}" data-topy="${yTopTot.toFixed(1)}" data-tip="${tipHtml}">
+              <rect class="sci-col-band" x="${(cx - slotW / 2 + 1.5).toFixed(1)}" y="${mT - 14}" width="${(slotW - 3).toFixed(1)}" height="${plotH + 38}" rx="6"/>
+              ${b.journal > 0 ? `<rect class="sci-bar-rect" x="${xBar.toFixed(1)}" y="${yTopJ.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.5, hJ).toFixed(1)}" rx="${b.other > 0 ? 1.5 : 4}" fill="url(#grad-j-${escapeHtml(uid)})"/>` : ''}
+              ${b.other > 0 ? `<rect class="sci-bar-rect" x="${xBar.toFixed(1)}" y="${yTopTot.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.5, hO).toFixed(1)}" rx="4" fill="url(#grad-o-${escapeHtml(uid)})"/>` : ''}
+              ${b.other > 0 && hJ >= 18 ? `<text class="sci-sub-val" x="${cx.toFixed(1)}" y="${(yTopJ + hJ / 2 + 3.5).toFixed(1)}" text-anchor="middle">${b.journal}</text>` : ''}
+              <line class="sci-axis-line" x1="${cx.toFixed(1)}" y1="${yZero}" x2="${cx.toFixed(1)}" y2="${yZero + 4}"/>
+              <text class="sci-val-label" x="${cx.toFixed(1)}" y="${Math.max(13, yTopTot - 6).toFixed(1)}" text-anchor="middle">${b.total}</text>
+              <text class="sci-year-text" x="${cx.toFixed(1)}" y="${yZero + 18}" text-anchor="middle">${escapeHtml(b.label)}</text>
+            </g>
+          `;
+        }).join('')}
+      </svg>
+    </div>
+  `;
+
+  attachChartInteractivity(containerEl.querySelector('.sci-chart-wrap'), options.onSelectYear);
 }
 
 function buildBibtex(pub) {
@@ -1075,6 +1413,7 @@ window.PK = {
   openImageModal,
   fetchJson,
   renderCitationChart,
+  renderProductivityChart,
   renderProfileLogoGrid,
   buildBibtex
 };

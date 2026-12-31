@@ -279,9 +279,19 @@
       fr: 'Trajectoire Annuelle des Citations (2020 – 2026)'
     },
     'home.chart.sub': {
-      en: "39% of Scopus outputs in World's Top 10% Most Cited (SciVal) · Ranked #38 Worldwide (#1 in Greece, Top 0.26%) in VR Applications & Impacts",
-      el: '39% των δημοσιεύσεων Scopus στο Κορυφαίο 10% Παγκοσμίως (SciVal) · #38 Παγκοσμίως (#1 στην Ελλάδα, Top 0.26%) στις Εφαρμογές Εικονικής Πραγματικότητας',
-      fr: '39 % des publications Scopus dans le Top 10 % mondial (SciVal) · #38 Mondial (#1 en Grèce, Top 0,26 %) en Réalité Virtuelle'
+      en: 'Google Scholar linear Y-axis · Click any year bar to inspect publications',
+      el: 'Γραμμικός άξονας Google Scholar · Κάντε κλικ σε έτος για προβολή άρθρων',
+      fr: 'Échelle linéaire Google Scholar · Cliquez sur une année pour filtrer'
+    },
+    'home.prod.title': {
+      en: 'Research Productivity — Papers Per Year (2019 – 2027*)',
+      el: 'Ερευνητική Παραγωγικότητα — Δημοσιεύσεις ανά Έτος (2019 – 2027*)',
+      fr: 'Productivité Scientifique — Articles par Année (2019 – 2027*)'
+    },
+    'home.prod.sub': {
+      en: '54 verified outputs stacked by type · Click any bar to filter by year',
+      el: '54 δημοσιεύσεις ανά κατηγορία · Κάντε κλικ σε μπάρα για φιλτράρισμα έτους',
+      fr: '54 travaux empilés par type · Cliquez sur une barre pour filtrer par année'
     },
 
     'home.hub.vr.pill': { en: 'MIT License · 20 Builds', el: 'Άδεια MIT · 20 Εκδόσεις', fr: 'Licence MIT · 20 Versions' },
@@ -404,6 +414,11 @@
       en: 'Citations Per Year (Google Scholar)',
       el: 'Ετεροαναφορές ανά Έτος (Google Scholar)',
       fr: 'Citations par Année (Google Scholar)'
+    },
+    'pub.prod.heading': {
+      en: 'Research Productivity — Papers Per Year (N = 54)',
+      el: 'Ερευνητική Παραγωγικότητα — Δημοσιεύσεις ανά Έτος (N = 54)',
+      fr: 'Productivité Scientifique — Articles par Année (N = 54)'
     },
     'pub.search.placeholder': {
       en: 'Search title, co-author, journal, DOI, or instrument (e.g. TMT-VR, VRNQ, CSQ-VR, MCI, ADHD)...',
