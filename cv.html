@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Curriculum Vitae (Living Web CV) — Dr Panagiotis Kourtesis</title>
-  <meta name="description" content="Official Living Web Curriculum Vitae of Dr. Panagiotis Kourtesis (December 2026) — Assistant Professor of Cognitive Psychology & Head of PsyNet Lab (ACG), MSCA Fellow & Senior Researcher (NKUA), Visiting Academic (University of Edinburgh).">
+  <meta name="description" content="Official Living Web Curriculum Vitae of Dr. Panagiotis Kourtesis — Assistant Professor of Cognitive Psychology & Head of PsyNet Lab (ACG), MSCA Fellow & Senior Researcher (NKUA), Visiting Academic (University of Edinburgh). Available in English, Greek & French.">
   <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +29,9 @@
 
           <div class="no-print" style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
             <div class="btn-row">
-              <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
-              <button type="button" class="btn btn-outline" onclick="PK.openCertModal('top2')">📜 Certificates (2)</button>
-              <a class="btn btn-outline" href="timeline.html">Timeline →</a>
+              <button type="button" class="btn btn-primary" onclick="window.print()" data-i18n="cv.print_btn">🖨 Print / Save as PDF</button>
+              <button type="button" class="btn btn-outline" onclick="PK.openCertModal('top2')" data-i18n="cv.certs_btn">📜 Certificates (2)</button>
+              <a class="btn btn-outline" href="timeline.html" data-i18n="cv.tl_btn">Timeline →</a>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end;">
               <a class="top2-badge-link" href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener noreferrer" style="padding:2px;" title="Stanford / Elsevier World's Top 2% Scientists (2026 Single-Year Data)">
@@ -51,46 +51,44 @@
     <section class="section-tight">
       <div class="container cv-layout">
         <!-- Sticky TOC Sidebar with Live Scroll-Spy -->
-        <aside class="cv-sidebar no-print" aria-label="CV Navigation">
-          <h3>CV Sections</h3>
-          <input type="search" id="cv-search" class="input" placeholder="Filter CV sections..." style="width:100%; padding:8px 10px; font-size:0.82rem; margin-bottom:10px;">
+        <aside class="cv-sidebar no-print" aria-label="CV Navigation" style="top:112px;">
+          <h3 data-i18n="cv.toc.heading">CV Sections</h3>
+          <input type="search" id="cv-search" class="input" data-i18n-placeholder="cv.search.placeholder" placeholder="Filter CV sections..." style="width:100%; padding:8px 10px; font-size:0.82rem; margin-bottom:10px;">
           <ul class="cv-toc-list" id="cv-toc-list">
-            <li><a href="#sec-summary" class="active">Executive Summary</a></li>
-            <li><a href="#sec-metrics">Bibliometrics &amp; Rankings</a></li>
-            <li><a href="#sec-interests">1. Research Interests</a></li>
-            <li><a href="#sec-education">2. Education &amp; Qualifications</a></li>
-            <li><a href="#sec-experience">3. Professional Experience</a></li>
-            <li><a href="#sec-teaching">4. Teaching &amp; Curricula</a></li>
-            <li><a href="#sec-supervision">5–6. PhD, MSc &amp; BSc Theses</a></li>
-            <li><a href="#sec-talks">7. Invited &amp; Conference Talks</a></li>
-            <li><a href="#sec-publications">8. Scientific Publications</a></li>
-            <li><a href="#sec-editorial">9. Editorial, Reviews &amp; Panels</a></li>
-            <li><a href="#sec-funding">10. Grants &amp; Partnerships</a></li>
-            <li><a href="#sec-openscience">11. Open Science &amp; Outreach</a></li>
-            <li><a href="#sec-awards">12. Awards &amp; Distinctions</a></li>
-            <li><a href="#sec-memberships">13. Scientific Societies</a></li>
+            <li><a href="#sec-summary" class="active" data-i18n="cv.sec.summary">Executive Summary</a></li>
+            <li><a href="#sec-metrics" data-i18n="cv.sec.metrics">Live Bibliometric Indicators &amp; Global Rankings</a></li>
+            <li><a href="#sec-interests" data-i18n="cv.sec.interests">1. Research Interests</a></li>
+            <li><a href="#sec-education" data-i18n="cv.sec.education">2. Education &amp; National Qualifications</a></li>
+            <li><a href="#sec-experience" data-i18n="cv.sec.experience">3. Professional Experience</a></li>
+            <li><a href="#sec-teaching" data-i18n="cv.sec.teaching">4. Teaching Experience &amp; Curriculum Development</a></li>
+            <li><a href="#sec-supervision" data-i18n="cv.sec.supervision">5. Doctoral Supervision &amp; 6. Master's / Undergraduate Theses</a></li>
+            <li><a href="#sec-talks" data-i18n="cv.sec.talks">7. Invited &amp; Conference Presentations</a></li>
+            <li><a href="#sec-publications">8. Publications (54)</a></li>
+            <li><a href="#sec-editorial" data-i18n="cv.sec.editorial">9. Editorial Roles, Peer Review, Committees &amp; Expert Panels</a></li>
+            <li><a href="#sec-funding" data-i18n="cv.sec.funding">10. Research Projects, Competitive Funding &amp; Partnerships</a></li>
+            <li><a href="#sec-openscience" data-i18n="cv.sec.openscience">11. Open Research Tools, Datasets &amp; Science Communication</a></li>
+            <li><a href="#sec-awards" data-i18n="cv.sec.awards">12. Awards &amp; Distinctions</a></li>
+            <li><a href="#sec-memberships" data-i18n="cv.sec.memberships">13. Membership in Scientific Societies</a></li>
           </ul>
-          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:0.76rem; color:var(--text-muted);">
-            <strong>Native Web CV:</strong> Synced directly with structured JSON data — click <em>Print / Save as PDF</em> anytime for an A4 academic copy.
-          </div>
         </aside>
 
         <!-- CV Content Body -->
         <div id="cv-content">
-          <section id="sec-summary" class="cv-section-card">
-            <h2>Executive Summary</h2>
+          <section id="sec-summary" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.summary">Executive Summary</h2>
             <div id="cv-exec-summary" style="display:grid; gap:10px; font-size:0.93rem; color:var(--text-secondary);"></div>
           </section>
 
-          <section id="sec-metrics" class="cv-section-card">
-            <h2>Bibliometric Indicators &amp; Global Rankings</h2>
+          <section id="sec-metrics" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.metrics">Live Bibliometric Indicators &amp; Global Rankings</h2>
             <div class="table-wrap" style="margin-bottom:14px;">
-              <table class="data-table" style="min-width:480px;">
+              <table class="data-table" style="min-width:560px;">
                 <thead>
                   <tr>
                     <th>Indicator</th>
-                    <th>Google Scholar (Live Sync)</th>
-                    <th>Elsevier Scopus &amp; SciVal</th>
+                    <th>Google Scholar (Live)</th>
+                    <th>Elsevier Scopus &amp; SciVal (Live)</th>
+                    <th>Clarivate Web of Science (Live)</th>
                   </tr>
                 </thead>
                 <tbody id="cv-biblio-tbody"></tbody>
@@ -116,43 +114,43 @@
             <div id="cv-top2-note" style="font-size:0.88rem; color:var(--text-secondary); padding:10px 14px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border);"></div>
           </section>
 
-          <section id="sec-interests" class="cv-section-card">
-            <h2>1. Research Interests</h2>
+          <section id="sec-interests" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.interests">1. Research Interests</h2>
             <p id="cv-interests" style="margin:0; color:var(--text-secondary);"></p>
           </section>
 
-          <section id="sec-education" class="cv-section-card">
-            <h2>2. Education &amp; National Qualifications</h2>
+          <section id="sec-education" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.education">2. Education &amp; National Qualifications</h2>
             <div id="cv-education"></div>
           </section>
 
-          <section id="sec-experience" class="cv-section-card">
-            <h2>3. Professional Experience</h2>
-            <h3 style="font-size:1rem; color:var(--text-primary); margin:12px 0 10px;">3.1 Academic &amp; Research Experience</h3>
+          <section id="sec-experience" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.experience">3. Professional Experience</h2>
+            <h3 style="font-size:1rem; color:var(--text-primary); margin:12px 0 10px;" data-i18n="cv.sec.exp_acad">3.1 Academic &amp; Research Experience</h3>
             <div id="cv-exp-academic"></div>
-            <h3 style="font-size:1rem; color:var(--text-primary); margin:20px 0 10px;">3.2 Clinical Experience</h3>
+            <h3 style="font-size:1rem; color:var(--text-primary); margin:20px 0 10px;" data-i18n="cv.sec.exp_clin">3.2 Clinical Experience</h3>
             <div id="cv-exp-clinical"></div>
           </section>
 
-          <section id="sec-teaching" class="cv-section-card">
-            <h2>4. Teaching Experience &amp; Curriculum Development</h2>
+          <section id="sec-teaching" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.teaching">4. Teaching Experience &amp; Curriculum Development</h2>
             <div id="cv-teaching"></div>
           </section>
 
-          <section id="sec-supervision" class="cv-section-card">
-            <h2>5. Doctoral Supervision &amp; 6. Master's / Undergraduate Theses</h2>
+          <section id="sec-supervision" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.supervision">5. Doctoral Supervision &amp; 6. Master's / Undergraduate Theses</h2>
             <h3 style="font-size:1rem; margin:0 0 10px;">Doctoral Dissertations (PhD)</h3>
             <div id="cv-phd"></div>
             <h3 style="font-size:1rem; margin:18px 0 10px;">Master's Theses &amp; Undergraduate Dissertations</h3>
             <ul id="cv-msc" style="margin:0; padding-left:20px; color:var(--text-secondary); font-size:0.92rem;"></ul>
           </section>
 
-          <section id="sec-talks" class="cv-section-card">
-            <h2>7. Invited &amp; Conference Presentations</h2>
+          <section id="sec-talks" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.talks">7. Invited &amp; Conference Presentations</h2>
             <div id="cv-talks"></div>
           </section>
 
-          <section id="sec-publications" class="cv-section-card">
+          <section id="sec-publications" class="cv-section-card" style="scroll-margin-top:120px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid var(--brand-primary); padding-bottom:10px; margin-bottom:14px;">
               <h2 style="border:none; padding:0; margin:0;">8. Scientific Publications (<span id="cv-pub-count">54</span>)</h2>
               <div class="btn-row no-print">
@@ -164,31 +162,29 @@
             <ol id="cv-pubs-list" style="padding-left:22px; margin:0; display:grid; gap:9px; font-size:0.9rem; color:var(--text-secondary);"></ol>
           </section>
 
-          <section id="sec-editorial" class="cv-section-card">
-            <h2>9. Editorial Roles, Peer Review, Committees &amp; Expert Panels</h2>
+          <section id="sec-editorial" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.editorial">9. Editorial Roles, Peer Review, Committees &amp; Expert Panels</h2>
             <div id="cv-editorial"></div>
           </section>
 
-          <section id="sec-funding" class="cv-section-card">
-            <h2>10. Research Projects, Competitive Funding &amp; Partnerships</h2>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
-              <strong>€909K+</strong> led as Principal Investigator / Project Manager / Co-Investigator across <strong>€6.3M+</strong> in competitive EU Horizon Europe, Horizon 2020, H.F.R.I., ERASMUS+, and national project budgets.
-            </p>
+          <section id="sec-funding" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.funding">10. Research Projects, Competitive Funding &amp; Partnerships</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;" id="cv-funding-lead"></p>
             <div id="cv-funding"></div>
           </section>
 
-          <section id="sec-openscience" class="cv-section-card">
-            <h2>11. Open Research Tools, Datasets &amp; Science Communication</h2>
+          <section id="sec-openscience" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.openscience">11. Open Research Tools, Datasets &amp; Science Communication</h2>
             <div id="cv-openscience" style="display:grid; gap:10px;"></div>
           </section>
 
-          <section id="sec-awards" class="cv-section-card">
-            <h2>12. Awards &amp; Distinctions</h2>
+          <section id="sec-awards" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.awards">12. Awards &amp; Distinctions</h2>
             <div id="cv-awards"></div>
           </section>
 
-          <section id="sec-memberships" class="cv-section-card">
-            <h2>13. Membership in Scientific Societies</h2>
+          <section id="sec-memberships" class="cv-section-card" style="scroll-margin-top:120px;">
+            <h2 data-i18n="cv.sec.memberships">13. Membership in Scientific Societies</h2>
             <ul id="cv-memberships" class="grid-2" style="margin:0; padding-left:20px; gap:6px 24px; color:var(--text-secondary); font-size:0.9rem;"></ul>
           </section>
         </div>
@@ -198,18 +194,28 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('cv');
-    document.getElementById('cv-si-badge-mount').innerHTML = PK.buildScholarlyIndexBadgeHtml(true);
+
+    function renderCvBadges() {
+      document.getElementById('cv-si-badge-mount').innerHTML = PK.buildScholarlyIndexBadgeHtml(true);
+    }
+    renderCvBadges();
+
     PK.renderProfileLogoGrid(
       document.getElementById('cv-logo-strip'),
       ['scholar', 'orcid', 'scopus', 'wos', 'scholarlyindex', 'researchgate', 'semanticscholar', 'github']
     );
 
+    let cvData = null;
+    let metricsData = null;
     let cvPubs = [];
+    let cvPubMode = 'all';
 
     function renderCvPubs(mode) {
+      cvPubMode = mode;
       const list = mode === 'top'
         ? [...cvPubs].sort((a, b) => b.citations - a.citations).slice(0, 15)
         : cvPubs;
@@ -225,60 +231,101 @@
       `).join('');
     }
 
-    (async function init() {
-      const [cv, metrics, pubsData] = await Promise.all([
-        PK.fetchJson('data/cv.json'),
-        PK.fetchJson('data/metrics.json'),
-        PK.fetchJson('data/publications.json')
-      ]);
+    function renderCvLocalized() {
+      if (!cvData || !metricsData) return;
+      const tr = PK_I18N.tr;
+      const cv = cvData;
+      const gs = metricsData.google_scholar;
+      const sc = metricsData.scopus_scival;
+      const wos = metricsData.web_of_science;
+      const orc = metricsData.orcid;
+      const top2 = metricsData.top2_percent;
+      const si = metricsData.scholarly_index;
 
-      cvPubs = pubsData.publications;
-      const gs = metrics.google_scholar;
-      const sc = metrics.scopus_scival;
-      const orc = metrics.orcid;
-      const top2 = metrics.top2_percent;
-      const si = metrics.scholarly_index;
+      document.getElementById('cv-updated-badge').textContent = tr({
+        en: `Living Web CV · ${cv.last_updated} (Synced ${metricsData.last_synced})`,
+        el: `Ζωντανό Διαδικτυακό Βιογραφικό · Δεκέμβριος 2026 (Συγχρονισμός ${metricsData.last_synced})`,
+        fr: `CV Web Dynamique · Décembre 2026 (Synchronisé ${metricsData.last_synced})`
+      });
 
-      document.getElementById('cv-updated-badge').textContent = `Living Web CV · ${cv.last_updated} (Synced ${metrics.last_synced})`;
-      document.getElementById('cv-name').textContent = cv.header.name;
-      document.getElementById('cv-tagline').textContent = cv.header.tagline;
+      document.getElementById('cv-name').textContent = tr({
+        en: cv.header.name,
+        el: 'Δρ. Παναγιώτης Κουρτέσης',
+        fr: 'Dr Panagiotis Kourtesis'
+      });
 
-      document.getElementById('cv-contact-strip').innerHTML = [
-        ...cv.header.emails.map((e) => `<span><strong>${PK.escapeHtml(e.label)}:</strong> <a href="mailto:${PK.escapeHtml(e.address)}">${PK.escapeHtml(e.address)}</a></span>`),
-        ...cv.header.profiles.map((p) => `<span><strong>${PK.escapeHtml(p.label)}:</strong> <a href="${PK.escapeHtml(p.url)}" target="_blank" rel="noopener">${PK.escapeHtml(p.value)}</a></span>`)
-      ].join('');
-
-      document.getElementById('cv-tags-strip').innerHTML = cv.header.tags
-        .map((t) => `<span class="pill pill-blue">${PK.escapeHtml(t)}</span>`)
-        .join('');
+      document.getElementById('cv-tagline').textContent = tr({
+        en: cv.header.tagline,
+        el: 'Επίκουρος Καθηγητής (Research Track) Γνωστικής Ψυχολογίας · Επικεφαλής PsyNet Lab & Ομάδας Neuro-HCI XR (Αμερικανικό Κολλέγιο Ελλάδος) · Υπότροφος Marie Skłodowska-Curie & Κύριος Ερευνητής (ΕΚΠΑ) · Επισκέπτης Ακαδημαϊκός (Πανεπιστήμιο Εδιμβούργου)',
+        fr: 'Professeur Assistant (Research Track) de Psychologie Cognitive · Directeur du PsyNet Lab & Responsable Neuro-HCI XR (The American College of Greece) · Lauréat Marie Skłodowska-Curie & Chercheur Senior (NKUA) · Chercheur Invité (Université d’Édimbourg)'
+      });
 
       const ex = cv.executive_summary;
-      document.getElementById('cv-exec-summary').innerHTML = `
-        <p style="margin:0;">${PK.escapeHtml(ex.overview)}</p>
-        <div class="cv-role"><strong style="color:var(--brand-primary);">Scholarship:</strong> ${PK.escapeHtml(ex.scholarship)}</div>
-        <div class="cv-role"><strong style="color:var(--brand-primary);">Teaching &amp; Curriculum Innovation:</strong> ${PK.escapeHtml(ex.teaching)}</div>
-        <div class="cv-role" style="margin-bottom:0;"><strong style="color:var(--brand-primary);">Academic Leadership &amp; Service:</strong> ${PK.escapeHtml(ex.service)}</div>
-      `;
+      document.getElementById('cv-exec-summary').innerHTML = tr({
+        en: `
+          <p style="margin:0;">${PK.escapeHtml(ex.overview)}</p>
+          <div class="cv-role"><strong style="color:var(--brand-primary);">Scholarship:</strong> ${PK.escapeHtml(ex.scholarship)}</div>
+          <div class="cv-role"><strong style="color:var(--brand-primary);">Teaching &amp; Curriculum Innovation:</strong> ${PK.escapeHtml(ex.teaching)}</div>
+          <div class="cv-role" style="margin-bottom:0;"><strong style="color:var(--brand-primary);">Academic Leadership &amp; Service:</strong> ${PK.escapeHtml(ex.service)}</div>
+        `,
+        el: `
+          <p style="margin:0;">Επίκουρος Καθηγητής (Research Track) Γνωστικής Ψυχολογίας στο Αμερικανικό Κολλέγιο Ελλάδος από τον Σεπτέμβριο 2023· Επικεφαλής του Εργαστηρίου Psychology Network Lab (PsyNet Lab) και της ερευνητικής ομάδας Neuro-HCI XR Research Team στο Ερευνητικό Κέντρο ACG. Υπότροφος Marie Skłodowska-Curie στο Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών (ΕΚΠΑ) και Επισκέπτης Ακαδημαϊκός στο Πανεπιστήμιο του Εδιμβούργου. Διδάκτορας (PhD) Πειραματικής Ψυχολογίας &amp; Γνωσιακής Νευροεπιστήμης (Πανεπιστήμιο Εδιμβούργου &amp; Πανεπιστήμιο Νάπολης Suor Orsola Benincasa)· κάτοχος της γαλλικής εθνικής πιστοποίησης Maître de Conférences &amp; Chargé de Recherche (CNU, Τμήμα 16).</p>
+          <div class="cv-role"><strong style="color:var(--brand-primary);">Ερευνητικό Έργο &amp; Διεθνής Απήχηση:</strong> Κορυφαίο 2% Επιστημόνων Παγκοσμίως (Stanford–Elsevier, 2026· #46.720 παγκοσμίως, #2.201 στην ΤΝ &amp; Επεξεργασία Εικόνας) και Top 1000 / World Top 1% Scholar (ScholarlyIndex 2026· #38 παγκοσμίως &amp; #1 στην Ελλάδα στην Εικονική Πραγματικότητα· #136 παγκοσμίως &amp; #3 στην Ελλάδα στο HCI, Top 0.26%). 54 δημοσιεύσεις/προδημοσιεύσεις στο Google Scholar (41 στο Scopus, 39 στο Web of Science Core / 64 συνολικά στο WoS)· 2.780 αναφορές &amp; h-index 25 στο Google Scholar· 1.608 αναφορές (από 1.287 άρθρα) &amp; h-index 21 στο Scopus· 1.318 αναφορές &amp; h-index 19 στο Web of Science· FWCI 2.80 (SciVal, 39% στο κορυφαίο 10% παγκοσμίως)· 2 άρθρα Editor’s Choice (Virtual Worlds, 2026). Επιστημονικά Υπεύθυνος των έργων GERIATRIC (MSCA €211.658 &amp; ACG 150 €3.234), SPAUT (€333.540) και VRESS (€356.320)· Ερευνητής στα META-TOO (Horizon Europe, €1.499.790), TACTILITY (Horizon 2020, €3.799.946) και REACT (ΕΛΙΔΕΚ, €79.880).</div>
+          <div class="cv-role"><strong style="color:var(--brand-primary);">Διδασκαλία &amp; Ανάπτυξη Προγραμμάτων Σπουδών:</strong> Διδασκαλία των μαθημάτων PS 1000, PS 2260, PS 4839 (υπεύθυνος μαθήματος), Final Year Project I &amp; II και ITC 4350 Immersive Computing (Άνοιξη 2027). Αξιολογήσεις φοιτητών 4.05/5 (διάμεσος 4, επικρατούσα τιμή 5)· αξιολόγηση ομοτίμων 4.5/5 (Οκτ. 2026). Επίβλεψη ~35 πτυχιακών εργασιών BSc (με δημοσιεύσεις σε διεθνή περιοδικά με κριτές), μεταπτυχιακών διπλωματικών (ΕΚΠΑ, Εδιμβούργο) και διδακτορικών διατριβών (Μαδρίτη, Εδιμβούργο, INRIA). Κύριος σχεδιαστής 3 μαθημάτων του νέου BSc in Neuroscience, του μαθήματος Topics in Cyberpsychology, του διατμηματικού Minor στην Κυβερνοψυχολογία &amp; HTI και φακέλων πιστοποίησης 5 προγραμμάτων MSc.</div>
+          <div class="cv-role" style="margin-bottom:0;"><strong style="color:var(--brand-primary);">Ακαδημαϊκή Ηγεσία &amp; Επιστημονική Υπηρεσία:</strong> Ίδρυση και διεύθυνση της λειτουργικής υποδομής του PsyNet Lab και της ομάδας Neuro-HCI XR· εκλεγμένο μέλος των Επιτροπών Faculty Affairs και School Curriculum (2026–28)· μέλος της ομάδας εργασίας του ΕΛΚΑΚ (Υπουργείο Εθνικής Άμυνας) και του διεθνούς πάνελ RATE-XR· Associate Editor (Frontiers in Psychology), Guest Editor (Frontiers in VR), Topic Advisor (Virtual Worlds), Early Career Editorial Board (MTI)· 140 πιστοποιημένες κρίσεις στο Web of Science (99ο εκατοστημόριο· 201 εγγραφές ORCID σε 42 περιοδικά/φορείς)· Βραβείο Εξαίρετης Κρίσης IEEE ISMAR 2025.</div>
+        `,
+        fr: `
+          <p style="margin:0;">Professeur Assistant (Research Track) de Psychologie Cognitive à The American College of Greece depuis septembre 2023 ; Directeur du Psychology Network Lab (PsyNet Lab) et Responsable de l’équipe Neuro-HCI XR au Centre de Recherche ACG. Lauréat Marie Skłodowska-Curie à l’Université Nationale et Capodistrienne d’Athènes (NKUA) et Chercheur Invité à l’Université d’Édimbourg. Docteur (PhD) en Psychologie Expérimentale et Neurosciences Cognitives (Édimbourg &amp; Naples) ; qualifié en France aux fonctions de Maître de Conférences et Chargé de Recherche (CNU, Section 16 : Psychologie et Ergonomie).</p>
+          <div class="cv-role"><strong style="color:var(--brand-primary);">Recherche &amp; Rayonnement Scientifique :</strong> Classé parmi le Top 2 % mondial des chercheurs (Stanford–Elsevier, 2026 ; rang mondial #46 720 ; #2 201 en IA &amp; Traitement d’Image) et Top 1000 / World Top 1 % Scholar (ScholarlyIndex 2026 ; #38 mondial &amp; #1 en Grèce en Réalité Virtuelle ; #136 mondial &amp; #3 en Grèce en IHM, Top 0,26 %). 54 publications indexées sur Google Scholar (41 documents Scopus, 39 Web of Science Core / 64 indexés WoS) ; 2 780 citations et h-index 25 sur Google Scholar ; 1 608 citations (par 1 287 articles) et h-index 21 sur Scopus ; 1 318 citations et h-index 19 sur Web of Science ; FWCI 2,80 (SciVal, 39 % dans le Top 10 % mondial) ; 2 articles Editor’s Choice (Virtual Worlds, 2026). Porteur (PI) des projets GERIATRIC (MSCA 211 658 € &amp; ACG 150 3 234 €), SPAUT (333 540 €) et VRESS (356 320 €) ; chercheur dans META-TOO (Horizon Europe, 1 499 790 €), TACTILITY (Horizon 2020, 3 799 946 €) et REACT (H.F.R.I., 79 880 €).</div>
+          <div class="cv-role"><strong style="color:var(--brand-primary);">Enseignement &amp; Conception de Programmes :</strong> Enseignement des modules PS 1000, PS 2260, PS 4839 (responsable de module), Projets de fin d’études I &amp; II et ITC 4350 Immersive Computing (Printemps 2027). Évaluations étudiantes en hausse constante à 4,05/5 (mode 5) ; observation par les pairs 4,5/5 (oct. 2026). Encadrement d’environ 35 mémoires de Licence (ayant abouti à des articles publiés dans des revues à comité de lecture), de Masters (NKUA, Édimbourg) et de doctorats (Madrid, Édimbourg, INRIA). Concepteur principal de 3 cours du nouveau BSc en Neurosciences, du cours Topics in Cyberpsychology, d’une Mineure interdisciplinaire Cyberpsychologie &amp; IHM et de 5 dossiers d’accréditation de Masters (MSc).</div>
+          <div class="cv-role" style="margin-bottom:0;"><strong style="color:var(--brand-primary);">Responsabilités Collectives &amp; Éditoriales :</strong> Direction scientifique et technique du PsyNet Lab et de l’équipe Neuro-HCI XR ; membre élu des comités Faculty Affairs et School Curriculum (2026–28) ; groupe de travail ELKAK (Ministère de la Défense) et groupe international RATE-XR ; Rédacteur Associé (Frontiers in Psychology), Rédacteur Invité (Frontiers in VR), Conseiller Thématique (Virtual Worlds), Comité Éditorial Jeunes Chercheurs (MTI) ; 140 évaluations vérifiées sur Web of Science (99e centile ; 201 rapports ORCID pour 42 revues/agences) ; distinction Outstanding Review IEEE ISMAR 2025.</div>
+        `
+      });
 
       document.getElementById('cv-biblio-tbody').innerHTML = `
-        <tr><td><strong>Indexed Publications / Preprints</strong></td><td><strong>${gs.indexed_publications}</strong> (20+ first-author · 11+ last-author · 3 sole-author)</td><td><strong>${sc.indexed_documents}+</strong> (17 first-author · 10 last-author · 1 sole-author)</td></tr>
-        <tr><td><strong>Total Citations</strong></td><td><strong>${gs.citations_all.toLocaleString()}</strong> (${gs.citations_since_2021.toLocaleString()} since 2021)</td><td><strong>${sc.citations.toLocaleString()}+</strong></td></tr>
-        <tr><td><strong>h-index</strong></td><td><strong>${gs.h_index_all}</strong></td><td><strong>${sc.h_index}</strong></td></tr>
-        <tr><td><strong>i10-index</strong></td><td><strong>${gs.i10_index_all}</strong></td><td><strong>${sc.i10_index}</strong></td></tr>
-        <tr><td><strong>SJR Journal Quartiles (2025)</strong></td><td>14 / 14 Mandated Public Access (100%)</td><td><strong>Q1: ${sc.quartiles.Q1}</strong> · Q2: ${sc.quartiles.Q2} · Q3: ${sc.quartiles.Q3} · Conf: ${sc.quartiles.Conf}</td></tr>
-        <tr><td><strong>Field-Weighted Citation Impact (SciVal)</strong></td><td>2 Editor's Choice Articles (<em>Virtual Worlds</em>, 2026)</td><td><strong>${sc.fwci_mean.toFixed(2)} mean</strong> (${sc.fwci_median} median) · <strong>${PK.escapeHtml(sc.top_10_pct_share)}</strong> in World's Top 10%</td></tr>
+        <tr>
+          <td><strong>${PK.escapeHtml(tr({ en: 'Indexed Publications / Works', el: 'Ευρετηριασμένες Δημοσιεύσεις', fr: 'Publications Indexées' }))}</strong></td>
+          <td><strong>${gs.indexed_publications}</strong> (20+ 1st · 11+ last)</td>
+          <td><strong>${sc.indexed_documents}</strong> docs (+ ${sc.preprints} preprints · ${sc.co_authors} co-authors)</td>
+          <td><strong>${wos.core_collection_publications} Core</strong> / <strong>${wos.indexed_publications}</strong> Indexed (${wos.total_documents} total)</td>
+        </tr>
+        <tr>
+          <td><strong>${PK.escapeHtml(tr({ en: 'Total Citations', el: 'Σύνολο Ετεροαναφορών', fr: 'Citations Totales' }))}</strong></td>
+          <td><strong>${gs.citations_all.toLocaleString()}</strong> (${gs.citations_since_2021.toLocaleString()} since 2021)</td>
+          <td><strong>${sc.citations.toLocaleString()}</strong> (by ${sc.citing_documents.toLocaleString()} documents)</td>
+          <td><strong>${wos.citations_core.toLocaleString()}</strong> (${wos.citing_articles.toLocaleString()} citing articles; ${wos.citations_excl_self.toLocaleString()} excl. self)</td>
+        </tr>
+        <tr>
+          <td><strong>h-index</strong></td>
+          <td><strong>${gs.h_index_all}</strong></td>
+          <td><strong>${sc.h_index}</strong></td>
+          <td><strong>${wos.h_index}</strong></td>
+        </tr>
+        <tr>
+          <td><strong>i10-index &amp; Quartiles</strong></td>
+          <td><strong>i10: ${gs.i10_index_all}</strong> · 14/14 Public Access (100%)</td>
+          <td><strong>i10: ${sc.i10_index}</strong> · <strong>Q1: ${sc.quartiles.Q1}</strong> · Q2: ${sc.quartiles.Q2} · Q3: ${sc.quartiles.Q3}</td>
+          <td><strong>${wos.verified_peer_reviews} Verified Peer Reviews</strong> (${PK.escapeHtml(wos.peer_review_percentile)})</td>
+        </tr>
+        <tr>
+          <td><strong>SciVal FWCI &amp; Distinctions</strong></td>
+          <td>2 Editor's Choice (<em>Virtual Worlds</em>, 2026)</td>
+          <td><strong>FWCI ${sc.fwci_mean.toFixed(2)} mean</strong> (${sc.fwci_median} median) · <strong>${PK.escapeHtml(sc.top_10_pct_share)}</strong> Top 10%</td>
+          <td>Review-to-Publication Ratio: <strong>${PK.escapeHtml(wos.peer_review_ratio)}</strong></td>
+        </tr>
       `;
 
-      document.getElementById('cv-si-tbody').innerHTML = (si.rankings || []).map((r) => `
-        <tr>
-          <td><strong>${PK.escapeHtml(r.field)}</strong> <span style="color:var(--text-muted); font-size:0.78rem;">(${PK.escapeHtml(r.scope)})</span></td>
-          <td>${PK.escapeHtml(r.window)}</td>
-          <td><strong>${PK.escapeHtml(r.world_rank)}</strong></td>
-          <td><span class="pill pill-emerald">${PK.escapeHtml(r.percentile)}</span></td>
-          <td><strong>${PK.escapeHtml(r.national_rank)}</strong></td>
-          <td class="mono">${r.score}</td>
-        </tr>
-      `).join('');
+      document.getElementById('cv-interests').textContent = tr({
+        en: cv.research_interests,
+        el: 'Γνωσιακή Νευροεπιστήμη, Νευροψυχολογική Αξιολόγηση, Εμβυθιστικές Τεχνολογίες (VR/XR), Αλληλεπίδραση Ανθρώπου–Υπολογιστή (HCI), Κυβερνοψυχολογία, Ανθρώπινη Ανάπτυξη σε Όλη τη Διάρκεια της Ζωής, Νευροαναπτυξιακές Διαταραχές (ΔΑΦ, ΔΕΠΥ), Νευροεκφυλιστικές Παθήσεις (ALS, Νόσος Alzheimer και Άνοιες), Κυβερνοναυτία (Cybersickness), Απτική Ανάδραση, Τεχνητή Νοημοσύνη και Γνώση, Ψυχολογία των Βιντεοπαιχνιδιών, Εργονομία και Ανθρώπινοι Παράγοντες.',
+        fr: 'Neurosciences Cognitives, Évaluation Neuropsychologique, Technologies Immersives (VR/XR), Interaction Homme–Machine (IHM), Cyberpsychologie, Développement Humain tout au long de la Vie, Troubles Neurodéveloppementaux (TSA, TDAH), Maladies Neurodégénératives (SLA, Maladie d’Alzheimer et Démences), Cybermalaise (Cybersickness), Retour Haptique, Intelligence Artificielle et Cognition, Psychologie des Jeux Vidéo, Ergonomie et Facteurs Humains.'
+      });
+
+      document.getElementById('cv-funding-lead').innerHTML = tr({
+        en: '<strong>€909K+</strong> led as Principal Investigator / Project Manager / Co-Investigator across <strong>€6.3M+</strong> in competitive EU Horizon Europe, Horizon 2020, H.F.R.I., ERASMUS+, and national project budgets.',
+        el: '<strong>€909K+</strong> ως Επιστημονικά Υπεύθυνος / Διαχειριστής Έργου / Co-PI σε σύνολο <strong>€6.3M+</strong> ανταγωνιστικών προϋπολογισμών ευρωπαϊκών (Horizon Europe, Horizon 2020, ERASMUS+) και εθνικών (ΕΛΙΔΕΚ, Ερευνώ–Δημιουργώ–Καινοτομώ) έργων.',
+        fr: '<strong>909 k€+</strong> dirigés en tant que Porteur Principal (PI) / Chef de Projet / Co-Investigateur sur plus de <strong>6,3 M€</strong> de budgets compétitifs européens (Horizon Europe, Horizon 2020, ERASMUS+) et nationaux (H.F.R.I.).'
+      });
 
       document.getElementById('cv-top2-note').innerHTML = `
         <strong>World's Top 2% Scientists — Stanford University &amp; Elsevier (${top2.year}):</strong>
@@ -292,8 +339,48 @@
           <button type="button" class="btn btn-sm btn-outline" style="padding:2px 9px; margin-left:4px;" onclick="PK.openCertModal('si1000')">📜 Top 1000 Certificate</button>
         </span>
       `;
+    }
 
-      document.getElementById('cv-interests').textContent = cv.research_interests;
+    window.addEventListener('pk:langchange', () => {
+      renderCvBadges();
+      renderCvLocalized();
+    });
+
+    (async function init() {
+      const [cv, metrics, pubsData] = await Promise.all([
+        PK.fetchJson('data/cv.json'),
+        PK.fetchJson('data/metrics.json'),
+        PK.fetchJson('data/publications.json')
+      ]);
+
+      cvData = cv;
+      metricsData = metrics;
+      cvPubs = pubsData.publications;
+      const wos = metrics.web_of_science;
+      const orc = metrics.orcid;
+      const si = metrics.scholarly_index;
+
+      document.getElementById('cv-contact-strip').innerHTML = [
+        ...cv.header.emails.map((e) => `<span><strong>${PK.escapeHtml(e.label)}:</strong> <a href="mailto:${PK.escapeHtml(e.address)}">${PK.escapeHtml(e.address)}</a></span>`),
+        ...cv.header.profiles.map((p) => `<span><strong>${PK.escapeHtml(p.label)}:</strong> <a href="${PK.escapeHtml(p.url)}" target="_blank" rel="noopener">${PK.escapeHtml(p.value)}</a></span>`)
+      ].join('');
+
+      document.getElementById('cv-tags-strip').innerHTML = cv.header.tags
+        .map((t) => `<span class="pill pill-blue">${PK.escapeHtml(t)}</span>`)
+        .join('');
+
+      document.getElementById('cv-si-tbody').innerHTML = (si.rankings || []).map((r) => `
+        <tr>
+          <td><strong>${PK.escapeHtml(r.field)}</strong> <span style="color:var(--text-muted); font-size:0.78rem;">(${PK.escapeHtml(r.scope)})</span></td>
+          <td>${PK.escapeHtml(r.window)}</td>
+          <td><strong>${PK.escapeHtml(r.world_rank)}</strong></td>
+          <td><span class="pill pill-emerald">${PK.escapeHtml(r.percentile)}</span></td>
+          <td><strong>${PK.escapeHtml(r.national_rank)}</strong></td>
+          <td class="mono">${r.score}</td>
+        </tr>
+      `).join('');
+
+      renderCvLocalized();
 
       document.getElementById('cv-education').innerHTML = cv.education.map((e) => `
         <div class="cv-role">
@@ -382,7 +469,7 @@
           </div>
         </div>
         <div style="margin-bottom:16px;">
-          <h3 style="font-size:0.98rem; margin:0 0 8px;">9.2 International Journal Peer Review (${orc.verified_manuscript_reviews} Verified Manuscript Reviews, 2021–26 · ${orc.peer_reviews_total} ORCID Review Rounds across ${orc.peer_review_venues} Venues)</h3>
+          <h3 style="font-size:0.98rem; margin:0 0 8px;">9.2 International Journal Peer Review (${wos.verified_peer_reviews} Web of Science Verified Reviews, 99th Percentile · ${orc.peer_reviews_total} ORCID Review Records across ${orc.peer_review_venues} Venues)</h3>
           <ul class="grid-2" style="margin:0; padding-left:20px; gap:4px 24px; color:var(--text-secondary); font-size:0.89rem;">
             ${ed.review_journals.map((j) => `<li>${PK.escapeHtml(j)}</li>`).join('')}
           </ul>
@@ -442,7 +529,6 @@
 
       document.getElementById('cv-memberships').innerHTML = cv.memberships.map((m) => `<li>${PK.escapeHtml(m)}</li>`).join('');
 
-      // Live Scroll-Spy on CV Sidebar TOC
       const tocLinks = Array.from(document.querySelectorAll('#cv-toc-list a'));
       const cvSections = Array.from(document.querySelectorAll('#cv-content .cv-section-card'));
       if ('IntersectionObserver' in window) {
@@ -452,7 +538,7 @@
             const id = vis[0].target.id;
             tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
           }
-        }, { rootMargin: '-110px 0px -65% 0px', threshold: [0, 0.1] });
+        }, { rootMargin: '-130px 0px -60% 0px', threshold: [0, 0.1] });
         cvSections.forEach((s) => obs.observe(s));
       }
 

@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """
-Monthly Academic Metrics & Open-Science Sync Script (100% FREE APIs Only)
+Monthly Academic Metrics & Live Profile Sync Script (100% FREE APIs + Live Web Profiles)
 
 Pulls live updates for Dr. Panagiotis Kourtesis from:
   1. ORCID Public API v3.0       (works count, verified peer reviews, grants)
   2. Semantic Scholar Graph API  (citations, h-index, paper count)
   3. GitHub REST API             (latest releases for TMT-VR & Corsi-DearyLiewald-VR)
   4. Zenodo REST API             (live software archive views & downloads)
-  5. Optional --scholar-json     (merges freshly captured Google Scholar JSON metrics & publications)
+  5. Optional --scholar-json     (merges live Google Scholar profile capture)
+  6. Optional --scopus-json      (merges live Elsevier Scopus profile capture: authorId=57210959726)
+  7. Optional --wos-json         (merges live Clarivate Web of Science profile capture: ABA-9356-2020)
+
+Note on Monthly Workflow:
+  For Scopus, Web of Science, Google Scholar, ScholarlyIndex, and institutional pages (ACG / NKUA / Edinburgh),
+  always inspect the live profile webpages directly via browser to capture exact real-time metrics, then pass
+  any updated values via --scholar-json / --scopus-json / --wos-json (or update data/metrics.json directly)
+  and run this script to propagate everything across metrics.json, publications.json, and cv.json.
 
 Usage:
   python scripts/sync_metrics.py
@@ -19,7 +27,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 import re
 import urllib.request
 from pathlib import Path
@@ -36,7 +43,7 @@ CONTACT_EMAIL = "dr.panagiotis.kourtesis@gmail.com"
 
 def fetch_json(url: str, extra_headers: dict[str, str] | None = None, timeout: int = 15) -> dict | None:
     headers = {
-        "User-Agent": f"PanosKourtesisAcademicSite/1.0 (mailto:{CONTACT_EMAIL})",
+        "User-Agent": f"PanosKourtesisAcademicSite/2.0 (mailto:{CONTACT_EMAIL})",
         "Accept": "application/json",
     }
     if extra_headers:
@@ -65,13 +72,17 @@ def sync_orcid(metrics: dict) -> None:
     pr_groups = acts.get("peer-reviews", {}).get("group", [])
     pr_total = sum(len(g.get("peer-review-group", [])) for g in pr_groups)
 
+    wos_verified = metrics.get("web_of_science", {}).get("verified_peer_reviews", 140)
     metrics["orcid"]["works_count"] = len(works)
     metrics["orcid"]["peer_reviews_total"] = pr_total
     metrics["orcid"]["peer_review_venues"] = len(pr_groups)
-    metrics["orcid"].setdefault("verified_manuscript_reviews", 122)
+    metrics["orcid"]["verified_manuscript_reviews"] = max(
+        int(metrics["orcid"].get("verified_manuscript_reviews", wos_verified)),
+        int(wos_verified),
+    )
     metrics["orcid"]["funded_grants"] = len(fundings)
     metrics["orcid"]["memberships"] = len(memberships)
-    print(f"[ok] ORCID: {len(works)} works, {pr_total} peer reviews ({len(pr_groups)} venues)")
+    print(f"[ok] ORCID: {len(works)} works, {pr_total} peer-review records ({len(pr_groups)} venues)")
 
 
 def sync_semantic_scholar(metrics: dict) -> None:
@@ -173,7 +184,6 @@ def merge_scholar_json(scholar_path: Path, metrics: dict, pubs_payload: dict) ->
             by_norm[key] = new_entry
             added += 1
 
-        # Refresh key questionnaire citation highlights
         low = (sp.get("title") or "").lower()
         if "virtual reality neuroscience questionnaire" in low:
             metrics["key_paper_citations"]["vrnq"] = cites
@@ -188,9 +198,32 @@ def merge_scholar_json(scholar_path: Path, metrics: dict, pubs_payload: dict) ->
     print(f"[ok] Merged Google Scholar JSON (added {added} new publications, total {len(existing)})")
 
 
+def sync_cv_profile_pills(metrics: dict, cv_data: dict) -> None:
+    gs = metrics.get("google_scholar", {})
+    sc = metrics.get("scopus_scival", {})
+    wos = metrics.get("web_of_science", {})
+    orc = metrics.get("orcid", {})
+
+    for prof in cv_data.get("header", {}).get("profiles", []):
+        lbl = prof.get("label", "")
+        if lbl == "Google Scholar" and gs:
+            prof["value"] = f"{gs['citations_all']:,} citations · h-index {gs['h_index_all']} · i10-index {gs['i10_index_all']}"
+        elif lbl == "Elsevier Scopus" and sc:
+            prof["value"] = f"{sc['citations']:,} citations · {sc['indexed_documents']} documents · h-index {sc['h_index']}"
+        elif lbl in ("Web of Science", "Clarivate Web of Science") and wos:
+            prof["value"] = (
+                f"{wos['citations_core']:,} citations · {wos['core_collection_publications']} Core docs · "
+                f"h-index {wos['h_index']} · {wos['verified_peer_reviews']} verified reviews"
+            )
+        elif lbl == "ORCID" and orc:
+            prof["value"] = f"{orc['id']} ({orc['works_count']} works · {orc['peer_reviews_total']} peer-review records)"
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync academic metrics from free open APIs.")
+    parser = argparse.ArgumentParser(description="Sync academic metrics from free open APIs and live profile captures.")
     parser.add_argument("--scholar-json", type=Path, default=None, help="Optional Google Scholar JSON export to merge")
+    parser.add_argument("--scopus-json", type=Path, default=None, help="Optional live Scopus JSON capture to merge")
+    parser.add_argument("--wos-json", type=Path, default=None, help="Optional live Web of Science JSON capture to merge")
     args = parser.parse_args()
 
     today_iso = dt.date.today().isoformat()
@@ -204,6 +237,15 @@ def main() -> None:
     pubs_payload = json.loads(pubs_path.read_text(encoding="utf-8"))
     cv_data = json.loads(cv_path.read_text(encoding="utf-8"))
 
+    if args.scopus_json and args.scopus_json.exists():
+        metrics["scopus_scival"].update(json.loads(args.scopus_json.read_text(encoding="utf-8")))
+        print("[ok] Merged live Scopus profile JSON")
+
+    if args.wos_json and args.wos_json.exists():
+        metrics.setdefault("web_of_science", {}).update(json.loads(args.wos_json.read_text(encoding="utf-8")))
+        metrics["orcid"]["verified_manuscript_reviews"] = int(metrics["web_of_science"].get("verified_peer_reviews", 140))
+        print("[ok] Merged live Web of Science profile JSON")
+
     sync_orcid(metrics)
     sync_semantic_scholar(metrics)
     sync_github_and_zenodo(metrics)
@@ -211,16 +253,12 @@ def main() -> None:
     if args.scholar_json and args.scholar_json.exists():
         merge_scholar_json(args.scholar_json, metrics, pubs_payload)
 
+    sync_cv_profile_pills(metrics, cv_data)
+
     metrics["last_synced"] = today_iso
     pubs_payload["last_synced"] = today_iso
     cv_data["last_synced"] = today_iso
     cv_data["last_updated"] = month_label
-
-    # Keep CV Google Scholar header pill in sync
-    gs = metrics["google_scholar"]
-    for prof in cv_data["header"]["profiles"]:
-        if prof["label"] == "Google Scholar":
-            prof["value"] = f"{gs['citations_all']:,} citations · h-index {gs['h_index_all']}"
 
     metrics_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     pubs_path.write_text(json.dumps(pubs_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

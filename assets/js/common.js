@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Dr. Panagiotis Kourtesis — Shared Architecture, Seamless Wayfinding UX,
-   Ctrl+K Instant Search, ScholarlyIndex + Top 2% Certificate Gallery & Charts
+   Dr. Panagiotis Kourtesis — Shared Architecture, Visible Light/Dark Switcher,
+   EN/ΕΛ/FR Multilingual Shell, Ctrl+K Search, Certificates Gallery & Charts
    ========================================================================== */
 (function () {
   const savedTheme = localStorage.getItem('pk_sig_theme') || 'light';
@@ -8,14 +8,14 @@
 })();
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: 'index.html', desc: 'Synopsis, autoplay showreel, rankings & affiliations' },
-  { id: 'vr', label: 'VR Assessments', href: 'vr-assessments.html', desc: '20 OpenXR PC VR & Android builds (Corsi-VR, DLRTT-VR, TMT-VR)' },
-  { id: 'questionnaires', label: 'Questionnaires', href: 'questionnaires.html', desc: 'VRNQ, CSQ-VR & GSQ in 18+ downloadable language editions' },
-  { id: 'publications', label: 'Publications', href: 'publications.html', desc: '54 verified articles, search, filters, APA & BibTeX export' },
-  { id: 'projects', label: 'Projects', href: 'projects.html', desc: 'EU Horizon grants (€6.3M+) & 13 interactive XR video demos' },
-  { id: 'timeline', label: 'Timeline', href: 'timeline.html', desc: 'Interactive 2006–2027 Gantt & career milestones across 4 countries' },
-  { id: 'research', label: 'Research', href: 'research.html', desc: '6 interdisciplinary themes, technical skills & free open APIs' },
-  { id: 'cv', label: 'CV', href: 'cv.html', desc: 'Native Living Web Curriculum Vitae with A4 Print / Save as PDF' }
+  { id: 'home', key: 'nav.home', descKey: 'nav.desc.home', href: 'index.html' },
+  { id: 'vr', key: 'nav.vr', descKey: 'nav.desc.vr', href: 'vr-assessments.html' },
+  { id: 'questionnaires', key: 'nav.questionnaires', descKey: 'nav.desc.questionnaires', href: 'questionnaires.html' },
+  { id: 'publications', key: 'nav.publications', descKey: 'nav.desc.publications', href: 'publications.html' },
+  { id: 'projects', key: 'nav.projects', descKey: 'nav.desc.projects', href: 'projects.html' },
+  { id: 'timeline', key: 'nav.timeline', descKey: 'nav.desc.timeline', href: 'timeline.html' },
+  { id: 'research', key: 'nav.research', descKey: 'nav.desc.research', href: 'research.html' },
+  { id: 'cv', key: 'nav.cv', descKey: 'nav.desc.cv', href: 'cv.html' }
 ];
 
 const NEXT_STEPS_MAP = {
@@ -33,7 +33,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'scholar',
     label: 'Google Scholar',
-    sub: '2,774 Cites · h-index 25',
+    sub: {
+      en: '2,780 Cites · h-index 25',
+      el: '2.780 Αναφορές · h-index 25',
+      fr: '2 780 Citations · h-index 25'
+    },
     url: 'https://scholar.google.com/citations?hl=en&user=at-VlXQAAAAJ',
     accent: '#4285F4',
     img: 'assets/images/logo-scholar.png'
@@ -41,7 +45,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'orcid',
     label: 'ORCID',
-    sub: '0000-0002-2914-1064',
+    sub: {
+      en: '114 Works · 201 Reviews',
+      el: '114 Έργα · 201 Κρίσεις',
+      fr: '114 Travaux · 201 Évaluations'
+    },
     url: 'https://orcid.org/0000-0002-2914-1064',
     accent: '#769918',
     svg: `<span class="logo-svg-wrap"><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM78.6 47.2c5.7 0 10.3 4.6 10.3 10.3S84.3 67.8 78.6 67.8s-10.3-4.6-10.3-10.3 4.6-10.3 10.3-10.3zm30.3 31.9h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4z"/></svg><span style="color:#263238;letter-spacing:0.02em;">ORCID</span></span>`
@@ -49,7 +57,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'scopus',
     label: 'Elsevier Scopus',
-    sub: '1,509+ Cites · FWCI 2.80',
+    sub: {
+      en: '1,608 Cites · 41 Docs · h-index 21',
+      el: '1.608 Αναφορές · 41 Άρθρα · h 21',
+      fr: '1 608 Citations · 41 Docs · h 21'
+    },
     url: 'https://www.scopus.com/authid/detail.uri?authorId=57210959726',
     accent: '#E9711C',
     img: 'assets/images/logo-scopus.png'
@@ -57,7 +69,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'wos',
     label: 'Web of Science',
-    sub: 'ABA-9356-2020',
+    sub: {
+      en: '1,318 Cites · h 19 · 140 Reviews',
+      el: '1.318 Αναφορές · h 19 · 140 Κρίσεις',
+      fr: '1 318 Citations · h 19 · 140 Avis'
+    },
     url: 'https://www.webofscience.com/wos/author/record/ABA-9356-2020',
     accent: '#5E33BF',
     img: 'assets/images/logo-wos.png'
@@ -65,7 +81,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'scholarlyindex',
     label: 'ScholarlyIndex',
-    sub: 'Top 1000 · #38 VR · #136 HCI',
+    sub: {
+      en: 'Top 1000 · #38 VR · #136 HCI',
+      el: 'Top 1000 · #38 VR (#1 ΕΛ) · #136 HCI',
+      fr: 'Top 1000 · #38 VR · #136 IHM'
+    },
     url: 'https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f',
     accent: '#2563EB',
     svg: `<span class="logo-svg-wrap"><img src="assets/images/logo-scholarlyindex.svg" alt="" style="width:32px;height:32px;"><span style="color:#0F172A;font-weight:800;letter-spacing:-0.02em;">Scholarly<span style="color:#2563EB;font-weight:700;margin-left:2px;">Index</span></span></span>`
@@ -73,7 +93,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'researchgate',
     label: 'ResearchGate',
-    sub: 'Full Texts & Scales',
+    sub: {
+      en: 'Full Texts & Open Scales',
+      el: 'Πλήρη Κείμενα & Κλίμακες',
+      fr: 'Textes Intégraux & Échelles'
+    },
     url: 'https://www.researchgate.net/profile/Panagiotis-Kourtesis',
     accent: '#00AA9E',
     img: 'assets/images/logo-researchgate.png'
@@ -81,7 +105,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'semanticscholar',
     label: 'Semantic Scholar',
-    sub: 'Author ID: 1395799764',
+    sub: {
+      en: '2,379 Cites · h-index 23',
+      el: '2.379 Αναφορές · h-index 23',
+      fr: '2 379 Citations · h-index 23'
+    },
     url: 'https://www.semanticscholar.org/author/Panagiotis-Kourtesis/1395799764',
     accent: '#1857B6',
     svg: `<span class="logo-svg-wrap"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#1857B6"/><path d="M9 24c4-7 10-12 18-14-3 5-7 10-13 13l5 3c-4 1-7 0-10-2z" fill="#F5C242"/></svg><span style="color:#1857B6;font-size:0.92rem;">Semantic Scholar</span></span>`
@@ -89,7 +117,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'loop',
     label: 'Frontiers Loop',
-    sub: 'Associate & Guest Editor',
+    sub: {
+      en: 'Associate & Guest Editor',
+      el: 'Associate & Guest Editor',
+      fr: 'Rédacteur Associé & Invité'
+    },
     url: 'https://loop.frontiersin.org/people/670384/overview',
     accent: '#DC2626',
     svg: `<span class="logo-svg-wrap"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#DC2626" stroke-width="4"/><circle cx="16" cy="16" r="5" fill="#0F172A"/></svg><span style="color:#0F172A;">Frontiers <span style="color:#DC2626;">Loop</span></span></span>`
@@ -97,7 +129,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'sciprofiles',
     label: 'MDPI SciProfiles',
-    sub: "Topic Advisor · Editor's Choice",
+    sub: {
+      en: "Topic Advisor · Editor's Choice",
+      el: "Topic Advisor · Editor's Choice",
+      fr: "Conseiller · Editor's Choice"
+    },
     url: 'https://sciprofiles.com/profile/1317146',
     accent: '#0F766E',
     svg: `<span class="logo-svg-wrap"><span style="background:#0F766E;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:0.86rem;">Sci</span><span style="color:#0F172A;">Profiles</span></span>`
@@ -105,7 +141,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'github',
     label: 'GitHub',
-    sub: '@PanosCortese (OpenXR)',
+    sub: {
+      en: '@PanosCortese (OpenXR)',
+      el: '@PanosCortese (OpenXR)',
+      fr: '@PanosCortese (OpenXR)'
+    },
     url: 'https://github.com/PanosCortese',
     accent: '#1F2328',
     svg: `<span class="logo-svg-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="#1F2328" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.38-3.87-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></span>`
@@ -113,7 +153,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'zenodo',
     label: 'Zenodo Archive',
-    sub: 'Software & Datasets DOIs',
+    sub: {
+      en: 'Software & Datasets DOIs',
+      el: 'Λογισμικό & Ανοικτά Δεδομένα',
+      fr: 'Logiciels & Données Ouvertes'
+    },
     url: 'https://doi.org/10.5281/zenodo.23751063',
     accent: '#0284C7',
     svg: `<span class="logo-svg-wrap"><span style="background:#0284C7;color:#fff;padding:4px 11px;border-radius:6px;font-weight:800;letter-spacing:0.04em;font-size:0.92rem;">ZENODO</span></span>`
@@ -121,7 +165,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'osf',
     label: 'Open Science Framework',
-    sub: 'GERIATRIC Open Data & Code',
+    sub: {
+      en: 'GERIATRIC Open Data & Code',
+      el: 'Ανοικτά Δεδομένα GERIATRIC',
+      fr: 'Données & Code GERIATRIC'
+    },
     url: 'https://doi.org/10.17605/OSF.IO/QB4KW',
     accent: '#2185D0',
     svg: `<span class="logo-svg-wrap"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="4" fill="#2185D0"/><circle cx="9" cy="21" r="4" fill="#38BDF8"/><circle cx="23" cy="21" r="4" fill="#063970"/><circle cx="16" cy="16" r="3" fill="#2185D0"/></svg><span style="color:#063970;font-weight:800;">OSF.io</span></span>`
@@ -129,7 +177,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    sub: 'Professional Network',
+    sub: {
+      en: 'Professional Network',
+      el: 'Επαγγελματικό Δίκτυο',
+      fr: 'Réseau Professionnel'
+    },
     url: 'https://www.linkedin.com/in/panagiotiskourtesis/',
     accent: '#0A66C2',
     img: 'assets/images/logo-linkedin.png'
@@ -137,7 +189,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'youtube',
     label: 'YouTube Channel',
-    sub: 'Neuropsychology & VR',
+    sub: {
+      en: 'Neuropsychology & VR',
+      el: 'Κανάλι Neuropsychology & VR',
+      fr: 'Chaîne Neuropsychology & VR'
+    },
     url: 'https://www.youtube.com/watch?v=JqzcFbClr7Q',
     accent: '#DC2626',
     svg: `<span class="logo-svg-wrap"><svg width="32" height="23" viewBox="0 0 32 23" aria-hidden="true"><rect width="32" height="23" rx="6" fill="#FF0000"/><polygon points="13,6.5 13,16.5 21.5,11.5" fill="#FFF"/></svg><span>YouTube</span></span>`
@@ -145,7 +201,11 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'spotify',
     label: 'Spotify Podcast',
-    sub: 'Techno-Cognition',
+    sub: {
+      en: 'Techno-Cognition Podcast',
+      el: 'Podcast Techno-Cognition',
+      fr: 'Podcast Techno-Cognition'
+    },
     url: 'https://open.spotify.com/episode/3GKZ7aD9rbMk7hZXBE7OkJ',
     accent: '#15803D',
     svg: `<span class="logo-svg-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="#1DB954" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path fill="#FFF" d="M17.4 16.6a.75.75 0 01-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 11-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.36.22.47.68.25 1.03zm1.47-3.26a.94.94 0 01-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 11-.55-1.8c4.37-1.32 9.8-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.13 7.64 8.75 7.43 5.06 8.55a1.12 1.12 0 11-.65-2.15c4.24-1.29 11.29-1.04 15.74 1.6a1.12 1.12 0 01-1.15 1.94z"/></svg><span>Spotify</span></span>`
@@ -153,12 +213,29 @@ const PROFILE_LOGO_BUTTONS = [
   {
     id: 'x',
     label: 'X (Twitter)',
-    sub: '@PanosKourtesis · @NeuropsyVR',
+    sub: {
+      en: '@PanosKourtesis · @NeuropsyVR',
+      el: '@PanosKourtesis · @NeuropsyVR',
+      fr: '@PanosKourtesis · @NeuropsyVR'
+    },
     url: 'https://x.com/PanosKourtesis',
     accent: '#0F172A',
     svg: `<span class="logo-svg-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0F172A" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span style="font-size:0.9rem;">@PanosKourtesis</span></span>`
   }
 ];
+
+function _t(key, fallback) {
+  return window.PK_I18N ? window.PK_I18N.t(key, fallback) : (fallback !== undefined ? fallback : key);
+}
+
+function _tr(obj) {
+  if (typeof obj === 'string') return obj;
+  return window.PK_I18N ? window.PK_I18N.tr(obj) : (obj?.en || '');
+}
+
+function _lang() {
+  return window.PK_I18N ? window.PK_I18N.getLang() : 'en';
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -168,23 +245,35 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function renderProfileLogoGrid(containerEl, filterIds) {
+const __registeredLogoGrids = [];
+
+function renderProfileLogoGrid(containerEl, filterIds, skipRegister) {
   if (!containerEl) return;
+  if (!skipRegister && !__registeredLogoGrids.some((g) => g.el === containerEl)) {
+    __registeredLogoGrids.push({ el: containerEl, filterIds });
+  }
   const list = Array.isArray(filterIds)
     ? filterIds.map((id) => PROFILE_LOGO_BUTTONS.find((b) => b.id === id)).filter(Boolean)
     : PROFILE_LOGO_BUTTONS;
 
-  containerEl.innerHTML = list.map((b) => `
-    <a class="logo-tile" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer"
-       style="--tile-accent:${b.accent};" title="Open ${escapeHtml(b.label)} (${escapeHtml(b.sub)})">
-      ${b.img ? `<img src="${escapeHtml(b.img)}" alt="${escapeHtml(b.label)} logo" loading="lazy">` : b.svg}
-      <span class="logo-tile-caption">${escapeHtml(b.sub)}</span>
-    </a>
-  `).join('');
+  containerEl.innerHTML = list.map((b) => {
+    const subText = _tr(b.sub);
+    return `
+      <a class="logo-tile" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer"
+         style="--tile-accent:${b.accent};" title="${escapeHtml(b.label)} (${escapeHtml(subText)})">
+        ${b.img ? `<img src="${escapeHtml(b.img)}" alt="${escapeHtml(b.label)} logo" loading="lazy">` : b.svg}
+        <span class="logo-tile-caption">${escapeHtml(subText)}</span>
+      </a>
+    `;
+  }).join('');
 }
 
-/* Render paired Stanford/Elsevier Top 2% + ScholarlyIndex Top 1000 Graphical Badges */
 function buildScholarlyIndexBadgeHtml(compact) {
+  const subLabel = _lang() === 'el'
+    ? 'ScholarlyIndex 2026 · #38 VR (#1 ΕΛ) · #136 HCI'
+    : _lang() === 'fr'
+      ? 'ScholarlyIndex 2026 · #38 VR · #136 IHM'
+      : 'ScholarlyIndex 2026 · #38 VR · #136 HCI';
   return `
     <a class="si-top1000-badge" href="https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f" target="_blank" rel="noopener noreferrer"
        style="${compact ? 'height:46px;padding:4px 14px 4px 6px;' : ''}"
@@ -192,13 +281,12 @@ function buildScholarlyIndexBadgeHtml(compact) {
       <img src="assets/images/top1000-seal-2026.svg" alt="Top 1000 Scholar 2026 emblem" style="${compact ? 'width:32px;height:32px;' : ''}">
       <span class="si-badge-text">
         <span class="si-badge-top">TOP <span class="si-gold">1000</span> SCHOLAR · <span class="si-gold">Top 1%</span></span>
-        <span class="si-badge-sub">ScholarlyIndex 2026 · #38 VR · #136 HCI</span>
+        <span class="si-badge-sub">${escapeHtml(subLabel)}</span>
       </span>
     </a>
   `;
 }
 
-/* Tabbed Official 2026 Recognition Certificates Gallery Modal */
 function openCertModal(initialKey) {
   const modal = document.getElementById('pk-video-modal');
   const body = document.getElementById('pk-modal-body');
@@ -207,24 +295,51 @@ function openCertModal(initialKey) {
 
   const certs = {
     top2: {
-      tabLabel: '1. Stanford / Elsevier Top 2% (2026)',
-      title: "Stanford University & Elsevier — World's Top 2% Scientists Certificate (2026 Single-Year Data)",
+      tabLabel: _tr({
+        en: '1. Stanford / Elsevier Top 2% (2026)',
+        el: '1. Stanford / Elsevier Top 2% (2026)',
+        fr: '1. Stanford / Elsevier Top 2 % (2026)'
+      }),
+      title: _tr({
+        en: "Stanford University & Elsevier — World's Top 2% Scientists Certificate (2026 Single-Year Data)",
+        el: 'Πιστοποιητικό Stanford University & Elsevier — Κορυφαίο 2% Επιστημόνων Παγκοσμίως (2026)',
+        fr: 'Certificat Stanford University & Elsevier — Top 2 % Mondial des Chercheurs (2026)'
+      }),
       img: 'assets/images/top2-certificate-2026.jpg',
-      verifyLabel: 'Verify on TopSciNet ↗',
+      verifyLabel: _tr({ en: 'Verify on TopSciNet ↗', el: 'Επαλήθευση στο TopSciNet ↗', fr: 'Vérifier sur TopSciNet ↗' }),
       verifyUrl: 'https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year',
-      caption: 'Global Rank #46,720 across all fields (self-citations excluded) · Subfield Rank #2,201 / 517,648 (Top 0.43%) in AI & Image Processing · Dataset DOI: 10.17632/btchxktzyw.9'
+      caption: _tr({
+        en: 'Global Rank #46,720 across all fields (self-citations excluded) · Subfield Rank #2,201 / 517,648 (Top 0.43%) in AI & Image Processing · Dataset DOI: 10.17632/btchxktzyw.9',
+        el: 'Παγκόσμια Κατάταξη #46.720 σε όλα τα πεδία (χωρίς αυτοαναφορές) · Κατάταξη #2.201 / 517.648 (Top 0.43%) στην Τεχνητή Νοημοσύνη & Επεξεργασία Εικόνας · DOI: 10.17632/btchxktzyw.9',
+        fr: 'Rang mondial #46 720 toutes disciplines confondues (hors autocitations) · Rang #2 201 / 517 648 (Top 0,43 %) en IA & Traitement d’Image · DOI : 10.17632/btchxktzyw.9'
+      })
     },
     si1000: {
-      tabLabel: '2. ScholarlyIndex Top 1000 / Top 1% (2026)',
-      title: 'ScholarlyIndex 2026 Official Edition — Verified World Top 1000 / Top 1% Scholar Certificate',
+      tabLabel: _tr({
+        en: '2. ScholarlyIndex Top 1000 / Top 1% (2026)',
+        el: '2. ScholarlyIndex Top 1000 / Top 1% (2026)',
+        fr: '2. ScholarlyIndex Top 1000 / Top 1 % (2026)'
+      }),
+      title: _tr({
+        en: 'ScholarlyIndex 2026 Official Edition — Verified World Top 1000 / Top 1% Scholar Certificate',
+        el: 'ScholarlyIndex 2026 — Επίσημο Πιστοποιητικό Top 1000 / Κορυφαίου 1% Ερευνητών Παγκοσμίως',
+        fr: 'ScholarlyIndex 2026 — Certificat Officiel Top 1000 / Top 1 % Mondial'
+      }),
       img: 'assets/images/scholarlyindex-certificate-2026.jpg',
-      verifyLabel: 'Verify on ScholarlyIndex (SI-5ef8ffa30e594e6f) ↗',
+      verifyLabel: _tr({
+        en: 'Verify on ScholarlyIndex (SI-5ef8ffa30e594e6f) ↗',
+        el: 'Επαλήθευση στο ScholarlyIndex ↗',
+        fr: 'Vérifier sur ScholarlyIndex ↗'
+      }),
       verifyUrl: 'https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f',
-      caption: '#38 Worldwide (#1 in Greece, Top 0.26%) in Virtual Reality Applications & Impacts (2021–2025) · #136 Worldwide (#3 in Greece, Top 0.26%) in Human–Computer Interaction · Certificate ID: SI2026-R-5EF8FFA3-D9885A6C'
+      caption: _tr({
+        en: '#38 Worldwide (#1 in Greece, Top 0.26%) in Virtual Reality Applications & Impacts (2021–2025) · #136 Worldwide (#3 in Greece, Top 0.26%) in Human–Computer Interaction · Certificate ID: SI2026-R-5EF8FFA3-D9885A6C',
+        el: '#38 Παγκοσμίως (#1 στην Ελλάδα, Top 0.26%) στις Εφαρμογές Εικονικής Πραγματικότητας (2021–2025) · #136 Παγκοσμίως (#3 στην Ελλάδα, Top 0.26%) στην Αλληλεπίδραση Ανθρώπου–Υπολογιστή · ID: SI2026-R-5EF8FFA3-D9885A6C',
+        fr: '#38 Mondial (#1 en Grèce, Top 0,26 %) en Applications de la Réalité Virtuelle (2021–2025) · #136 Mondial (#3 en Grèce, Top 0,26 %) en Interaction Homme–Machine · ID : SI2026-R-5EF8FFA3-D9885A6C'
+      })
     }
   };
 
-  // Preload both certificate images for zero-flicker tab switching
   Object.values(certs).forEach((item) => { const pre = new Image(); pre.src = item.img; });
 
   function renderCertTab(key) {
@@ -256,42 +371,45 @@ function openCertModal(initialKey) {
 }
 
 /* Site-Wide Instant Command Search & Quick-Jump Palette (Ctrl+K / /) */
-let __searchIndexPromise = null;
+let __searchDataCache = null;
 
-function loadSearchIndex() {
-  if (__searchIndexPromise) return __searchIndexPromise;
-  __searchIndexPromise = (async () => {
-    const items = [];
-    // Core Pages & Quick Actions
-    NAV_ITEMS.forEach((n) => {
-      items.push({
-        group: 'Pages & Quick Navigation',
-        badge: 'Page',
-        title: n.label,
-        sub: n.desc,
-        href: n.href,
-        keywords: `${n.label} ${n.desc}`
-      });
+async function getSearchItems() {
+  const items = [];
+  const grpPages = _tr({ en: 'Pages & Quick Navigation', el: 'Σελίδες & Γρήγορη Πλοήγηση', fr: 'Pages & Navigation Rapide' });
+
+  NAV_ITEMS.forEach((n) => {
+    const lbl = _t(n.key, n.id);
+    const dsc = _t(n.descKey, '');
+    items.push({
+      group: grpPages,
+      badge: _tr({ en: 'Page', el: 'Σελίδα', fr: 'Page' }),
+      title: lbl,
+      sub: dsc,
+      href: n.href,
+      keywords: `${lbl} ${dsc} ${n.id}`
     });
-    items.push(
-      {
-        group: 'Pages & Quick Navigation',
-        badge: 'Certificate',
-        title: "Stanford / Elsevier World's Top 2% Scientist Certificate (2026)",
-        sub: 'Global Rank #46,720 · AI & Image Processing Rank #2,201 (Top 0.43%)',
-        action: () => openCertModal('top2'),
-        keywords: 'top 2% stanford elsevier topscinet certificate rank 46720'
-      },
-      {
-        group: 'Pages & Quick Navigation',
-        badge: 'Certificate',
-        title: 'ScholarlyIndex Top 1000 / World Top 1% Scholar Certificate (2026)',
-        sub: '#38 World (#1 Greece) in VR · #136 World (#3 Greece) in HCI (Top 0.26%)',
-        action: () => openCertModal('si1000'),
-        keywords: 'scholarlyindex scholarly index top 1000 top 1% certificate rank 38 136 greece SI-5ef8ffa30e594e6f'
-      }
-    );
+  });
 
+  items.push(
+    {
+      group: grpPages,
+      badge: _tr({ en: 'Certificate', el: 'Πιστοποιητικό', fr: 'Certificat' }),
+      title: "Stanford / Elsevier World's Top 2% Scientist Certificate (2026)",
+      sub: 'Global Rank #46,720 · AI & Image Processing Rank #2,201 (Top 0.43%)',
+      action: () => openCertModal('top2'),
+      keywords: 'top 2% stanford elsevier topscinet certificate rank 46720 πιστοποιητικό certificat'
+    },
+    {
+      group: grpPages,
+      badge: _tr({ en: 'Certificate', el: 'Πιστοποιητικό', fr: 'Certificat' }),
+      title: 'ScholarlyIndex Top 1000 / World Top 1% Scholar Certificate (2026)',
+      sub: '#38 World (#1 Greece) in VR · #136 World (#3 Greece) in HCI (Top 0.26%)',
+      action: () => openCertModal('si1000'),
+      keywords: 'scholarlyindex scholarly index top 1000 top 1% certificate rank 38 136 greece SI-5ef8ffa30e594e6f πιστοποιητικό certificat'
+    }
+  );
+
+  if (!__searchDataCache) {
     try {
       const [pubs, sw, projs, tl] = await Promise.all([
         fetchJson('data/publications.json'),
@@ -299,84 +417,99 @@ function loadSearchIndex() {
         fetchJson('data/projects.json'),
         fetchJson('data/timeline.json')
       ]);
+      __searchDataCache = { pubs, sw, projs, tl };
+    } catch (_) {
+      __searchDataCache = null;
+    }
+  }
 
-      (sw.vr_assessments || []).forEach((s) => {
-        items.push({
-          group: 'Open-Source VR Assessments',
-          badge: s.code,
-          title: s.title,
-          sub: `${s.builds.length} PC VR & Standalone Android builds · ${s.release}`,
-          href: `vr-assessments.html#${s.id}`,
-          keywords: `${s.code} ${s.title} ${s.builds.map((b) => b.name + ' ' + b.headsets + ' ' + b.capabilities).join(' ')}`
-        });
+  if (__searchDataCache) {
+    const { pubs, sw, projs, tl } = __searchDataCache;
+    const grpVr = _tr({ en: 'Open-Source VR Assessments', el: 'Ανοικτές Αξιολογήσεις VR', fr: 'Évaluations VR Open-Source' });
+    const grpQ = _tr({ en: 'Validated Questionnaires', el: 'Σταθμισμένα Ερωτηματολόγια', fr: 'Questionnaires Validés' });
+    const grpG = _tr({ en: 'Funded Research Grants', el: 'Χρηματοδοτούμενα Έργα', fr: 'Projets de Recherche Financés' });
+    const grpD = _tr({ en: 'XR Prototypes & Video Demos', el: 'Πρωτότυπα & Βίντεο XR', fr: 'Prototypes & Démos Vidéo XR' });
+    const grpP = _tr({ en: 'Scientific Publications', el: 'Επιστημονικές Δημοσιεύσεις', fr: 'Publications Scientifiques' });
+    const grpT = _tr({ en: 'Career Timeline Milestones', el: 'Σταθμοί Σταδιοδρομίας', fr: 'Jalons de Carrière' });
+
+    (sw.vr_assessments || []).forEach((s) => {
+      items.push({
+        group: grpVr,
+        badge: s.code,
+        title: s.title,
+        sub: `${s.builds.length} PC VR & Standalone Android builds · ${s.release}`,
+        href: `vr-assessments.html#${s.id}`,
+        isQuick: true,
+        keywords: `${s.code} ${s.title} ${s.builds.map((b) => b.name + ' ' + b.headsets + ' ' + b.capabilities).join(' ')}`
       });
+    });
 
-      Object.entries(sw.questionnaires || {}).forEach(([key, q]) => {
-        const langs = (q.availableLanguages || []).map((l) => l.name).join(', ');
-        items.push({
-          group: 'Validated Questionnaires',
-          badge: q.code,
-          title: `${q.title} (${q.year})`,
-          sub: `Ready languages: ${langs}`,
-          href: `questionnaires.html#${key}`,
-          keywords: `${q.code} ${q.title} ${q.subtitle} ${langs}`
-        });
+    Object.entries(sw.questionnaires || {}).forEach(([key, q]) => {
+      const langs = (q.availableLanguages || []).map((l) => l.name).join(', ');
+      items.push({
+        group: grpQ,
+        badge: q.code,
+        title: `${q.title} (${q.year})`,
+        sub: `Languages: ${langs}`,
+        href: `questionnaires.html#${key}`,
+        isQuick: true,
+        keywords: `${q.code} ${q.title} ${q.subtitle} ${langs} ελληνικά γαλλικά αγγλικά`
       });
+    });
 
-      (projs.funded_projects || []).forEach((p) => {
-        items.push({
-          group: 'Funded Research Grants',
-          badge: p.acronym,
-          title: `${p.acronym} — ${p.programme} (${p.amount})`,
-          sub: `${p.role} · ${p.dates}`,
-          href: `projects.html#${p.id}`,
-          keywords: `${p.acronym} ${p.title} ${p.programme} ${p.grant_id} ${p.summary}`
-        });
+    (projs.funded_projects || []).forEach((p) => {
+      items.push({
+        group: grpG,
+        badge: p.acronym,
+        title: `${p.acronym} — ${p.programme} (${p.amount})`,
+        sub: `${p.role} · ${p.dates}`,
+        href: `projects.html#${p.id}`,
+        keywords: `${p.acronym} ${p.title} ${p.programme} ${p.grant_id} ${p.summary}`
       });
+    });
 
-      (projs.xr_demos || []).forEach((d) => {
-        items.push({
-          group: 'XR Prototypes & Video Demos',
-          badge: 'XR Demo',
-          title: d.title,
-          sub: `${d.category} · ${d.desc.slice(0, 95)}...`,
-          href: 'projects.html#demos-section',
-          keywords: `${d.title} ${d.category} ${d.desc}`
-        });
+    (projs.xr_demos || []).forEach((d) => {
+      items.push({
+        group: grpD,
+        badge: 'XR Demo',
+        title: d.title,
+        sub: `${d.category} · ${d.desc.slice(0, 95)}...`,
+        href: 'projects.html#demos-section',
+        keywords: `${d.title} ${d.category} ${d.desc}`
       });
+    });
 
-      (pubs.publications || []).forEach((p) => {
-        items.push({
-          group: 'Scientific Publications',
-          badge: String(p.year),
-          title: p.title,
-          sub: `${p.authors} · ${p.venue}${p.citations ? ' · ' + p.citations + ' cites' : ''}`,
-          href: `publications.html?q=${encodeURIComponent(p.doi || p.title.slice(0, 42))}`,
-          keywords: `${p.title} ${p.authors} ${p.venue} ${p.year} ${p.doi || ''} ${(p.keywords || []).join(' ')} ${(p.topics || []).join(' ')} ${p.editors_choice ? 'editors choice' : ''}`
-        });
+    (pubs.publications || []).forEach((p) => {
+      items.push({
+        group: grpP,
+        badge: String(p.year),
+        title: p.title,
+        sub: `${p.authors} · ${p.venue}${p.citations ? ' · ' + p.citations + ' cites' : ''}`,
+        href: `publications.html?q=${encodeURIComponent(p.doi || p.title.slice(0, 42))}`,
+        keywords: `${p.title} ${p.authors} ${p.venue} ${p.year} ${p.doi || ''} ${(p.keywords || []).join(' ')} ${(p.topics || []).join(' ')} ${p.editors_choice ? 'editors choice' : ''}`
       });
+    });
 
-      (tl.events || []).forEach((ev) => {
-        items.push({
-          group: 'Career Timeline Milestones',
-          badge: String(ev.year),
-          title: ev.title,
-          sub: `${ev.date_label} · ${ev.org}`,
-          href: 'timeline.html',
-          keywords: `${ev.title} ${ev.org} ${ev.summary} ${(ev.tags || []).join(' ')}`
-        });
+    (tl.events || []).forEach((ev) => {
+      items.push({
+        group: grpT,
+        badge: String(ev.year),
+        title: ev.title,
+        sub: `${ev.date_label} · ${ev.org}`,
+        href: 'timeline.html',
+        keywords: `${ev.title} ${ev.org} ${ev.summary} ${(ev.tags || []).join(' ')}`
       });
-    } catch (_) {}
+    });
+  }
 
-    return items;
-  })();
-  return __searchIndexPromise;
+  return items;
 }
 
 function openSearchModal(prefill) {
   const modal = document.getElementById('pk-cmd-modal');
   const input = document.getElementById('pk-cmd-input');
   if (!modal || !input) return;
+  input.placeholder = _t('search.placeholder');
   document.body.classList.add('modal-open');
   modal.classList.add('open');
   input.value = prefill || '';
@@ -400,18 +533,13 @@ let __cmdSelectedIdx = 0;
 async function renderCommandResults(rawQuery) {
   const resultsEl = document.getElementById('pk-cmd-results');
   if (!resultsEl) return;
-  const all = await loadSearchIndex();
+  const all = await getSearchItems();
   const q = (rawQuery || '').trim().toLowerCase();
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
   let matches;
   if (!tokens.length) {
-    // Curated instant quick-jumps when search input is empty
-    matches = all.filter((it) =>
-      it.group === 'Pages & Quick Navigation' ||
-      it.group === 'Open-Source VR Assessments' ||
-      it.group === 'Validated Questionnaires'
-    ).slice(0, 14);
+    matches = all.filter((it) => it.isQuick || !it.href || NAV_ITEMS.some((n) => n.href === it.href)).slice(0, 14);
   } else {
     matches = all.filter((it) => {
       const hay = `${it.title} ${it.sub} ${it.keywords}`.toLowerCase();
@@ -423,7 +551,7 @@ async function renderCommandResults(rawQuery) {
   __cmdSelectedIdx = 0;
 
   if (!matches.length) {
-    resultsEl.innerHTML = `<div style="padding:22px; text-align:center; color:var(--text-muted); font-size:0.9rem;">No matching pages, VR builds, questionnaires, grants, or papers for "<strong>${escapeHtml(rawQuery)}</strong>".</div>`;
+    resultsEl.innerHTML = `<div style="padding:22px; text-align:center; color:var(--text-muted); font-size:0.9rem;">No results found for "<strong>${escapeHtml(rawQuery)}</strong>".</div>`;
     return;
   }
 
@@ -461,9 +589,19 @@ async function renderCommandResults(rawQuery) {
   });
 }
 
-/* Sticky In-Page Sub-Navigation with Live Scroll-Spy */
-function initSubnav(sections, labelText) {
+/* Sticky In-Page Sub-Navigation with Live Scroll-Spy & Multilingual Support */
+let __subnavConfig = null;
+let __subnavObserver = null;
+
+function initSubnav(sections, labelKeyOrText) {
   if (!Array.isArray(sections) || !sections.length) return;
+  __subnavConfig = { sections, labelKeyOrText };
+  renderSubnavDom();
+}
+
+function renderSubnavDom() {
+  if (!__subnavConfig) return;
+  const { sections, labelKeyOrText } = __subnavConfig;
   const header = document.getElementById('site-header');
   if (!header) return;
 
@@ -476,17 +614,25 @@ function initSubnav(sections, labelText) {
     header.insertAdjacentElement('afterend', bar);
   }
 
+  const lbl = labelKeyOrText && window.PK_I18N && window.PK_I18N.DICT[labelKeyOrText]
+    ? _t(labelKeyOrText)
+    : _t('subnav.jump');
+
   bar.innerHTML = `
     <div class="subnav-inner">
-      <span class="subnav-label">${escapeHtml(labelText || 'On This Page:')}</span>
-      ${sections.map((s, i) => `
-        <a class="subnav-pill ${i === 0 ? 'active' : ''}" href="#${escapeHtml(s.id)}" data-target="${escapeHtml(s.id)}">
-          ${escapeHtml(s.label)}
-        </a>
-      `).join('')}
+      <span class="subnav-label">${escapeHtml(lbl)}</span>
+      ${sections.map((s, i) => {
+        const text = s.key ? _t(s.key, s.label) : _tr(s.label);
+        return `
+          <a class="subnav-pill ${i === 0 ? 'active' : ''}" href="#${escapeHtml(s.id)}" data-target="${escapeHtml(s.id)}">
+            ${escapeHtml(text)}
+          </a>
+        `;
+      }).join('')}
     </div>
   `;
 
+  if (__subnavObserver) __subnavObserver.disconnect();
   const pills = Array.from(bar.querySelectorAll('.subnav-pill'));
   const targets = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
   if (!targets.length || !('IntersectionObserver' in window)) return;
@@ -494,84 +640,107 @@ function initSubnav(sections, labelText) {
   const setActive = (id) => {
     pills.forEach((p) => p.classList.toggle('active', p.dataset.target === id));
   };
+  pills.forEach((p) => p.addEventListener('click', () => setActive(p.dataset.target)));
 
-  pills.forEach((p) => {
-    p.addEventListener('click', () => setActive(p.dataset.target));
-  });
-
-  const observer = new IntersectionObserver(
+  __subnavObserver = new IntersectionObserver(
     (entries) => {
       const visible = entries
         .filter((e) => e.isIntersecting)
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length) {
-        setActive(visible[0].target.id);
-      }
+      if (visible.length) setActive(visible[0].target.id);
     },
-    { rootMargin: '-120px 0px -62% 0px', threshold: [0, 0.15] }
+    { rootMargin: '-140px 0px -60% 0px', threshold: [0, 0.15] }
   );
-
-  targets.forEach((t) => observer.observe(t));
+  targets.forEach((t) => __subnavObserver.observe(t));
 }
 
-function initShell(activeId) {
-  if (!document.querySelector('.page-sheet')) {
-    const sheet = document.createElement('div');
-    sheet.className = 'page-sheet';
-    while (document.body.firstChild) {
-      sheet.appendChild(document.body.firstChild);
-    }
-    document.body.appendChild(sheet);
-  }
+let __activePageId = 'home';
 
+function setTheme(nextTheme) {
+  const clean = nextTheme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', clean);
+  localStorage.setItem('pk_sig_theme', clean);
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    const active = btn.getAttribute('data-set-theme') === clean;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function renderShellChrome() {
   const headerMount = document.getElementById('site-header');
   const footerMount = document.getElementById('site-footer');
-
   const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-  const themeLabel = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  const currentLang = _lang();
 
   if (headerMount) {
     headerMount.className = 'site-header';
     headerMount.innerHTML = `
-      <div class="nav-inner">
+      <div class="header-top-bar">
         <a class="brand" href="index.html">
           <img class="brand-mark" src="assets/images/vitruvian-vr.png" alt="Dr Panagiotis Kourtesis — Vitruvian VR" width="42" height="42">
-          <span class="brand-name">Dr Panagiotis Kourtesis</span>
+          <span class="brand-name">${escapeHtml(_t('brand.name', 'Dr Panagiotis Kourtesis'))}</span>
         </a>
-        <nav class="nav-links" aria-label="Primary navigation">
-          ${NAV_ITEMS.map(
-            (n) => `<a href="${n.href}" class="${n.id === activeId ? 'active' : ''}" title="${escapeHtml(n.desc)}">${n.label}</a>`
-          ).join('')}
-        </nav>
-        <div class="nav-actions">
-          <button type="button" class="search-trigger" id="search-trigger-btn" aria-label="Search entire website (Ctrl+K)" title="Instant Search across papers, VR builds, scales &amp; CV (Ctrl+K)">
-            <span>🔍 Search</span>
+
+        <div class="nav-actions" style="flex-wrap:wrap; justify-content:flex-end;">
+          <!-- Multilingual Switcher: EN | ΕΛ | FR -->
+          <div class="seg-control" role="group" aria-label="Language Switcher">
+            <button type="button" class="seg-btn ${currentLang === 'en' ? 'active' : ''}" data-set-lang="en" title="English">EN</button>
+            <button type="button" class="seg-btn ${currentLang === 'el' ? 'active' : ''}" data-set-lang="el" title="Ελληνικά (Greek)">ΕΛ</button>
+            <button type="button" class="seg-btn ${currentLang === 'fr' ? 'active' : ''}" data-set-lang="fr" title="Français (French)">FR</button>
+          </div>
+
+          <!-- Always-Visible Light / Dark Segmented Theme Toggle -->
+          <div class="seg-control" role="group" aria-label="Light and Dark Theme Switcher">
+            <button type="button" class="seg-btn ${currentTheme === 'light' ? 'active' : ''}" data-set-theme="light" aria-pressed="${currentTheme === 'light'}">${escapeHtml(_t('theme.light', '☀️ Light'))}</button>
+            <button type="button" class="seg-btn ${currentTheme === 'dark' ? 'active' : ''}" data-set-theme="dark" aria-pressed="${currentTheme === 'dark'}">${escapeHtml(_t('theme.dark', '🌙 Dark'))}</button>
+          </div>
+
+          <button type="button" class="search-trigger" id="search-trigger-btn" aria-label="Search entire website (Ctrl+K)">
+            <span>${escapeHtml(_t('search.btn', '🔍 Search'))}</span>
             <kbd class="search-kbd">Ctrl K</kbd>
           </button>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">${themeLabel}</button>
+
           <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
         </div>
       </div>
+
+      <div class="header-nav-bar">
+        <nav class="nav-links" aria-label="Primary navigation">
+          ${NAV_ITEMS.map((n) => {
+            const lbl = _t(n.key, n.id);
+            const dsc = _t(n.descKey, '');
+            return `<a href="${n.href}" class="${n.id === __activePageId ? 'active' : ''}" title="${escapeHtml(dsc)}">${escapeHtml(lbl)}</a>`;
+          }).join('')}
+        </nav>
+      </div>
+
       <div class="scroll-progress-track" aria-hidden="true">
         <div class="scroll-progress-bar" id="pk-scroll-progress"></div>
       </div>
+
       <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
         <button type="button" class="btn btn-outline" id="mobile-search-btn" style="width:100%; justify-content:space-between; margin-bottom:10px;">
-          <span>🔍 Search papers, VR builds, scales, grants...</span>
-          <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Instant</span>
+          <span>${escapeHtml(_t('search.mobile'))}</span>
+          <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Ctrl K</span>
         </button>
-        ${NAV_ITEMS.map(
-          (n) => `<a href="${n.href}" class="${n.id === activeId ? 'active' : ''}">${n.label} <span style="display:block; font-size:0.75rem; font-weight:400; color:var(--text-muted);">${escapeHtml(n.desc)}</span></a>`
-        ).join('')}
+        ${NAV_ITEMS.map((n) => {
+          const lbl = _t(n.key, n.id);
+          const dsc = _t(n.descKey, '');
+          return `<a href="${n.href}" class="${n.id === __activePageId ? 'active' : ''}">${escapeHtml(lbl)} <span style="display:block; font-size:0.75rem; font-weight:400; color:var(--text-muted);">${escapeHtml(dsc)}</span></a>`;
+        }).join('')}
       </nav>
     `;
 
-    const toggleBtn = document.getElementById('theme-toggle');
-    toggleBtn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('pk_sig_theme', next);
-      toggleBtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+    headerMount.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => setTheme(btn.getAttribute('data-set-theme')));
+    });
+
+    headerMount.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.getAttribute('data-set-lang');
+        if (window.PK_I18N) window.PK_I18N.setLang(nextLang);
+      });
     });
 
     const menuBtn = document.getElementById('menu-toggle');
@@ -591,35 +760,38 @@ function initShell(activeId) {
     });
   }
 
-  // Inject Guided "Continue Exploring" Next-Steps Band at bottom of <main>
+  // Render / Refresh Guided "Continue Exploring" Next-Steps Band
   const mainEl = document.querySelector('main');
-  if (mainEl && !document.getElementById('pk-next-steps')) {
-    const nextIds = NEXT_STEPS_MAP[activeId] || ['vr', 'publications', 'cv'];
+  if (mainEl) {
+    let band = document.getElementById('pk-next-steps');
+    if (!band) {
+      band = document.createElement('section');
+      band.id = 'pk-next-steps';
+      band.className = 'next-steps-band no-print';
+      band.setAttribute('aria-label', 'Continue exploring');
+      mainEl.appendChild(band);
+    }
+    const nextIds = NEXT_STEPS_MAP[__activePageId] || ['vr', 'publications', 'cv'];
     const nextItems = nextIds.map((id) => NAV_ITEMS.find((n) => n.id === id)).filter(Boolean);
-    const band = document.createElement('section');
-    band.id = 'pk-next-steps';
-    band.className = 'next-steps-band no-print';
-    band.setAttribute('aria-label', 'Continue exploring');
     band.innerHTML = `
       <div class="container">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <span style="font-size:0.76rem; font-weight:800; text-transform:uppercase; letter-spacing:0.09em; color:var(--brand-primary);">Continue Exploring</span>
-          <button type="button" class="btn btn-sm btn-outline" id="footer-cmd-btn">🔍 Quick Search Any Topic (Ctrl+K)</button>
+          <span style="font-size:0.76rem; font-weight:800; text-transform:uppercase; letter-spacing:0.09em; color:var(--brand-primary);">${escapeHtml(_t('next.heading'))}</span>
+          <button type="button" class="btn btn-sm btn-outline" id="footer-cmd-btn">${escapeHtml(_t('next.search_btn'))}</button>
         </div>
         <div class="grid-3">
           ${nextItems.map((n) => `
             <a class="next-step-card" href="${n.href}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <strong style="font-size:1rem; color:var(--brand-primary);">${escapeHtml(n.label)}</strong>
+                <strong style="font-size:1rem; color:var(--brand-primary);">${escapeHtml(_t(n.key, n.id))}</strong>
                 <span style="font-weight:800; color:var(--brand-primary);">→</span>
               </div>
-              <span style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(n.desc)}</span>
+              <span style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(_t(n.descKey, ''))}</span>
             </a>
           `).join('')}
         </div>
       </div>
     `;
-    mainEl.appendChild(band);
     const fBtn = document.getElementById('footer-cmd-btn');
     if (fBtn) fBtn.addEventListener('click', () => openSearchModal(''));
   }
@@ -630,18 +802,45 @@ function initShell(activeId) {
       <div class="container footer-bottom">
         <div>
           <strong style="color:var(--text-primary);">Copyright © 2026 Panagiotis Kourtesis</strong>
-          <span style="margin-left:8px;">· Assistant Professor, The American College of Greece · MSCA Fellow, NKUA · Visiting Academic, University of Edinburgh</span>
+          <span style="margin-left:8px;">${escapeHtml(_t('footer.roles'))}</span>
         </div>
         <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <a href="timeline.html">Timeline</a>
-          <a href="publications.html">Publications</a>
-          <a href="cv.html">Living Web CV</a>
+          <a href="timeline.html">${escapeHtml(_t('nav.timeline'))}</a>
+          <a href="publications.html">${escapeHtml(_t('nav.publications'))}</a>
+          <a href="cv.html">${escapeHtml(_t('nav.cv'))}</a>
           <a href="https://topscinet.com/scientist_profile/Kourtesis,%20Panagiotis/2019/?stype=single_year" target="_blank" rel="noopener">Top 2% Scientist ↗</a>
           <a href="https://scholarlyindex.com/scholar/SI-5ef8ffa30e594e6f" target="_blank" rel="noopener">ScholarlyIndex Top 1000 ↗</a>
         </div>
       </div>
     `;
   }
+
+  const btt = document.getElementById('pk-back-to-top');
+  if (btt) btt.textContent = _t('btt.top', '↑ Top');
+
+  const mClose = document.getElementById('pk-modal-close');
+  if (mClose) mClose.textContent = _t('modal.close', '✕ Close');
+
+  const cmdFootL = document.getElementById('pk-cmd-foot-l');
+  const cmdFootR = document.getElementById('pk-cmd-foot-r');
+  if (cmdFootL) cmdFootL.textContent = _t('search.footer_left');
+  if (cmdFootR) cmdFootR.textContent = _t('search.footer_right');
+}
+
+function initShell(activeId) {
+  __activePageId = activeId || 'home';
+
+  if (!document.querySelector('.page-sheet')) {
+    const sheet = document.createElement('div');
+    sheet.className = 'page-sheet';
+    while (document.body.firstChild) {
+      sheet.appendChild(document.body.firstChild);
+    }
+    document.body.appendChild(sheet);
+  }
+
+  renderShellChrome();
+  if (window.PK_I18N) window.PK_I18N.applyDom(document);
 
   if (!document.getElementById('pk-toast')) {
     const toast = document.createElement('div');
@@ -652,14 +851,13 @@ function initShell(activeId) {
     document.body.appendChild(toast);
   }
 
-  // Floating Back-to-Top + Scroll Progress Handler
   if (!document.getElementById('pk-back-to-top')) {
     const btt = document.createElement('button');
     btt.type = 'button';
     btt.id = 'pk-back-to-top';
     btt.className = 'back-to-top no-print';
     btt.setAttribute('aria-label', 'Scroll back to top');
-    btt.textContent = '↑ Top';
+    btt.textContent = _t('btt.top', '↑ Top');
     btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.body.appendChild(btt);
 
@@ -677,7 +875,6 @@ function initShell(activeId) {
     onScroll();
   }
 
-  // Video & Certificates Modal
   if (!document.getElementById('pk-video-modal')) {
     const modal = document.createElement('div');
     modal.id = 'pk-video-modal';
@@ -686,7 +883,7 @@ function initShell(activeId) {
       <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pk-modal-title">
         <div class="modal-head">
           <span class="modal-title" id="pk-modal-title">Preview</span>
-          <button type="button" class="modal-close" id="pk-modal-close">✕ Close</button>
+          <button type="button" class="modal-close" id="pk-modal-close">${escapeHtml(_t('modal.close', '✕ Close'))}</button>
         </div>
         <div id="pk-modal-body"></div>
       </div>
@@ -705,7 +902,6 @@ function initShell(activeId) {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
   }
 
-  // Command Search Modal (Ctrl+K / /)
   if (!document.getElementById('pk-cmd-modal')) {
     const cmd = document.createElement('div');
     cmd.id = 'pk-cmd-modal';
@@ -714,13 +910,13 @@ function initShell(activeId) {
       <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Site-wide quick search">
         <div class="cmd-input-row">
           <span style="font-size:1.1rem;" aria-hidden="true">🔍</span>
-          <input type="search" id="pk-cmd-input" class="cmd-input" placeholder="Search VR headset builds, questionnaires, languages, papers, EU grants, or CV..." autocomplete="off">
+          <input type="search" id="pk-cmd-input" class="cmd-input" placeholder="${escapeHtml(_t('search.placeholder'))}" autocomplete="off">
           <button type="button" class="modal-close" id="pk-cmd-close">Esc</button>
         </div>
         <div class="cmd-results" id="pk-cmd-results"></div>
         <div class="cmd-footer">
-          <span><strong>↑↓</strong> Navigate · <strong>Enter</strong> Open · <strong>Esc</strong> Close</span>
-          <span>Indexes all 54 papers, 20 VR builds, 18 scale editions &amp; CV</span>
+          <span id="pk-cmd-foot-l">${escapeHtml(_t('search.footer_left'))}</span>
+          <span id="pk-cmd-foot-r">${escapeHtml(_t('search.footer_right'))}</span>
         </div>
       </div>
     `;
@@ -763,6 +959,15 @@ function initShell(activeId) {
         e.preventDefault();
         openSearchModal('');
       }
+    });
+  }
+
+  if (!window.__pkLangListenerBound) {
+    window.__pkLangListenerBound = true;
+    window.addEventListener('pk:langchange', () => {
+      renderShellChrome();
+      renderSubnavDom();
+      __registeredLogoGrids.forEach((g) => renderProfileLogoGrid(g.el, g.filterIds, true));
     });
   }
 }
@@ -859,6 +1064,7 @@ function buildBibtex(pub) {
 window.PK = {
   initShell,
   initSubnav,
+  setTheme,
   openSearchModal,
   openCertModal,
   buildScholarlyIndexBadgeHtml,

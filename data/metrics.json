@@ -57,8 +57,8 @@
   },
   "google_scholar": {
     "profile_url": "https://scholar.google.com/citations?user=at-VlXQAAAAJ&hl=en",
-    "citations_all": 2774,
-    "citations_since_2021": 2708,
+    "citations_all": 2780,
+    "citations_since_2021": 2712,
     "h_index_all": 25,
     "h_index_since_2021": 25,
     "i10_index_all": 31,
@@ -92,7 +92,7 @@
         "year": 2025
       },
       {
-        "citations": 985,
+        "citations": 991,
         "year": 2026
       }
     ]
@@ -100,9 +100,12 @@
   "scopus_scival": {
     "author_id": "57210959726",
     "url": "https://www.scopus.com/authid/detail.uri?authorId=57210959726",
-    "indexed_documents": 37,
-    "citations": 1509,
-    "h_index": 20,
+    "indexed_documents": 41,
+    "preprints": 41,
+    "co_authors": 199,
+    "citations": 1608,
+    "citing_documents": 1287,
+    "h_index": 21,
     "i10_index": 24,
     "quartiles": {
       "Q1": 23,
@@ -115,11 +118,27 @@
     "top_10_pct_share": "39% (13 of 33 outputs)",
     "editors_choice_count": 2
   },
+  "web_of_science": {
+    "researcher_id": "ABA-9356-2020",
+    "url": "https://www.webofscience.com/wos/author/record/ABA-9356-2020",
+    "total_documents": 70,
+    "indexed_publications": 64,
+    "core_collection_publications": 39,
+    "preprints": 25,
+    "citations_core": 1318,
+    "citations_excl_self": 1145,
+    "citing_articles": 1033,
+    "citing_articles_excl_self": 1002,
+    "h_index": 19,
+    "verified_peer_reviews": 140,
+    "peer_review_percentile": "99th percentile (Median: 4)",
+    "peer_review_ratio": "1.9:1 (Median: 0.3:1)"
+  },
   "orcid": {
     "id": "0000-0002-2914-1064",
     "url": "https://orcid.org/0000-0002-2914-1064",
     "works_count": 114,
-    "verified_manuscript_reviews": 122,
+    "verified_manuscript_reviews": 140,
     "peer_reviews_total": 201,
     "peer_review_venues": 42,
     "funded_grants": 7,
@@ -139,7 +158,7 @@
     "downloadable_questionnaire_editions": 18,
     "open_source_vr_assessments": 3,
     "vr_hardware_builds": 20,
-    "zenodo_tmt_vr_views": 50,
+    "zenodo_tmt_vr_views": 52,
     "zenodo_tmt_vr_downloads": 7,
     "github_releases": {
       "TMT-VR": {

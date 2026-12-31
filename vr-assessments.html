@@ -17,9 +17,9 @@
   <main>
     <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
-        <h1>VR Cognitive Assessments</h1>
-        <p class="sig-subtitle">MIT License · OpenXR PC VR &amp; Standalone Android · Eye-Tracking &amp; Pupillometry</p>
-        <p class="sig-lead centered">
+        <h1 data-i18n="vr.hero.title">VR Cognitive Assessments</h1>
+        <p class="sig-subtitle" data-i18n="vr.hero.sub">MIT License · OpenXR PC VR &amp; Standalone Android · Eye-Tracking &amp; Pupillometry</p>
+        <p class="sig-lead centered" data-i18n="vr.hero.lead">
           Open-source immersive 3D neuropsychological batteries built in Unity for clinical and cognitive neuroscience research.
           Select an assessment suite or filter all 20 pre-compiled builds by your VR headset below.
         </p>
@@ -37,31 +37,31 @@
         <div class="sticky-toolbar" aria-label="Assessment suite and headset selector">
           <div class="suite-tab-grid" role="tablist" aria-label="Choose VR assessment suite" id="suite-tabs">
             <button type="button" class="suite-tab-btn active" role="tab" aria-selected="true" data-suite="all">
-              <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Overview</div>
-              <div style="font-weight:800; font-size:0.92rem;">All 3 Suites (20 Builds)</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Compare &amp; browse all tools</div>
+              <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;" data-i18n="vr.tab.all.top">Overview</div>
+              <div style="font-weight:800; font-size:0.92rem;" data-i18n="vr.tab.all.title">All 3 Suites (20 Builds)</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="vr.tab.all.sub">Compare &amp; browse all tools</div>
             </button>
             <button type="button" class="suite-tab-btn" role="tab" aria-selected="false" data-suite="corsi-vr">
               <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Suite 01 · v2.0.0</div>
               <div style="font-weight:800; font-size:0.92rem;">Corsi-VR (6 Builds)</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Visuospatial Working Memory</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="vr.tab.corsi.sub">Visuospatial Working Memory</div>
             </button>
             <button type="button" class="suite-tab-btn" role="tab" aria-selected="false" data-suite="dlrtt-vr">
               <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Suite 02 · v2.0.0</div>
               <div style="font-weight:800; font-size:0.92rem;">DLRTT-VR (6 Builds)</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Processing Speed &amp; Reaction Time</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="vr.tab.dlrtt.sub">Processing Speed &amp; Reaction Time</div>
             </button>
             <button type="button" class="suite-tab-btn" role="tab" aria-selected="false" data-suite="tmt-vr">
               <div style="font-size:0.72rem; font-weight:800; color:var(--brand-primary); text-transform:uppercase;">Suite 03 · v1.1.0</div>
               <div style="font-weight:800; font-size:0.92rem;">TMT-VR (8 Builds)</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Executive Task-Switching (EN/GR)</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="vr.tab.tmt.sub">Executive Task-Switching (EN/GR)</div>
             </button>
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:8px; border-top:1px solid var(--border);">
             <div class="filter-bar" id="hw-filters" aria-label="Filter VR builds by headset or platform">
-              <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-right:4px;">Filter Headset:</span>
-              <button type="button" class="filter-pill active" data-hw="all">All Builds</button>
+              <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-right:4px;" data-i18n="vr.filter.label">Filter Headset:</span>
+              <button type="button" class="filter-pill active" data-hw="all" data-i18n="vr.filter.all">All Builds</button>
               <button type="button" class="filter-pill" data-hw="quest">Meta Quest</button>
               <button type="button" class="filter-pill" data-hw="vive">HTC VIVE</button>
               <button type="button" class="filter-pill" data-hw="varjo">Varjo</button>
@@ -80,9 +80,64 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('vr');
+
+    const SUITE_I18N = {
+      'corsi-vr': {
+        title: {
+          en: 'Corsi Block Test in Virtual Reality (Corsi-VR)',
+          el: 'Δοκιμασία Κύβων Corsi στην Εικονική Πραγματικότητα (Corsi-VR)',
+          fr: 'Test des Blocs de Corsi en Réalité Virtuelle (Corsi-VR)'
+        },
+        summary: {
+          el: [
+            'Τρισδιάστατη εμβυθιστική νευροψυχολογική αξιολόγηση της οπτικοχωρικής βραχυπρόθεσμης και εργαζόμενης μνήμης. Προσαρμοσμένο από την κλασική δοκιμασία Corsi Block-Tapping, το Corsi-VR εφαρμόζει προσαρμοστική κλίμακα 27 επιπέδων μέσω εστίασης βλέμματος/κεφαλής (0.5 s), χειριστηρίων 6DoF ή απευθείας παρακολούθησης δακτύλων (hand-tracking).',
+            'Οι εκδόσεις με eye-tracking (Varjo Aero, HTC VIVE Pro Eye, HTC VIVE Focus Vision, Meta Quest Pro) καταγράφουν συνεχώς διανύσματα βλέμματος, διάρκειες προσήλωσης και διάμετρο κόρης (mm) για την αποτίμηση του γνωστικού φόρτου.'
+          ],
+          fr: [
+            'Évaluation neuropsychologique immersive 3D de la mémoire à court terme et de la mémoire de travail visuo-spatiales. Adapté du test classique de Corsi, Corsi-VR utilise une procédure adaptative à 27 niveaux par fixation oculaire/céphalique (0,5 s), pointeur 6DoF ou suivi des mains (hand-tracking).',
+            'Les versions dotées d’oculométrie (Varjo Aero, HTC VIVE Pro Eye, VIVE Focus Vision, Meta Quest Pro) enregistrent en continu les vecteurs du regard, les durées de fixation et le diamètre pupillaire binoculaire (mm).'
+          ]
+        }
+      },
+      'dlrtt-vr': {
+        title: {
+          en: 'Deary-Liewald Reaction Time Task in Virtual Reality (DLRTT-VR)',
+          el: 'Δοκιμασία Χρόνου Αντίδρασης Deary-Liewald σε VR (DLRTT-VR)',
+          fr: 'Tâche de Temps de Réaction de Deary-Liewald en VR (DLRTT-VR)'
+        },
+        summary: {
+          el: [
+            'Εμβυθιστική τρισδιάστατη προσαρμογή του παραδείγματος Deary-Liewald (2011) για την αξιολόγηση της ταχύτητας επεξεργασίας, του προσανατολισμού της προσοχής και του ψυχοκινητικού χρόνου αντίδρασης σε Απλό (SRT) και Τετραπλής Επιλογής (CRT) χρόνο αντίδρασης.',
+            'Συνδυάζει χωρική παρουσίαση στόχων με eye-tracking και χειριστήρια/hand-tracking ώστε να αποδομεί κάθε αντίδραση σε Χρόνο Προσανατολισμού Προσοχής (AOT), Χρόνο Κινητικής Εκτέλεσης (MET) και Συνολικό Χρόνο Αντίδρασης (TRT), μαζί με συνεχή κορομετρία (mm).'
+          ],
+          fr: [
+            'Adaptation immersive 3D du paradigme de Deary-Liewald (2011) évaluant la vitesse de traitement, l’orientation attentionnelle et le temps de réaction psychomoteur (temps de réaction simple SRT et à quatre choix CRT).',
+            'Combine la présentation spatiale 3D avec l’oculométrie et le suivi 6DoF afin de décomposer chaque réponse en Temps d’Orientation Attentionnelle (AOT), Temps d’Exécution Motrice (MET) et Temps de Réaction Total (TRT), avec pupillométrie continue (mm).'
+          ]
+        }
+      },
+      'tmt-vr': {
+        title: {
+          en: 'Trail Making Test in Virtual Reality (TMT-VR v1.1.0)',
+          el: 'Δοκιμασία Trail Making στην Εικονική Πραγματικότητα (TMT-VR v1.1.0)',
+          fr: 'Trail Making Test en Réalité Virtuelle (TMT-VR v1.1.0)'
+        },
+        summary: {
+          el: [
+            'Ανοικτή τρισδιάστατη νευροψυχολογική δοκιμασία οπτικής αναζήτησης, ταχύτητας επεξεργασίας, γνωστικής ευελιξίας και εκτελεστικής εναλλαγής έργου, αναπτυγμένη στο πλαίσιο του ευρωπαϊκού έργου Horizon Europe MSCA GERIATRIC (Grant No. 101149390). Περιλαμβάνει Μέρος Α (1–25) και Μέρος Β (1–A–2–B…13 Αγγλικά / 1–Α–2–Β…13 Ελληνικά) σε 25 τρισδιάστατους στόχους.',
+            'Διαθέτει διαδραστικό οδηγό εκμάθησης 8 στόχων, δοκιμαστική φάση 25 στόχων και κύρια αξιολόγηση 25 στόχων με αυτόματη εξαγωγή αρχείου CSV 26 μεταβλητών (χρόνοι ολοκλήρωσης, σφάλματα, B − A, B / A) σε λειτουργία Head-Gaze και Controller Ray-Casting.'
+          ],
+          fr: [
+            'Évaluation neuropsychologique 3D open-source de la recherche visuelle, de la vitesse de traitement et de la flexibilité exécutive développée dans le cadre du projet européen Horizon Europe MSCA GERIATRIC (Grant No. 101149390). Adapte la Partie A (1–25) et la Partie B (1–A–2–B…13 Anglais / 1–Α–2–Β…13 Grec) sur 25 cibles spatiales 3D.',
+            'Comprend un tutoriel interactif guidé (8 cibles), un essai d’entraînement (25 cibles) et le test enregistré exportant automatiquement un fichier CSV de 26 variables (temps, erreurs, B − A, B / A) en modes Head-Gaze et Controller Ray-Casting.'
+          ]
+        }
+      }
+    };
 
     let suites = [];
     let activeSuite = 'all';
@@ -101,12 +156,22 @@
     }
 
     function renderSuites() {
+      if (!suites.length) return;
+      const tr = PK_I18N.tr;
+      const lang = PK_I18N.getLang();
       const mount = document.getElementById('vr-suites-mount');
       const visibleSuites = activeSuite === 'all'
         ? suites
         : suites.filter((s) => s.id === activeSuite);
 
       const singleMode = visibleSuites.length === 1;
+
+      const thPlatform = tr({ en: 'Platform', el: 'Πλατφόρμα', fr: 'Plateforme' });
+      const thPkg = tr({ en: 'Package & Size', el: 'Αρχείο & Μέγεθος', fr: 'Paquet & Taille' });
+      const thHmd = tr({ en: 'Compatible VR Headsets', el: 'Συμβατές Συσκευές VR', fr: 'Casques VR Compatibles' });
+      const thCap = tr({ en: 'Interaction & Biometric Capabilities', el: 'Αλληλεπίδραση & Βιομετρικές Δυνατότητες', fr: 'Interaction & Capacités Biométriques' });
+      const thAct = tr({ en: 'Action', el: 'Λήψη', fr: 'Action' });
+      const dlLbl = tr({ en: '⬇ Download ↗', el: '⬇ Λήψη ↗', fr: '⬇ Télécharger ↗' });
 
       mount.innerHTML = visibleSuites.map((s) => {
         const filteredBuilds = s.builds.filter(matchesHardware);
@@ -117,8 +182,12 @@
           groupedStudies[st.group].push(st);
         });
 
+        const loc = SUITE_I18N[s.id] || {};
+        const dispTitle = loc.title ? tr(loc.title) : s.title;
+        const dispSummary = (lang !== 'en' && loc.summary && loc.summary[lang]) ? loc.summary[lang] : s.summary;
+
         return `
-          <article id="${s.id}" class="card" style="margin-bottom:26px; scroll-margin-top:210px;">
+          <article id="${s.id}" class="card" style="margin-bottom:26px; scroll-margin-top:230px;">
             <div class="suite-hero-split">
               <div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
@@ -127,35 +196,39 @@
                   <span class="pill">${PK.escapeHtml(s.license)}</span>
                   ${s.id === 'tmt-vr' ? `<span class="pill pill-violet">Zenodo: ${liveMeta.zenodoViews} views · ${liveMeta.zenodoDownloads} downloads</span>` : ''}
                 </div>
-                <h2 style="margin:0 0 10px; font-size:1.45rem;">${PK.escapeHtml(s.title)}</h2>
+                <h2 style="margin:0 0 10px; font-size:1.45rem;">${PK.escapeHtml(dispTitle)}</h2>
                 <div style="display:grid; gap:8px; margin-bottom:14px; color:var(--text-secondary); font-size:0.93rem;">
-                  ${s.summary.map((p) => `<p style="margin:0;">${PK.escapeHtml(p)}</p>`).join('')}
+                  ${dispSummary.map((p) => `<p style="margin:0;">${PK.escapeHtml(p)}</p>`).join('')}
                 </div>
                 <div class="btn-row">
-                  <a class="btn btn-primary" href="${PK.escapeHtml(s.drive_folder)}" target="_blank" rel="noopener">📂 All ${PK.escapeHtml(s.code)} Builds (Drive) ↗</a>
-                  <a class="btn btn-outline" href="${PK.escapeHtml(s.github_repo)}" target="_blank" rel="noopener">💻 GitHub Source (MIT) ↗</a>
-                  <a class="btn btn-outline" href="${PK.escapeHtml(s.github_release)}" target="_blank" rel="noopener">🏷 Release ${PK.escapeHtml(tagText)} ↗</a>
+                  <a class="btn btn-primary" href="${PK.escapeHtml(s.drive_folder)}" target="_blank" rel="noopener">📂 ${PK.escapeHtml(tr({ en: `All ${s.code} Builds (Drive) ↗`, el: `Φάκελος ${s.code} (Google Drive) ↗`, fr: `Dossier ${s.code} (Drive) ↗` }))}</a>
+                  <a class="btn btn-outline" href="${PK.escapeHtml(s.github_repo)}" target="_blank" rel="noopener">💻 GitHub (MIT) ↗</a>
+                  <a class="btn btn-outline" href="${PK.escapeHtml(s.github_release)}" target="_blank" rel="noopener">🏷 ${PK.escapeHtml(tagText)} ↗</a>
                   ${s.zenodo_url ? `<a class="btn btn-emerald" href="${PK.escapeHtml(s.zenodo_url)}" target="_blank" rel="noopener">🏛 Zenodo DOI ↗</a>` : ''}
                 </div>
               </div>
 
               <div>
-                <button type="button" class="video-thumb play-suite-video" data-yt="${s.youtube_id}" data-title="${PK.escapeHtml(s.title)} — Video Walkthrough">
-                  <img src="https://i.ytimg.com/vi/${s.youtube_id}/hqdefault.jpg" alt="${PK.escapeHtml(s.title)} video preview" loading="lazy">
+                <button type="button" class="video-thumb play-suite-video" data-yt="${s.youtube_id}" data-title="${PK.escapeHtml(dispTitle)}">
+                  <img src="https://i.ytimg.com/vi/${s.youtube_id}/hqdefault.jpg" alt="${PK.escapeHtml(dispTitle)} video preview" loading="lazy">
                   <span class="video-play-btn" aria-hidden="true">▶</span>
-                  <span class="video-label-chip">${s.id === 'tmt-vr' ? 'Watch TMT-VR Task A Demo' : 'Watch ' + PK.escapeHtml(s.code) + ' Demo'}</span>
+                  <span class="video-label-chip">${s.id === 'tmt-vr' ? 'TMT-VR Task A Demo' : PK.escapeHtml(s.code) + ' Demo'}</span>
                 </button>
                 ${s.id === 'tmt-vr' ? `
                   <div style="margin-top:8px; text-align:right;">
-                    <button type="button" class="btn btn-sm btn-outline play-suite-video" data-yt="immvIkOyVuA" data-title="TMT-VR Task B (1–A–2–B…13) Demo">▶ Also Watch TMT-VR Task B Demo</button>
+                    <button type="button" class="btn btn-sm btn-outline play-suite-video" data-yt="immvIkOyVuA" data-title="TMT-VR Task B (1–A–2–B…13) Demo">▶ TMT-VR Task B Demo</button>
                   </div>
                 ` : ''}
               </div>
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <h3 style="font-size:1.03rem; margin:0;">Pre-Compiled Hardware Builds (${filteredBuilds.length} of ${s.builds.length} matching filter)</h3>
-              ${hwFilter !== 'all' ? '<button type="button" class="btn btn-sm btn-outline reset-hw-btn">Show All Builds</button>' : ''}
+              <h3 style="font-size:1.03rem; margin:0;">${PK.escapeHtml(tr({
+                en: `Pre-Compiled Hardware Builds (${filteredBuilds.length} of ${s.builds.length} matching filter)`,
+                el: `Έτοιμες Εκδόσεις Εγκατάστασης (${filteredBuilds.length} από ${s.builds.length})`,
+                fr: `Versions Précompilées (${filteredBuilds.length} sur ${s.builds.length})`
+              }))}</h3>
+              ${hwFilter !== 'all' ? `<button type="button" class="btn btn-sm btn-outline reset-hw-btn">${PK.escapeHtml(tr({ en: 'Show All Builds', el: 'Εμφάνιση Όλων', fr: 'Afficher Tout' }))}</button>` : ''}
             </div>
 
             ${filteredBuilds.length ? `
@@ -163,11 +236,11 @@
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th>Platform</th>
-                      <th>Package &amp; Size</th>
-                      <th>Compatible VR Headsets</th>
-                      <th>Interaction &amp; Biometric Capabilities</th>
-                      <th>Action</th>
+                      <th>${PK.escapeHtml(thPlatform)}</th>
+                      <th>${PK.escapeHtml(thPkg)}</th>
+                      <th>${PK.escapeHtml(thHmd)}</th>
+                      <th>${PK.escapeHtml(thCap)}</th>
+                      <th>${PK.escapeHtml(thAct)}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -184,18 +257,22 @@
                         <td>${PK.escapeHtml(b.headsets)}</td>
                         <td>${PK.escapeHtml(b.capabilities)}</td>
                         <td style="white-space:nowrap;">
-                          <a class="btn btn-sm btn-primary" href="${PK.escapeHtml(b.url)}" target="_blank" rel="noopener">⬇ Download ↗</a>
+                          <a class="btn btn-sm btn-primary" href="${PK.escapeHtml(b.url)}" target="_blank" rel="noopener">${PK.escapeHtml(dlLbl)}</a>
                         </td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
-            ` : '<div style="padding:14px 16px; border-radius:10px; background:var(--bg-subtle); color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">No builds in this suite match the active headset filter — click <strong>All Builds</strong> above to view all packages.</div>'}
+            ` : '<div style="padding:14px 16px; border-radius:10px; background:var(--bg-subtle); color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">No builds match this headset filter.</div>'}
 
             <details class="ux-accordion" ${singleMode ? 'open' : ''}>
               <summary>
-                <span>📚 Validation &amp; Empirical Studies Using ${PK.escapeHtml(s.code)} (${s.studies.length} publications &amp; open datasets)</span>
+                <span>📚 ${PK.escapeHtml(tr({
+                  en: `Validation & Empirical Studies Using ${s.code} (${s.studies.length} publications & open datasets)`,
+                  el: `Μελέτες Στάθμισης & Εμπειρικές Έρευνες με το ${s.code} (${s.studies.length} δημοσιεύσεις & σύνολα δεδομένων)`,
+                  fr: `Études de Validation & Travaux Empiriques utilisant ${s.code} (${s.studies.length} publications & jeux de données)`
+                }))}</span>
               </summary>
               <div class="ux-accordion-body" style="display:grid; gap:14px;">
                 ${Object.entries(groupedStudies).map(([grp, items]) => `
@@ -233,6 +310,8 @@
         });
       });
     }
+
+    window.addEventListener('pk:langchange', renderSuites);
 
     function setSuiteTab(suiteId, updateHash) {
       const valid = ['all', 'corsi-vr', 'dlrtt-vr', 'tmt-vr'].includes(suiteId) ? suiteId : 'all';
@@ -277,11 +356,8 @@
 
       const applyHash = () => {
         const h = (window.location.hash || '').replace(/^#/, '');
-        if (['corsi-vr', 'dlrtt-vr', 'tmt-vr'].includes(h)) {
-          setSuiteTab(h, false);
-        } else {
-          setSuiteTab('all', false);
-        }
+        if (['corsi-vr', 'dlrtt-vr', 'tmt-vr'].includes(h)) setSuiteTab(h, false);
+        else setSuiteTab('all', false);
       };
       window.addEventListener('hashchange', applyHash);
       applyHash();

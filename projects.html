@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects &amp; Patents — Dr Panagiotis Kourtesis</title>
+  <title>Projects &amp; EU Grants — Dr Panagiotis Kourtesis</title>
   <meta name="description" content="European Horizon Europe, H2020, H.F.R.I., CHIST-ERA & ERASMUS+ research grants (GERIATRIC, META-TOO, REACT, GENESIS, TACTILITY, SPAUT, VRESS), VR-EAL PhD thesis, and interactive XR demo library.">
   <link rel="icon" type="image/png" href="assets/images/vitruvian-vr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,9 +18,9 @@
     <!-- Signature Hero with Vitruvian Man in VR Sketch Medallion -->
     <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
-        <h1>Projects, EU Grants &amp; XR Innovations</h1>
-        <p class="sig-subtitle">€909K+ Led as PI / Co-PI · €6.3M+ Total EU &amp; National Consortia · 13+ Interactive XR Prototypes</p>
-        <p class="sig-lead centered">
+        <h1 data-i18n="proj.hero.title">Projects, EU Grants &amp; XR Innovations</h1>
+        <p class="sig-subtitle" data-i18n="proj.hero.sub">€909K+ Led as PI / Co-PI · €6.3M+ Total EU &amp; National Consortia · 13+ Interactive XR Prototypes</p>
+        <p class="sig-lead centered" data-i18n="proj.hero.lead">
           Funded European and national research initiatives spanning Horizon Europe, Horizon 2020, H.F.R.I., CHIST-ERA, and ERASMUS+,
           alongside immersive XR cognitive assessment, haptics, passive BCI, and scientific visualization prototypes.
         </p>
@@ -37,23 +37,23 @@
         <div class="sticky-toolbar">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
             <div class="filter-bar" id="proj-filters">
-              <button type="button" class="filter-pill active" data-filter="all">All (21)</button>
-              <button type="button" class="filter-pill" data-filter="active">Active Grants (2024–2027)</button>
-              <button type="button" class="filter-pill" data-filter="completed">Completed Grants &amp; PhD</button>
-              <button type="button" class="filter-pill" data-filter="demos">13 XR Video Demos</button>
+              <button type="button" class="filter-pill active" data-filter="all" data-i18n="proj.filter.all">All (21)</button>
+              <button type="button" class="filter-pill" data-filter="active" data-i18n="proj.filter.active">Active Grants (2024–2027)</button>
+              <button type="button" class="filter-pill" data-filter="completed" data-i18n="proj.filter.completed">Completed Grants &amp; PhD</button>
+              <button type="button" class="filter-pill" data-filter="demos" data-i18n="proj.filter.demos">13 XR Video Demos</button>
             </div>
-            <input type="search" id="proj-search" class="input" placeholder="Filter by keyword (e.g. Horizon, haptics, autism, driving)..." style="min-width:260px; padding:8px 12px; font-size:0.85rem;">
+            <input type="search" id="proj-search" class="input" data-i18n-placeholder="proj.search.placeholder" placeholder="Filter by keyword (e.g. Horizon, haptics, autism, driving)..." style="min-width:260px; padding:8px 12px; font-size:0.85rem;">
           </div>
         </div>
 
         <div id="funded-section">
-          <h2 class="sig-section-title underlined">Funded Research Projects &amp; Doctoral Innovation</h2>
+          <h2 class="sig-section-title underlined" data-i18n="proj.funded.heading">Funded Research Projects &amp; Doctoral Innovation</h2>
           <div class="grid-2" id="funded-grid" style="margin-bottom:42px;"></div>
         </div>
 
         <div id="demos-section" style="scroll-margin-top:150px;">
-          <h2 class="sig-section-title underlined">Interactive XR Prototypes &amp; Video Demos</h2>
-          <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin:0 auto 20px;">
+          <h2 class="sig-section-title underlined" data-i18n="proj.demos.heading">Interactive XR Prototypes &amp; Video Demos</h2>
+          <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin:0 auto 20px;" data-i18n="proj.demos.sub">
             Click any prototype thumbnail to watch high-definition XR footage
           </p>
           <div class="grid-3" id="demos-grid"></div>
@@ -64,6 +64,7 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('projects');
@@ -71,7 +72,15 @@
     let projData = null;
     let activeFilter = 'all';
 
+    const PROJ_LABELS = {
+      active: { en: '● Active · ', el: '● Ενεργό · ', fr: '● Actif · ' },
+      role: { en: 'Role:', el: 'Ρόλος:', fr: 'Rôle :' },
+      watch: { en: 'Watch Demo', el: 'Προβολή Βίντεο', fr: 'Voir la Démo' }
+    };
+    const tr = (obj) => (window.PK_I18N ? window.PK_I18N.tr(obj) : obj.en);
+
     function renderProjects() {
+      if (!projData) return;
       const fundedSec = document.getElementById('funded-section');
       const demosSec = document.getElementById('demos-section');
       const fundedGrid = document.getElementById('funded-grid');
@@ -98,7 +107,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <span class="pill ${p.status === 'active' ? 'pill-emerald' : p.status === 'thesis' ? 'pill-violet' : 'pill-blue'}">
-                  ${p.status === 'active' ? '● Active · ' + p.dates : p.dates}
+                  ${p.status === 'active' ? PK.escapeHtml(tr(PROJ_LABELS.active)) + PK.escapeHtml(p.dates) : PK.escapeHtml(p.dates)}
                 </span>
                 <span class="pill pill-amber">${PK.escapeHtml(p.amount)}</span>
               </div>
@@ -108,7 +117,7 @@
             <div>
               <h3 style="margin:0 0 4px; font-size:1.25rem;">${PK.escapeHtml(p.acronym)}</h3>
               <div style="font-size:0.88rem; color:var(--brand-primary); font-weight:700; margin-bottom:4px;">${PK.escapeHtml(p.title)}</div>
-              <div style="font-size:0.82rem; color:var(--text-muted);">${PK.escapeHtml(p.programme)} · Role: <strong style="color:var(--text-secondary);">${PK.escapeHtml(p.role)}</strong></div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">${PK.escapeHtml(p.programme)} · ${PK.escapeHtml(tr(PROJ_LABELS.role))} <strong style="color:var(--text-secondary);">${PK.escapeHtml(p.role)}</strong></div>
             </div>
 
             <p style="margin:0; font-size:0.9rem; color:var(--text-secondary); flex:1;">${PK.escapeHtml(p.summary)}</p>
@@ -117,7 +126,7 @@
               <button type="button" class="video-thumb play-proj-vid" data-yt="${p.youtube_id}" data-title="${PK.escapeHtml(p.acronym)} Video Demo">
                 <img src="https://i.ytimg.com/vi/${p.youtube_id}/hqdefault.jpg" alt="${PK.escapeHtml(p.acronym)} video preview" loading="lazy">
                 <span class="video-play-btn" aria-hidden="true">▶</span>
-                <span class="video-label-chip">Watch ${PK.escapeHtml(p.acronym)} Demo</span>
+                <span class="video-label-chip">${PK.escapeHtml(tr(PROJ_LABELS.watch))} (${PK.escapeHtml(p.acronym)})</span>
               </button>
             ` : ''}
 
@@ -184,6 +193,7 @@
         renderProjects();
       });
       document.getElementById('proj-search').addEventListener('input', renderProjects);
+      window.addEventListener('pk:langchange', renderProjects);
       renderProjects();
     })();
   </script>

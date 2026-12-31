@@ -17,16 +17,16 @@
   <main>
     <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
-        <h1>Questionnaires — VRNQ, GSQ &amp; CSQ-VR</h1>
-        <p class="sig-subtitle">Validated Psychometric Instruments · Free for Academic &amp; Clinical Research</p>
-        <p class="sig-lead centered">
+        <h1 data-i18n="q.hero.title">Questionnaires — VRNQ, GSQ &amp; CSQ-VR</h1>
+        <p class="sig-subtitle" data-i18n="q.hero.sub">Validated Psychometric Instruments · Free for Academic &amp; Clinical Research</p>
+        <p class="sig-lead centered" data-i18n="q.hero.lead">
           Standardized, open-science questionnaires developed for immersive Virtual Reality software evaluation,
           cybersickness assessment, and multi-genre video gaming proficiency. Select an instrument below to inspect
           subscales, validated cut-offs, live citations, and direct language downloads.
         </p>
         <div class="btn-row" style="justify-content:center; margin-top:16px;">
-          <span class="pill pill-blue"><strong>3</strong> Validated Instruments</span>
-          <span class="pill pill-emerald"><strong>18</strong> Downloadable Language Editions</span>
+          <span class="pill pill-blue" id="q-pill-inst"><strong>3</strong> Validated Instruments</span>
+          <span class="pill pill-emerald" id="q-pill-langs"><strong>18</strong> Downloadable Language Editions</span>
           <span class="pill pill-amber" id="q-total-cites">705+ Combined Citations</span>
         </div>
       </div>
@@ -40,8 +40,8 @@
               <span class="sel-code">VRNQ</span>
               <span class="pill pill-amber" id="tab-cite-vrnq">350 cites</span>
             </div>
-            <div style="font-weight:700; margin-bottom:4px;">Virtual Reality Neuroscience Questionnaire</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">2019 · 20 items · 4 domains · 6 languages ready</div>
+            <div style="font-weight:700; margin-bottom:4px;" id="tab-title-vrnq">Virtual Reality Neuroscience Questionnaire</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);" id="tab-meta-vrnq">2019 · 20 items · 4 domains · 6 languages ready</div>
           </button>
 
           <button type="button" class="selector-card" role="tab" aria-selected="false" data-id="csqvr">
@@ -49,8 +49,8 @@
               <span class="sel-code">CSQ-VR</span>
               <span class="pill pill-amber" id="tab-cite-csqvr">316 cites</span>
             </div>
-            <div style="font-weight:700; margin-bottom:4px;">Cybersickness in Virtual Reality Questionnaire</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">2023 · 6 items · 3 domains · 7 languages ready</div>
+            <div style="font-weight:700; margin-bottom:4px;" id="tab-title-csqvr">Cybersickness in Virtual Reality Questionnaire</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);" id="tab-meta-csqvr">2023 · 6 items · 3 domains · 7 languages ready</div>
           </button>
 
           <button type="button" class="selector-card" role="tab" aria-selected="false" data-id="gsq">
@@ -58,49 +58,19 @@
               <span class="sel-code">GSQ</span>
               <span class="pill pill-amber" id="tab-cite-gsq">39 cites</span>
             </div>
-            <div style="font-weight:700; margin-bottom:4px;">Gaming Skills Questionnaire</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">2023/2024 · 12 items · 6 genres · 5 languages ready</div>
+            <div style="font-weight:700; margin-bottom:4px;" id="tab-title-gsq">Gaming Skills Questionnaire</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);" id="tab-meta-gsq">2023/2024 · 12 items · 6 genres · 5 languages ready</div>
           </button>
         </nav>
 
         <div id="detail-panel" class="card" role="tabpanel" aria-live="polite" style="margin-bottom:22px; scroll-margin-top:90px;"></div>
 
         <section class="card" aria-label="Quick comparison of all three questionnaires">
-          <h2 style="font-size:1.1rem; margin:0 0 12px;">At-a-Glance Comparison (Click any row to switch &amp; download)</h2>
+          <h2 style="font-size:1.1rem; margin:0 0 12px;" data-i18n="q.compare.heading">At-a-Glance Comparison (Click any row to switch &amp; download)</h2>
           <div class="table-wrap">
             <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Instrument</th>
-                  <th>Primary Construct</th>
-                  <th>Items &amp; Scale</th>
-                  <th>Score Range</th>
-                  <th>Ready Languages</th>
-                </tr>
-              </thead>
-              <tbody id="compare-body">
-                <tr data-id="vrnq" style="cursor:pointer;">
-                  <td><strong>VRNQ</strong></td>
-                  <td>VR software quality &amp; VRISE safety thresholds</td>
-                  <td>20 items (1–7 Likert)</td>
-                  <td>20–140 (4 domains: 5–35)</td>
-                  <td>6 ready (+ 7 confirmed)</td>
-                </tr>
-                <tr data-id="csqvr" style="cursor:pointer;">
-                  <td><strong>CSQ-VR</strong></td>
-                  <td>Rapid cybersickness (VRISE) severity</td>
-                  <td>6 items (1–7 Likert)</td>
-                  <td>6–42 (3 domains: 2–14)</td>
-                  <td>7 ready (+ 9 confirmed)</td>
-                </tr>
-                <tr data-id="gsq" style="cursor:pointer;">
-                  <td><strong>GSQ</strong></td>
-                  <td>Multi-genre video gaming frequency &amp; skill</td>
-                  <td>12 items (1–6 Likert)</td>
-                  <td>12–72 (6 genres: 2–12)</td>
-                  <td>5 ready (+ 1 confirmed)</td>
-                </tr>
-              </tbody>
+              <thead id="compare-head"></thead>
+              <tbody id="compare-body"></tbody>
             </table>
           </div>
         </section>
@@ -110,20 +80,152 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('questionnaires');
 
     let INSTRUMENTS = {};
     let KEY_CITES = { vrnq: 350, csqvr: 316, gsq: 39 };
+    let ACTIVE_ID = 'vrnq';
     const ORDER = ['vrnq', 'csqvr', 'gsq'];
+
+    const Q_I18N = {
+      pills: {
+        inst: { en: '<strong>3</strong> Validated Instruments', el: '<strong>3</strong> Σταθμισμένα Εργαλεία', fr: '<strong>3</strong> Instruments Validés' },
+        langs: { en: '<strong>18</strong> Downloadable Language Editions', el: '<strong>18</strong> Διαθέσιμες Γλωσσικές Εκδόσεις', fr: '<strong>18</strong> Versions Linguistiques Téléchargeables' },
+        combined: { en: 'Combined Citations', el: 'Συνολικές Αναφορές', fr: 'Citations Cumulées' },
+        citesShort: { en: 'cites', el: 'αναφορές', fr: 'citations' },
+        scholarCites: { en: 'Scholar Citations', el: 'Αναφορές Scholar', fr: 'Citations Scholar' }
+      },
+      tabs: {
+        vrnq: {
+          title: { en: 'Virtual Reality Neuroscience Questionnaire', el: 'Ερωτηματολόγιο Νευροεπιστήμης Εικονικής Πραγματικότητας (VRNQ)', fr: 'Virtual Reality Neuroscience Questionnaire (VRNQ)' },
+          meta: { en: '2019 · 20 items · 4 domains · 6 languages ready', el: '2019 · 20 λήμματα · 4 τομείς · 6 έτοιμες γλώσσες', fr: '2019 · 20 items · 4 domaines · 6 langues prêtes' },
+          sub: { en: 'VR Software Quality, Immersion & VRISE Safety Cut-Offs (2019)', el: 'Ποιότητα Λογισμικού VR, Εμβύθιση & Όρια Ασφαλείας VRISE (2019)', fr: 'Qualité Logicielle VR, Immersion & Seuils de Sécurité VRISE (2019)' },
+          desc: {
+            en: 'A 20-item psychometric tool (1–7 Likert) measuring User Experience, Game Mechanics, In-Game Assistance, and VR-Induced Symptoms & Effects (VRISE) with parsimonious minimum and parsimonious cut-off thresholds to safeguard experimental validity in cognitive neuroscience.',
+            el: 'Ψυχομετρικό εργαλείο 20 λημμάτων (κλίμακα Likert 1–7) που αξιολογεί την Εμπειρία Χρήστη, τους Μηχανισμούς Παιχνιδιού, την Καθοδήγηση εντός VR και τα Συμπτώματα Κυβερνοναυτίας (VRISE) με επικυρωμένα όρια ασφαλείας (cut-offs) για νευροεπιστημονικές μελέτες.',
+            fr: 'Outil psychométrique en 20 items (Likert 1–7) évaluant l’Expérience Utilisateur, les Mécaniques, l’Assistance intégrée et les Symptômes Induits par la VR (VRISE), doté de seuils cliniques validés pour garantir la validité expérimentale en neurosciences.'
+          }
+        },
+        csqvr: {
+          title: { en: 'Cybersickness in Virtual Reality Questionnaire', el: 'Ερωτηματολόγιο Κυβερνοναυτίας στην Εικονική Πραγματικότητα (CSQ-VR)', fr: 'Cybersickness in Virtual Reality Questionnaire (CSQ-VR)' },
+          meta: { en: '2023 · 6 items · 3 domains · 7 languages ready', el: '2023 · 6 λήμματα · 3 τομείς · 7 έτοιμες γλώσσες', fr: '2023 · 6 items · 3 domaines · 7 langues prêtes' },
+          sub: { en: 'Rapid 6-Item Cybersickness Assessment with Pupil-Size Convergent Validity (2023)', el: 'Σύντομη Κλίμακα 6 Λημμάτων για την Κυβερνοναυτία με Βιομετρική Εγκυρότητα (2023)', fr: 'Évaluation Rapide en 6 Items du Cybermalaise avec Validité Pupillométrique (2023)' },
+          desc: {
+            en: 'A concise 6-item questionnaire (1–7 Likert) capturing Nausea, Vestibular, and Oculomotor cybersickness symptoms in under 60 seconds — suitable for both paper/screen and in-headset VR administration, demonstrating superior structural validity over the SSQ and VRSQ.',
+            el: 'Σύντομο ερωτηματολόγιο 6 λημμάτων (Likert 1–7) που μετρά συμπτώματα Ναυτίας, Αιθουσαίας και Οφθαλμοκινητικής δυσφορίας σε λιγότερο από 60 δευτερόλεπτα — κατάλληλο και για χορήγηση εντός κάσκας VR, με ανώτερη δομική εγκυρότητα έναντι των SSQ και VRSQ.',
+            fr: 'Questionnaire concis en 6 items (Likert 1–7) mesurant les symptômes Nauséeux, Vestibulaires et Oculomoteurs en moins de 60 secondes — administrable sur écran ou directement dans le casque VR, surpassant le SSQ et le VRSQ.'
+          }
+        },
+        gsq: {
+          title: { en: 'Gaming Skills Questionnaire', el: 'Ερωτηματολόγιο Δεξιοτήτων Βιντεοπαιχνιδιών (GSQ)', fr: 'Gaming Skills Questionnaire (GSQ)' },
+          meta: { en: '2023/2024 · 12 items · 6 genres · 5 languages ready', el: '2023/2024 · 12 λήμματα · 6 κατηγορίες · 5 έτοιμες γλώσσες', fr: '2023/2024 · 12 items · 6 genres · 5 langues prêtes' },
+          sub: { en: 'Multi-Genre Video Gaming Frequency & Skill Assessment (2023 / 2024)', el: 'Αξιολόγηση Συχνότητας & Επίδοσης σε 6 Είδη Βιντεοπαιχνιδιών (2023 / 2024)', fr: 'Évaluation Multi-Genre de la Fréquence et Expertise Vidéoludique (2023 / 2024)' },
+          desc: {
+            en: 'A 12-item instrument (1–6 Likert) quantifying gaming frequency and expertise across Sports, First-Person Shooter (FPS), Role-Playing (RPG), Action-Adventure, Strategy, and Puzzle games to control for prior 3D navigation and gaming skill in VR/HCI experiments.',
+            el: 'Ψυχομετρικό εργαλείο 12 λημμάτων (Likert 1–6) που ποσοτικοποιεί τη συχνότητα και το επίπεδο δεξιότητας σε 6 είδη παιχνιδιών (Sports, FPS, RPG, Action-Adventure, Strategy, Puzzle), επιτρέποντας τον έλεγχο της προηγούμενης εμπειρίας gaming σε πειράματα VR/HCI.',
+            fr: 'Instrument en 12 items (Likert 1–6) quantifiant la pratique et le niveau de maîtrise sur 6 genres vidéoludiques (Sport, FPS, RPG, Action-Aventure, Stratégie, Puzzle) afin de contrôler l’expertise gaming dans les études VR/IHM.'
+          }
+        }
+      },
+      ui: {
+        dlEng: { en: '⬇ Download English', el: '⬇ Λήψη Αγγλικής Έκδοσης', fr: '⬇ Télécharger Version Anglaise' },
+        paper: { en: '📄 Read Validation Paper (DOI) ↗', el: '📄 Άρθρο Στάθμισης (DOI) ↗', fr: '📄 Article de Validation (DOI) ↗' },
+        folders: { en: '📂 All Folders (Drive) ↗', el: '📂 Όλοι οι Φάκελοι (Drive) ↗', fr: '📂 Tous les Dossiers (Drive) ↗' },
+        contribute: { en: '✉ Contribute / Request Translation', el: '✉ Συνεισφορά / Αίτημα Μετάφρασης', fr: '✉ Contribuer / Demander une Traduction' },
+        subscales: { en: 'Subscales & Scoring Guide', el: 'Υποκλίμακες & Οδηγός Βαθμολόγησης', fr: 'Sous-échelles & Guide de Cotation' },
+        dlLang: { en: 'Download by Language', el: 'Λήψη ανά Γλώσσα', fr: 'Téléchargement par Langue' },
+        ready: { en: 'Ready to Download', el: 'Διαθέσιμο για Λήψη', fr: 'Prêt à Télécharger' },
+        requested: { en: 'Published / Awaiting Copy', el: 'Δημοσιευμένο / Αναμονή Αρχείου', fr: 'Publié / Copie en Attente' },
+        progress: { en: 'In Validation', el: 'Υπό Στάθμιση', fr: 'En Cours de Validation' },
+        availNow: { en: 'Available Now — Direct Google Drive Links', el: 'Άμεσα Διαθέσιμα — Σύνδεσμοι Google Drive', fr: 'Disponibles Immédiatement — Liens Google Drive' },
+        comingSoon: { en: 'Confirmed Translations — Coming Soon', el: 'Επιβεβαιωμένες Μεταφράσεις — Προσεχώς', fr: 'Traductions Confirmées — Prochainement' },
+        planNote: {
+          en: 'Planning a new cultural adaptation or validation? Click <strong>Contribute / Request Translation</strong> above.',
+          el: 'Σχεδιάζετε νέα πολιτισμική προσαρμογή ή στάθμιση; Πατήστε <strong>Συνεισφορά / Αίτημα Μετάφρασης</strong> παραπάνω.',
+          fr: 'Vous préparez une nouvelle adaptation culturelle ? Cliquez sur <strong>Contribuer / Demander une Traduction</strong> ci-dessus.'
+        },
+        apaHeading: { en: 'Primary Citation (APA 7th)', el: 'Κύρια Βιβλιογραφική Αναφορά (APA 7th)', fr: 'Référence Principale (APA 7e)' },
+        copyApa: { en: 'Copy APA Citation', el: 'Αντιγραφή APA', fr: 'Copier Citation APA' }
+      },
+      tableHead: {
+        en: ['Instrument', 'Primary Construct', 'Items & Scale', 'Score Range', 'Ready Languages'],
+        el: ['Εργαλείο', 'Κύρια Μεταβλητή', 'Λήμματα & Κλίμακα', 'Εύρος Βαθμολογίας', 'Διαθέσιμες Γλώσσες'],
+        fr: ['Instrument', 'Construit Évalué', 'Items & Échelle', 'Étendue du Score', 'Langues Prêtes']
+      },
+      tableRows: [
+        {
+          id: 'vrnq',
+          code: 'VRNQ',
+          construct: { en: 'VR software quality & VRISE safety thresholds', el: 'Ποιότητα λογισμικού VR & όρια ασφαλείας VRISE', fr: 'Qualité logicielle VR & seuils de sécurité VRISE' },
+          items: { en: '20 items (1–7 Likert)', el: '20 λήμματα (1–7 Likert)', fr: '20 items (Likert 1–7)' },
+          range: { en: '20–140 (4 domains: 5–35)', el: '20–140 (4 τομείς: 5–35)', fr: '20–140 (4 domaines : 5–35)' },
+          langs: { en: '6 ready (+ 7 confirmed)', el: '6 έτοιμες (+ 7 επιβεβαιωμένες)', fr: '6 prêtes (+ 7 confirmées)' }
+        },
+        {
+          id: 'csqvr',
+          code: 'CSQ-VR',
+          construct: { en: 'Rapid cybersickness (VRISE) severity', el: 'Ταχεία μέτρηση βαρύτητας κυβερνοναυτίας (VRISE)', fr: 'Sévérité rapide du cybermalaise (VRISE)' },
+          items: { en: '6 items (1–7 Likert)', el: '6 λήμματα (1–7 Likert)', fr: '6 items (Likert 1–7)' },
+          range: { en: '6–42 (3 domains: 2–14)', el: '6–42 (3 τομείς: 2–14)', fr: '6–42 (3 domaines : 2–14)' },
+          langs: { en: '7 ready (+ 9 confirmed)', el: '7 έτοιμες (+ 9 επιβεβαιωμένες)', fr: '7 prêtes (+ 9 confirmées)' }
+        },
+        {
+          id: 'gsq',
+          code: 'GSQ',
+          construct: { en: 'Multi-genre video gaming frequency & skill', el: 'Συχνότητα & δεξιότητα σε 6 είδη βιντεοπαιχνιδιών', fr: 'Fréquence & expertise vidéoludique sur 6 genres' },
+          items: { en: '12 items (1–6 Likert)', el: '12 λήμματα (1–6 Likert)', fr: '12 items (Likert 1–6)' },
+          range: { en: '12–72 (6 genres: 2–12)', el: '12–72 (6 είδη: 2–12)', fr: '12–72 (6 genres : 2–12)' },
+          langs: { en: '5 ready (+ 1 confirmed)', el: '5 έτοιμες (+ 1 επιβεβαιωμένη)', fr: '5 prêtes (+ 1 confirmée)' }
+        }
+      ]
+    };
+
+    const tr = (obj) => (window.PK_I18N ? window.PK_I18N.tr(obj) : obj.en);
+    const curLang = () => (window.PK_I18N ? window.PK_I18N.getLang() : 'en');
+
+    function renderStaticChrome() {
+      document.getElementById('q-pill-inst').innerHTML = tr(Q_I18N.pills.inst);
+      document.getElementById('q-pill-langs').innerHTML = tr(Q_I18N.pills.langs);
+      const total = KEY_CITES.vrnq + KEY_CITES.csqvr + KEY_CITES.gsq;
+      document.getElementById('q-total-cites').textContent = `${total.toLocaleString()}+ ${tr(Q_I18N.pills.combined)}`;
+
+      ORDER.forEach((id) => {
+        document.getElementById(`tab-cite-${id}`).textContent = `${KEY_CITES[id]} ${tr(Q_I18N.pills.citesShort)}`;
+        document.getElementById(`tab-title-${id}`).textContent = tr(Q_I18N.tabs[id].title);
+        document.getElementById(`tab-meta-${id}`).textContent = tr(Q_I18N.tabs[id].meta);
+      });
+
+      const heads = Q_I18N.tableHead[curLang()] || Q_I18N.tableHead.en;
+      document.getElementById('compare-head').innerHTML = `<tr>${heads.map((h) => `<th>${PK.escapeHtml(h)}</th>`).join('')}</tr>`;
+      document.getElementById('compare-body').innerHTML = Q_I18N.tableRows.map((r) => `
+        <tr data-id="${r.id}" style="cursor:pointer;">
+          <td><strong>${PK.escapeHtml(r.code)}</strong></td>
+          <td>${PK.escapeHtml(tr(r.construct))}</td>
+          <td>${PK.escapeHtml(tr(r.items))}</td>
+          <td>${PK.escapeHtml(tr(r.range))}</td>
+          <td>${PK.escapeHtml(tr(r.langs))}</td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('#compare-body tr').forEach((row) => {
+        row.addEventListener('click', () => {
+          renderInstrument(row.dataset.id, true);
+          document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
 
     function renderInstrument(id, updateHash) {
       const validId = INSTRUMENTS[id] ? id : 'vrnq';
+      ACTIVE_ID = validId;
       const item = INSTRUMENTS[validId];
       if (!item) return;
       const cites = KEY_CITES[item.citations_key] || 0;
       const panel = document.getElementById('detail-panel');
+      const locTab = Q_I18N.tabs[validId];
 
       if (updateHash) {
         history.replaceState(null, '', `#${validId}`);
@@ -138,24 +240,24 @@
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
           <div>
-            <h2 style="margin:0 0 4px; font-size:1.45rem;">${PK.escapeHtml(item.title)}</h2>
-            <div style="font-size:0.92rem; color:var(--brand-primary); font-weight:700;">${PK.escapeHtml(item.subtitle)}</div>
+            <h2 style="margin:0 0 4px; font-size:1.45rem;">${PK.escapeHtml(locTab ? tr(locTab.title) : item.title)}</h2>
+            <div style="font-size:0.92rem; color:var(--brand-primary); font-weight:700;">${PK.escapeHtml(locTab ? tr(locTab.sub) : item.subtitle)}</div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <span class="pill pill-amber">${cites} Scholar Citations</span>
+            <span class="pill pill-amber">${cites} ${PK.escapeHtml(tr(Q_I18N.pills.scholarCites))}</span>
             ${item.badges.map((b) => `<span class="pill">${PK.escapeHtml(b)}</span>`).join('')}
           </div>
         </div>
 
         <div class="btn-row" style="margin-bottom:18px;">
-          <a class="btn btn-emerald" href="${PK.escapeHtml(item.englishUrl)}" target="_blank" rel="noopener">⬇ Download English ${PK.escapeHtml(item.code)} ↗</a>
-          <a class="btn btn-primary" href="${PK.escapeHtml(item.doiUrl)}" target="_blank" rel="noopener">📄 Read Validation Paper (DOI) ↗</a>
+          <a class="btn btn-emerald" href="${PK.escapeHtml(item.englishUrl)}" target="_blank" rel="noopener">${PK.escapeHtml(tr(Q_I18N.ui.dlEng))} (${PK.escapeHtml(item.code)}) ↗</a>
+          <a class="btn btn-primary" href="${PK.escapeHtml(item.doiUrl)}" target="_blank" rel="noopener">${PK.escapeHtml(tr(Q_I18N.ui.paper))}</a>
           ${item.secondaryUrl ? `<a class="btn btn-outline" href="${PK.escapeHtml(item.secondaryUrl)}" target="_blank" rel="noopener">${PK.escapeHtml(item.secondaryLabel)} ↗</a>` : ''}
-          <a class="btn btn-outline" href="${PK.escapeHtml(item.repoUrl)}" target="_blank" rel="noopener">📂 All ${PK.escapeHtml(item.code)} Folders (Drive) ↗</a>
-          <a class="btn btn-outline" href="${mailto}">✉ Contribute / Request Translation</a>
+          <a class="btn btn-outline" href="${PK.escapeHtml(item.repoUrl)}" target="_blank" rel="noopener">${PK.escapeHtml(tr(Q_I18N.ui.folders))}</a>
+          <a class="btn btn-outline" href="${mailto}">${PK.escapeHtml(tr(Q_I18N.ui.contribute))}</a>
         </div>
 
-        <p style="color:var(--text-secondary); margin:0 0 16px;">${PK.escapeHtml(item.description)}</p>
+        <p style="color:var(--text-secondary); margin:0 0 16px;">${PK.escapeHtml(locTab ? tr(locTab.desc) : item.description)}</p>
 
         ${item.vrCallout ? `
           <div style="padding:13px 16px; border-radius:12px; border:1px solid rgba(0, 71, 171, 0.28); background:rgba(0, 71, 171, 0.06); margin-bottom:18px; font-size:0.9rem; color:var(--text-secondary);">
@@ -165,7 +267,7 @@
 
         <div class="grid-2" style="margin-bottom:20px;">
           <div style="padding:18px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
-            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--brand-primary); margin:0 0 12px;">Subscales &amp; Scoring Guide</h3>
+            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--brand-primary); margin:0 0 12px;">${PK.escapeHtml(tr(Q_I18N.ui.subscales))}</h3>
             <div style="display:grid; gap:10px; margin-bottom:14px;">
               ${item.subscales.map((s) => `
                 <div style="padding-bottom:8px; border-bottom:1px solid var(--border);">
@@ -183,15 +285,15 @@
           </div>
 
           <div style="padding:18px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
-            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--brand-primary); margin:0 0 10px;">Download by Language</h3>
+            <h3 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--brand-primary); margin:0 0 10px;">${PK.escapeHtml(tr(Q_I18N.ui.dlLang))}</h3>
             <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.76rem; color:var(--text-muted); margin-bottom:14px;">
-              <span><span class="dot dot-ready"></span> Ready to Download</span>
-              <span><span class="dot dot-requested"></span> Published / Awaiting Copy</span>
-              <span><span class="dot dot-progress"></span> In Validation</span>
+              <span><span class="dot dot-ready"></span> ${PK.escapeHtml(tr(Q_I18N.ui.ready))}</span>
+              <span><span class="dot dot-requested"></span> ${PK.escapeHtml(tr(Q_I18N.ui.requested))}</span>
+              <span><span class="dot dot-progress"></span> ${PK.escapeHtml(tr(Q_I18N.ui.progress))}</span>
             </div>
 
             <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px;">
-              Available Now — Direct Google Drive Links (${item.availableLanguages.length})
+              ${PK.escapeHtml(tr(Q_I18N.ui.availNow))} (${item.availableLanguages.length})
             </div>
             <div class="lang-pills" style="margin-bottom:16px;">
               ${item.availableLanguages.map((l) => `
@@ -203,7 +305,7 @@
 
             ${item.pendingLanguages.length ? `
               <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px;">
-                Confirmed Translations — Coming Soon (${item.pendingLanguages.length})
+                ${PK.escapeHtml(tr(Q_I18N.ui.comingSoon))} (${item.pendingLanguages.length})
               </div>
               <div class="lang-pills" style="margin-bottom:14px;">
                 ${item.pendingLanguages.map((l) => `
@@ -215,15 +317,15 @@
             ` : ''}
 
             <div style="font-size:0.82rem; color:var(--text-muted); padding-top:10px; border-top:1px dashed var(--border);">
-              Planning a new cultural adaptation or validation? Click <strong>Contribute / Request Translation</strong> above.
+              ${tr(Q_I18N.ui.planNote)}
             </div>
           </div>
         </div>
 
         <div style="padding:14px 16px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
-            <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-primary);">Primary Citation (APA 7th)</span>
-            <button type="button" class="btn btn-sm btn-outline" id="q-copy-apa">Copy APA Citation</button>
+            <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-primary);">${PK.escapeHtml(tr(Q_I18N.ui.apaHeading))}</span>
+            <button type="button" class="btn btn-sm btn-outline" id="q-copy-apa">${PK.escapeHtml(tr(Q_I18N.ui.copyApa))}</button>
           </div>
           <div style="font-size:0.88rem; color:var(--text-secondary);">${PK.escapeHtml(item.citation)}</div>
           ${item.secondaryCitation ? `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">${PK.escapeHtml(item.secondaryCitation)}</div>` : ''}
@@ -254,10 +356,7 @@
       INSTRUMENTS = software.questionnaires;
       KEY_CITES = metrics.key_paper_citations || KEY_CITES;
 
-      document.getElementById('tab-cite-vrnq').textContent = `${KEY_CITES.vrnq} cites`;
-      document.getElementById('tab-cite-csqvr').textContent = `${KEY_CITES.csqvr} cites`;
-      document.getElementById('tab-cite-gsq').textContent = `${KEY_CITES.gsq} cites`;
-      document.getElementById('q-total-cites').textContent = `${(KEY_CITES.vrnq + KEY_CITES.csqvr + KEY_CITES.gsq).toLocaleString()}+ Combined Citations`;
+      renderStaticChrome();
 
       document.querySelectorAll('#q-tabs .selector-card').forEach((card) => {
         card.addEventListener('click', () => renderInstrument(card.dataset.id, true));
@@ -273,18 +372,15 @@
         });
       });
 
-      document.querySelectorAll('#compare-body tr').forEach((row) => {
-        row.addEventListener('click', () => {
-          renderInstrument(row.dataset.id, true);
-          document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
-
       const applyHash = () => {
         const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
         renderInstrument(INSTRUMENTS[h] ? h : 'vrnq', false);
       };
       window.addEventListener('hashchange', applyHash);
+      window.addEventListener('pk:langchange', () => {
+        renderStaticChrome();
+        renderInstrument(ACTIVE_ID, false);
+      });
       applyHash();
     })();
   </script>

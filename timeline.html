@@ -17,9 +17,9 @@
   <main>
     <section class="sig-hero" style="padding:36px 0 24px;">
       <div class="container">
-        <h1>Interactive Career, Grant &amp; XR Timeline</h1>
-        <p class="sig-subtitle">2006 – 2027+ · Greece · United Kingdom · France · Italy</p>
-        <p class="sig-lead centered">
+        <h1 data-i18n="tl.hero.title">Interactive Career, Grant &amp; XR Timeline</h1>
+        <p class="sig-subtitle" data-i18n="tl.hero.sub">2006 – 2027+ · Greece · United Kingdom · France · Italy</p>
+        <p class="sig-lead centered" data-i18n="tl.hero.lead">
           Filter academic appointments, clinical foundations, €909K+ PI/Co-PI grants (€6.3M+ total EU &amp; national budgets),
           dual doctoral training, Top 2% &amp; Top 1000 Scholar recognitions, and open-source VR tools across two decades.
         </p>
@@ -32,8 +32,8 @@
         <div class="gantt-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
             <div>
-              <h2 style="margin:0; font-size:1.12rem;">Multi-Track Horizon Overview (2006 – 2027)</h2>
-              <span style="font-size:0.82rem; color:var(--text-muted);">Click any programme bar below to jump directly to its milestone details</span>
+              <h2 style="margin:0; font-size:1.12rem;" data-i18n="tl.gantt.heading">Multi-Track Horizon Overview (2006 – 2027)</h2>
+              <span style="font-size:0.82rem; color:var(--text-muted);" data-i18n="tl.gantt.sub">Click any programme bar below to jump directly to its milestone details</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;" id="track-legend"></div>
           </div>
@@ -46,14 +46,14 @@
             <div class="filter-bar" id="track-filters" aria-label="Filter timeline by category"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <select class="select" id="country-filter" aria-label="Filter by country">
-                <option value="all">All Countries</option>
-                <option value="Greece">🇬🇷 Greece</option>
-                <option value="UK">🇬🇧 United Kingdom (&amp; Italy PhD)</option>
-                <option value="France">🇫🇷 France</option>
+                <option value="all" id="opt-c-all">All Countries</option>
+                <option value="Greece" id="opt-c-gr">🇬🇷 Greece</option>
+                <option value="UK" id="opt-c-uk">🇬🇧 United Kingdom (&amp; Italy PhD)</option>
+                <option value="France" id="opt-c-fr">🇫🇷 France</option>
               </select>
               <select class="select" id="order-filter" aria-label="Sort order">
-                <option value="desc">Newest First (2026 → 2006)</option>
-                <option value="asc">Chronological (2006 → 2026)</option>
+                <option value="desc" id="opt-o-desc">Newest First (2026 → 2006)</option>
+                <option value="asc" id="opt-o-asc">Chronological (2006 → 2026)</option>
               </select>
             </div>
           </div>
@@ -67,28 +67,83 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
     PK.initShell('timeline');
 
-    const COUNTRY_FLAGS = {
-      Greece: '🇬🇷 Greece',
-      UK: '🇬🇧 United Kingdom',
-      France: '🇫🇷 France',
-      Italy: '🇮🇹 Italy'
+    const TL_I18N = {
+      tracks: {
+        academic: { en: 'Academic & Clinical Roles', el: 'Ακαδημαϊκοί & Κλινικοί Ρόλοι', fr: 'Postes Académiques & Cliniques' },
+        grants: { en: 'EU & National Grants', el: 'Ευρωπαϊκά & Εθνικά Έργα', fr: 'Financements UE & Nationaux' },
+        tools: { en: 'Open-Source Tools & Scales', el: 'Ανοικτά Εργαλεία VR & Κλίμακες', fr: 'Outils VR & Échelles Open-Source' },
+        education: { en: 'Education & Qualifications', el: 'Εκπαίδευση & Πιστοποιήσεις', fr: 'Formation & Qualifications' },
+        awards: { en: 'Awards, Editorial & Service', el: 'Διακρίσεις & Συντακτικό Έργο', fr: 'Distinctions & Rôles Éditoriaux' }
+      },
+      countries: {
+        Greece: { en: '🇬🇷 Greece', el: '🇬🇷 Ελλάδα', fr: '🇬🇷 Grèce' },
+        UK: { en: '🇬🇧 United Kingdom', el: '🇬🇧 Ηνωμένο Βασίλειο', fr: '🇬🇧 Royaume-Uni' },
+        France: { en: '🇫🇷 France', el: '🇫🇷 Γαλλία', fr: '🇫🇷 France' },
+        Italy: { en: '🇮🇹 Italy', el: '🇮🇹 Ιταλία', fr: '🇮🇹 Italie' }
+      },
+      ui: {
+        allTracks: { en: 'All Tracks', el: 'Όλες οι Κατηγορίες', fr: 'Toutes Catégories' },
+        axisLabel: { en: 'Track / Programme', el: 'Άξονας / Πρόγραμμα', fr: 'Axe / Programme' },
+        present: { en: 'Present', el: 'Σήμερα', fr: 'Présent' },
+        allCountries: { en: 'All Countries', el: 'Όλες οι Χώρες', fr: 'Tous les Pays' },
+        optGr: { en: '🇬🇷 Greece', el: '🇬🇷 Ελλάδα', fr: '🇬🇷 Grèce' },
+        optUk: { en: '🇬🇧 United Kingdom (& Italy PhD)', el: '🇬🇧 Ηνωμένο Βασίλειο (& Ιταλία PhD)', fr: '🇬🇧 Royaume-Uni (& Italie PhD)' },
+        optFr: { en: '🇫🇷 France', el: '🇫🇷 Γαλλία', fr: '🇫🇷 France' },
+        newest: { en: 'Newest First (2026 → 2006)', el: 'Νεότερα Πρώτα (2026 → 2006)', fr: 'Plus Récents (2026 → 2006)' },
+        oldest: { en: 'Chronological (2006 → 2026)', el: 'Χρονολογικά (2006 → 2026)', fr: 'Chronologique (2006 → 2026)' },
+        active: { en: '● Active / Ongoing', el: '● Ενεργό / Σε Εξέλιξη', fr: '● Actif / En Cours' },
+        empty: { en: 'No milestones match the selected filters.', el: 'Δεν βρέθηκαν σταθμοί για τα επιλεγμένα φίλτρα.', fr: 'Aucun jalon ne correspond aux filtres sélectionnés.' }
+      }
     };
+
+    const tr = (obj) => (window.PK_I18N ? window.PK_I18N.tr(obj) : obj.en);
+    const curLang = () => (window.PK_I18N ? window.PK_I18N.getLang() : 'en');
 
     let timelineData = null;
     let trackColorMap = {};
     let activeTrack = 'all';
 
+    function trackLabel(trackObj) {
+      if (!trackObj) return '';
+      return TL_I18N.tracks[trackObj.id] ? tr(TL_I18N.tracks[trackObj.id]) : trackObj.label;
+    }
+
     function formatYearSpan(start, end) {
       const s = Math.floor(start);
-      const e = end >= 2027 ? 'Present' : Math.floor(end);
+      const e = end >= 2027 ? tr(TL_I18N.ui.present) : Math.floor(end);
       return `${s}–${e}`;
     }
 
+    function renderFilterControls() {
+      if (!timelineData) return;
+      document.getElementById('opt-c-all').textContent = tr(TL_I18N.ui.allCountries);
+      document.getElementById('opt-c-gr').textContent = tr(TL_I18N.ui.optGr);
+      document.getElementById('opt-c-uk').textContent = tr(TL_I18N.ui.optUk);
+      document.getElementById('opt-c-fr').textContent = tr(TL_I18N.ui.optFr);
+      document.getElementById('opt-o-desc').textContent = tr(TL_I18N.ui.newest);
+      document.getElementById('opt-o-asc').textContent = tr(TL_I18N.ui.oldest);
+
+      document.getElementById('track-legend').innerHTML = timelineData.tracks
+        .map((t) => `<span class="pill" style="border-color:${t.color}66; color:${t.color}; background:${t.color}12;">● ${PK.escapeHtml(trackLabel(t))}</span>`)
+        .join('');
+
+      const filterBar = document.getElementById('track-filters');
+      filterBar.innerHTML = [
+        `<button type="button" class="filter-pill ${activeTrack === 'all' ? 'active' : ''}" data-track="all">${PK.escapeHtml(tr(TL_I18N.ui.allTracks))} (${timelineData.events.length})</button>`,
+        ...timelineData.tracks.map((t) => {
+          const count = timelineData.events.filter((e) => e.track === t.id).length;
+          return `<button type="button" class="filter-pill ${activeTrack === t.id ? 'active' : ''}" data-track="${t.id}">${PK.escapeHtml(trackLabel(t))} (${count})</button>`;
+        })
+      ].join('');
+    }
+
     function renderGantt() {
+      if (!timelineData) return;
       const startYear = 2006;
       const endYear = 2027;
       const spanTotal = endYear - startYear;
@@ -97,7 +152,7 @@
       const filteredSpans = timelineData.spans.filter((s) => activeTrack === 'all' || s.track === activeTrack);
       document.getElementById('gantt-container').innerHTML = `
         <div class="gantt-axis">
-          <span style="width:285px;">Track / Programme</span>
+          <span style="width:285px;">${PK.escapeHtml(tr(TL_I18N.ui.axisLabel))}</span>
           <div style="flex:1; display:flex; justify-content:space-between;">
             ${axisYears.map((y) => `<span>${y}</span>`).join('')}
           </div>
@@ -109,7 +164,7 @@
           const spanLabel = formatYearSpan(s.start, s.end);
           const jumpYear = Math.floor(s.start);
           return `
-            <div class="gantt-row gantt-jump" data-year="${jumpYear}" style="cursor:pointer;" title="Click to jump to ${PK.escapeHtml(s.label)} (${spanLabel})">
+            <div class="gantt-row gantt-jump" data-year="${jumpYear}" style="cursor:pointer;" title="${PK.escapeHtml(s.label)} (${PK.escapeHtml(spanLabel)})">
               <div class="gantt-label">${PK.escapeHtml(s.label)}</div>
               <div class="gantt-track">
                 <div class="gantt-bar" style="left:${left}%; width:${width}%; background:${color};"></div>
@@ -131,6 +186,7 @@
     }
 
     function renderEvents() {
+      if (!timelineData) return;
       const country = document.getElementById('country-filter').value;
       const order = document.getElementById('order-filter').value;
 
@@ -142,19 +198,27 @@
 
       list = [...list].sort((a, b) => (order === 'desc' ? b.year - a.year : a.year - b.year));
 
-      document.getElementById('timeline-count').textContent = `Showing ${list.length} verified milestone${list.length === 1 ? '' : 's'}`;
+      const lang = curLang();
+      document.getElementById('timeline-count').textContent =
+        lang === 'el'
+          ? `Εμφάνιση ${list.length} τεκμηριωμένων σταθμών`
+          : lang === 'fr'
+            ? `Affichage de ${list.length} jalon${list.length === 1 ? '' : 's'} vérifié${list.length === 1 ? '' : 's'}`
+            : `Showing ${list.length} verified milestone${list.length === 1 ? '' : 's'}`;
+
       document.getElementById('timeline-events').innerHTML = list.map((ev) => {
         const color = trackColorMap[ev.track] || '#0047ab';
         const trackObj = timelineData.tracks.find((t) => t.id === ev.track);
+        const countryText = TL_I18N.countries[ev.country] ? tr(TL_I18N.countries[ev.country]) : ev.country;
         return `
           <article class="timeline-item" data-year="${ev.year}">
             <span class="timeline-dot" style="background:${color};"></span>
             <div class="card">
               <div class="timeline-meta">
                 <span class="timeline-date">${PK.escapeHtml(ev.date_label)}</span>
-                <span class="pill" style="border-color:${color}66; color:${color}; background:${color}12;">${PK.escapeHtml(trackObj ? trackObj.label : ev.track)}</span>
-                <span class="pill">${COUNTRY_FLAGS[ev.country] || PK.escapeHtml(ev.country)}</span>
-                ${ev.active ? '<span class="pill pill-emerald">● Active / Ongoing</span>' : ''}
+                <span class="pill" style="border-color:${color}66; color:${color}; background:${color}12;">${PK.escapeHtml(trackObj ? trackLabel(trackObj) : ev.track)}</span>
+                <span class="pill">${PK.escapeHtml(countryText)}</span>
+                ${ev.active ? `<span class="pill pill-emerald">${PK.escapeHtml(tr(TL_I18N.ui.active))}</span>` : ''}
               </div>
               <h3 style="margin:0 0 4px; font-size:1.12rem;">${PK.escapeHtml(ev.title)}</h3>
               <div style="font-size:0.88rem; color:var(--text-muted); font-weight:600; margin-bottom:10px;">${PK.escapeHtml(ev.org)}</div>
@@ -173,26 +237,16 @@
             </div>
           </article>
         `;
-      }).join('') || '<div class="card"><p style="margin:0; color:var(--text-muted);">No milestones match the selected filters.</p></div>';
+      }).join('') || `<div class="card"><p style="margin:0; color:var(--text-muted);">${PK.escapeHtml(tr(TL_I18N.ui.empty))}</p></div>`;
     }
 
     (async function init() {
       timelineData = await PK.fetchJson('data/timeline.json');
       timelineData.tracks.forEach((t) => { trackColorMap[t.id] = t.color; });
 
-      document.getElementById('track-legend').innerHTML = timelineData.tracks
-        .map((t) => `<span class="pill" style="border-color:${t.color}66; color:${t.color}; background:${t.color}12;">● ${PK.escapeHtml(t.label)}</span>`)
-        .join('');
+      renderFilterControls();
 
       const filterBar = document.getElementById('track-filters');
-      filterBar.innerHTML = [
-        `<button type="button" class="filter-pill active" data-track="all">All Tracks (${timelineData.events.length})</button>`,
-        ...timelineData.tracks.map((t) => {
-          const count = timelineData.events.filter((e) => e.track === t.id).length;
-          return `<button type="button" class="filter-pill" data-track="${t.id}">${PK.escapeHtml(t.label)} (${count})</button>`;
-        })
-      ].join('');
-
       filterBar.addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-pill');
         if (!btn) return;
@@ -204,6 +258,11 @@
 
       document.getElementById('country-filter').addEventListener('change', renderEvents);
       document.getElementById('order-filter').addEventListener('change', renderEvents);
+      window.addEventListener('pk:langchange', () => {
+        renderFilterControls();
+        renderGantt();
+        renderEvents();
+      });
 
       renderGantt();
       renderEvents();
