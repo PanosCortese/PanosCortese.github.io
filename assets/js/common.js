@@ -224,6 +224,9 @@ function openCertModal(initialKey) {
     }
   };
 
+  // Preload both certificate images for zero-flicker tab switching
+  Object.values(certs).forEach((item) => { const pre = new Image(); pre.src = item.img; });
+
   function renderCertTab(key) {
     const c = certs[key] || certs.top2;
     heading.textContent = c.title;
@@ -236,7 +239,7 @@ function openCertModal(initialKey) {
         <a class="btn btn-sm btn-primary" href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.verifyLabel)}</a>
       </div>
       <div style="padding:14px 18px; background:#ffffff; text-align:center;">
-        <img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.title)}" style="max-height:68vh; width:auto; border-radius:8px; border:1px solid #dbe4f0;">
+        <img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.title)}" style="display:block; margin:0 auto; max-width:100%; max-height:66vh; width:auto; height:auto; border-radius:8px; border:1px solid #dbe4f0;">
         <div style="font-size:0.8rem; color:#334155; font-weight:600; margin-top:10px; max-width:780px; margin-left:auto; margin-right:auto;">
           ${escapeHtml(c.caption)}
         </div>
