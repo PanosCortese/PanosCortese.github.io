@@ -325,7 +325,7 @@ function openCertModal(initialKey) {
         el: 'ScholarlyIndex 2026 — Επίσημο Πιστοποιητικό Top 1000 / Κορυφαίου 1% Ερευνητών Παγκοσμίως',
         fr: 'ScholarlyIndex 2026 — Certificat Officiel Top 1000 / Top 1 % Mondial'
       }),
-      img: 'assets/images/scholarlyindex-certificate-2026.jpg',
+      img: 'assets/images/scholarlyindex-certificate-2026.jpg?v=acg2027',
       verifyLabel: _tr({
         en: 'Verify on ScholarlyIndex (SI-5ef8ffa30e594e6f) ↗',
         el: 'Επαλήθευση στο ScholarlyIndex ↗',
