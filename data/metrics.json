@@ -57,43 +57,43 @@
   },
   "google_scholar": {
     "profile_url": "https://scholar.google.com/citations?user=at-VlXQAAAAJ&hl=en",
-    "citations_all": 2780,
-    "citations_since_2021": 2712,
+    "citations_all": 2784,
+    "citations_since_2021": 2716,
     "h_index_all": 25,
     "h_index_since_2021": 25,
-    "i10_index_all": 31,
-    "i10_index_since_2021": 30,
+    "i10_index_all": 32,
+    "i10_index_since_2021": 31,
     "indexed_publications": 54,
     "public_access_available": 14,
     "public_access_unavailable": 0,
     "citations_per_year": [
       {
-        "citations": 37,
-        "year": 2020
+        "year": 2020,
+        "citations": 37
       },
       {
-        "citations": 115,
-        "year": 2021
+        "year": 2021,
+        "citations": 115
       },
       {
-        "citations": 159,
-        "year": 2022
+        "year": 2022,
+        "citations": 159
       },
       {
-        "citations": 251,
-        "year": 2023
+        "year": 2023,
+        "citations": 251
       },
       {
-        "citations": 450,
-        "year": 2024
+        "year": 2024,
+        "citations": 451
       },
       {
-        "citations": 707,
-        "year": 2025
+        "year": 2025,
+        "citations": 711
       },
       {
-        "citations": 991,
-        "year": 2026
+        "year": 2026,
+        "citations": 987
       }
     ]
   },
@@ -103,8 +103,8 @@
     "indexed_documents": 41,
     "preprints": 41,
     "co_authors": 199,
-    "citations": 1608,
-    "citing_documents": 1287,
+    "citations": 1609,
+    "citing_documents": 1288,
     "h_index": 21,
     "i10_index": 24,
     "quartiles": {
@@ -121,14 +121,14 @@
   "web_of_science": {
     "researcher_id": "ABA-9356-2020",
     "url": "https://www.webofscience.com/wos/author/record/ABA-9356-2020",
-    "total_documents": 70,
+    "total_documents": 71,
     "indexed_publications": 64,
     "core_collection_publications": 39,
     "preprints": 25,
-    "citations_core": 1318,
-    "citations_excl_self": 1145,
-    "citing_articles": 1033,
-    "citing_articles_excl_self": 1002,
+    "citations_core": 1331,
+    "citations_excl_self": 1158,
+    "citing_articles": 1038,
+    "citing_articles_excl_self": 1007,
     "h_index": 19,
     "verified_peer_reviews": 140,
     "peer_review_percentile": "99th percentile (Median: 4)",
@@ -174,8 +174,8 @@
     }
   },
   "key_paper_citations": {
-    "vrnq": 350,
-    "csqvr": 316,
-    "gsq": 39
+    "vrnq": 351,
+    "csqvr": 317,
+    "gsq": 40
   }
 }

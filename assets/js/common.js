@@ -34,9 +34,9 @@ const PROFILE_LOGO_BUTTONS = [
     id: 'scholar',
     label: 'Google Scholar',
     sub: {
-      en: '2,780 Cites · h-index 25',
-      el: '2.780 Αναφορές · h-index 25',
-      fr: '2 780 Citations · h-index 25'
+      en: '2,784 Cites · h-index 25',
+      el: '2.784 Αναφορές · h-index 25',
+      fr: '2 784 Citations · h-index 25'
     },
     url: 'https://scholar.google.com/citations?hl=en&user=at-VlXQAAAAJ',
     accent: '#4285F4',
@@ -46,9 +46,9 @@ const PROFILE_LOGO_BUTTONS = [
     id: 'orcid',
     label: 'ORCID',
     sub: {
-      en: '114 Works · 201 Reviews',
-      el: '114 Έργα · 201 Κρίσεις',
-      fr: '114 Travaux · 201 Évaluations'
+      en: '115 Works · 201 Reviews',
+      el: '115 Έργα · 201 Κρίσεις',
+      fr: '115 Travaux · 201 Évaluations'
     },
     url: 'https://orcid.org/0000-0002-2914-1064',
     accent: '#769918',
@@ -58,9 +58,9 @@ const PROFILE_LOGO_BUTTONS = [
     id: 'scopus',
     label: 'Elsevier Scopus',
     sub: {
-      en: '1,608 Cites · 41 Docs · h-index 21',
-      el: '1.608 Αναφορές · 41 Άρθρα · h 21',
-      fr: '1 608 Citations · 41 Docs · h 21'
+      en: '1,609 Cites · 41 Docs · h-index 21',
+      el: '1.609 Αναφορές · 41 Άρθρα · h 21',
+      fr: '1 609 Citations · 41 Docs · h 21'
     },
     url: 'https://www.scopus.com/authid/detail.uri?authorId=57210959726',
     accent: '#E9711C',
@@ -70,9 +70,9 @@ const PROFILE_LOGO_BUTTONS = [
     id: 'wos',
     label: 'Web of Science',
     sub: {
-      en: '1,318 Cites · h 19 · 140 Reviews',
-      el: '1.318 Αναφορές · h 19 · 140 Κρίσεις',
-      fr: '1 318 Citations · h 19 · 140 Avis'
+      en: '1,331 Cites · h 19 · 140 Reviews',
+      el: '1.331 Αναφορές · h 19 · 140 Κρίσεις',
+      fr: '1 331 Citations · h 19 · 140 Avis'
     },
     url: 'https://www.webofscience.com/wos/author/record/ABA-9356-2020',
     accent: '#5E33BF',
